@@ -9479,6 +9479,26 @@
 "lon": -2.0325991,
 "precision": "portal"
 },
+"NA:F00062": {
+"consulta": "IDENA F00062",
+"cp": null,
+"direccion": "Pl España, 13",
+"fuente": "idena",
+"lat": 42.1710841,
+"localidad": "Castejón",
+"lon": -1.6894302,
+"precision": "portal"
+},
+"NA:F00066": {
+"consulta": "IDENA F00066",
+"cp": null,
+"direccion": "C/ Pósito, 14",
+"fuente": "idena",
+"lat": 42.380203,
+"localidad": "Carcastillo",
+"lon": -1.4438025,
+"precision": "portal"
+},
 "NA:F00068": {
 "consulta": "IDENA F00068",
 "cp": null,
@@ -9549,6 +9569,16 @@
 "lon": -1.6557611,
 "precision": "portal"
 },
+"NA:F00082": {
+"consulta": "IDENA F00082",
+"cp": null,
+"direccion": "C/ Mercaderes, 1",
+"fuente": "idena",
+"lat": 43.131086,
+"localidad": "Doneztebe / Santesteban",
+"lon": -1.6679102,
+"precision": "portal"
+},
 "NA:F00083": {
 "consulta": "IDENA F00083",
 "cp": null,
@@ -9557,6 +9587,16 @@
 "lat": 42.061697,
 "localidad": "Tudela",
 "lon": -1.6048683,
+"precision": "portal"
+},
+"NA:F00091": {
+"consulta": "IDENA F00091",
+"cp": null,
+"direccion": "C/ Yanguas y Miranda, 11",
+"fuente": "idena",
+"lat": 42.06185,
+"localidad": "Tudela",
+"lon": -1.6070767,
 "precision": "portal"
 },
 "NA:F00092": {
@@ -9649,6 +9689,16 @@
 "lon": -1.9161218,
 "precision": "portal"
 },
+"NA:F00120": {
+"consulta": "IDENA F00120",
+"cp": null,
+"direccion": "C/ Augusto Echeverría, 38",
+"fuente": "idena",
+"lat": 42.4443159,
+"localidad": "Mendavia",
+"lon": -2.198728,
+"precision": "portal"
+},
 "NA:F00127": {
 "consulta": "IDENA F00127",
 "cp": null,
@@ -9689,6 +9739,16 @@
 "lon": -1.6433026,
 "precision": "portal"
 },
+"NA:F00156": {
+"consulta": "IDENA F00156",
+"cp": null,
+"direccion": "Avda Santa Ana, 22",
+"fuente": "idena",
+"lat": 42.0558846,
+"localidad": "Tudela",
+"lon": -1.6023731,
+"precision": "portal"
+},
 "NA:F00157": {
 "consulta": "IDENA F00157",
 "cp": null,
@@ -9697,6 +9757,16 @@
 "lat": 42.8266441,
 "localidad": "Pamplona / Iruña",
 "lon": -1.6530574,
+"precision": "portal"
+},
+"NA:F00159": {
+"consulta": "IDENA F00159",
+"cp": null,
+"direccion": "C/ Alzania, 1",
+"fuente": "idena",
+"lat": 42.8952559,
+"localidad": "Altsasu / Alsasua",
+"lon": -2.1716891,
 "precision": "portal"
 },
 "NA:F00160": {
@@ -9909,6 +9979,26 @@
 "lon": -2.2069397,
 "precision": "portal"
 },
+"NA:F00287": {
+"consulta": "IDENA F00287",
+"cp": null,
+"direccion": "C/ Rochapea, 2",
+"fuente": "idena",
+"lat": 42.8878221,
+"localidad": "Ezcároz / Ezkaroze",
+"lon": -1.0977399,
+"precision": "portal"
+},
+"NA:F00288": {
+"consulta": "IDENA F00288",
+"cp": null,
+"direccion": "Ctra. Confederacion Hidrografica del Ebro, 4",
+"fuente": "idena",
+"lat": 42.6197232,
+"localidad": "Yesa",
+"lon": -1.200288,
+"precision": "portal"
+},
 "NA:F00289": {
 "consulta": "IDENA F00289",
 "cp": null,
@@ -9967,6 +10057,16 @@
 "lat": 42.0805409,
 "localidad": "Cintruénigo",
 "lon": -1.8054341,
+"precision": "portal"
+},
+"NA:F00303": {
+"consulta": "IDENA F00303",
+"cp": null,
+"direccion": "C/ La Asunción, 4",
+"fuente": "idena",
+"lat": 42.9993083,
+"localidad": "Jauntsarats",
+"lon": -1.8030871,
 "precision": "portal"
 },
 "NA:F00306": {
@@ -10169,6 +10269,16 @@
 "lon": -1.4828282,
 "precision": "portal"
 },
+"NA:F00387": {
+"consulta": "IDENA F00387",
+"cp": null,
+"direccion": "C/ Amaya, 4",
+"fuente": "idena",
+"lat": 42.9180978,
+"localidad": "Irurtzun",
+"lon": -1.8271187,
+"precision": "portal"
+},
 "NA:F00388": {
 "consulta": "IDENA F00388",
 "cp": null,
@@ -10239,6 +10349,16 @@
 "lon": -1.6514364,
 "precision": "portal"
 },
+"NA:F00418": {
+"consulta": "IDENA F00418",
+"cp": null,
+"direccion": "C/ Diputación Foral, 12",
+"fuente": "idena",
+"lat": 42.5269136,
+"localidad": "Tafalla",
+"lon": -1.6735667,
+"precision": "portal"
+},
 "NA:F00420": {
 "consulta": "IDENA F00420",
 "cp": null,
@@ -10257,6 +10377,16 @@
 "lat": 43.1321446,
 "localidad": "Doneztebe / Santesteban",
 "lon": -1.6729896,
+"precision": "portal"
+},
+"NA:F00441": {
+"consulta": "IDENA F00441",
+"cp": null,
+"direccion": "C/ Miguel Urmeneta, 9",
+"fuente": "idena",
+"lat": 42.3256174,
+"localidad": "Marcilla",
+"lon": -1.7358168,
 "precision": "portal"
 },
 "NA:F00443": {
@@ -10649,6 +10779,16 @@
 "lon": -1.9392533,
 "precision": "portal"
 },
+"NA:F00559": {
+"consulta": "IDENA F00559",
+"cp": null,
+"direccion": "C/ Paloteado, 6",
+"fuente": "idena",
+"lat": 42.0563672,
+"localidad": "Tudela",
+"lon": -1.6050213,
+"precision": "portal"
+},
 "NA:F00566": {
 "consulta": "IDENA F00566",
 "cp": null,
@@ -10667,6 +10807,16 @@
 "lat": 42.0625405,
 "localidad": "Tudela",
 "lon": -1.6060947,
+"precision": "portal"
+},
+"NA:F00570": {
+"consulta": "IDENA F00570",
+"cp": null,
+"direccion": "C/ Blanca de Navarra, 1 . Avda. Zaragoza, 67",
+"fuente": "idena",
+"lat": 42.0538506,
+"localidad": "Tudela",
+"lon": -1.5973181,
 "precision": "portal"
 },
 "NA:F00573": {
@@ -10749,6 +10899,26 @@
 "lon": -1.6607265,
 "precision": "portal"
 },
+"NA:F00623": {
+"consulta": "IDENA F00623",
+"cp": null,
+"direccion": "C/ Vera de Magallon, 8 . Al lado de la Iglesia",
+"fuente": "idena",
+"lat": 42.3328902,
+"localidad": "San Adrián",
+"lon": -1.9329736,
+"precision": "portal"
+},
+"NA:F00628": {
+"consulta": "IDENA F00628",
+"cp": null,
+"direccion": "Avda Pamplona, 25 . Echavacoiz Norte. Frente Barañáin",
+"fuente": "idena",
+"lat": 42.8035666,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6772468,
+"precision": "portal"
+},
 "NA:F00632": {
 "consulta": "IDENA F00632",
 "cp": null,
@@ -10809,6 +10979,16 @@
 "lon": -1.512791,
 "precision": "portal"
 },
+"NA:F00692": {
+"consulta": "IDENA F00692",
+"cp": null,
+"direccion": "Ctra. Tarazona, Km 3 . C.Comercial Carrefour",
+"fuente": "idena",
+"lat": 42.0429491,
+"localidad": "Tudela",
+"lon": -1.6207804,
+"precision": "portal"
+},
 "NA:F00693": {
 "consulta": "IDENA F00693",
 "cp": null,
@@ -10837,6 +11017,16 @@
 "lat": 42.5150299,
 "localidad": "Viana",
 "lon": -2.3687992,
+"precision": "portal"
+},
+"NA:F00724": {
+"consulta": "IDENA F00724",
+"cp": null,
+"direccion": "Pº Donantes de Sangre, 25",
+"fuente": "idena",
+"lat": 42.8351343,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6286462,
 "precision": "portal"
 },
 "NA:F00729": {
@@ -10997,6 +11187,16 @@
 "lat": 41.6699115,
 "localidad": "Zaragoza",
 "lon": -0.8872219,
+"precision": "portal"
+},
+"ZGZ:20738": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avenida Juan Carlos I, 41-43",
+"fuente": "ayto_zaragoza",
+"lat": 41.6403291,
+"localidad": "Zaragoza",
+"lon": -0.9081059,
 "precision": "portal"
 },
 "ZGZ:28138": {
@@ -11169,6 +11369,16 @@
 "lon": -0.8990656,
 "precision": "portal"
 },
+"ZGZ:8695": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. Tenor Fleta, 19",
+"fuente": "ayto_zaragoza",
+"lat": 41.6413066,
+"localidad": "Zaragoza",
+"lon": -0.8840357,
+"precision": "portal"
+},
 "ZGZ:8703": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -11237,6 +11447,16 @@
 "lat": 41.6459124,
 "localidad": "Zaragoza",
 "lon": -0.8611544,
+"precision": "portal"
+},
+"ZGZ:8717": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Santuario de Cabañas, 5",
+"fuente": "ayto_zaragoza",
+"lat": 41.64308,
+"localidad": "Zaragoza",
+"lon": -0.8713854,
 "precision": "portal"
 },
 "ZGZ:8718": {
@@ -11517,6 +11737,16 @@
 "lat": 41.6435003,
 "localidad": "Zaragoza",
 "lon": -0.8753393,
+"precision": "portal"
+},
+"ZGZ:8800": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Rafael Esteve Vilella, 6-18",
+"fuente": "ayto_zaragoza",
+"lat": 41.6869678,
+"localidad": "Zaragoza",
+"lon": -0.875255,
 "precision": "portal"
 },
 "ZGZ:8801": {
@@ -11889,6 +12119,16 @@
 "lon": -0.8643451,
 "precision": "portal"
 },
+"ZGZ:8907": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Pº María Agustín, 97-99",
+"fuente": "ayto_zaragoza",
+"lat": 41.6575544,
+"localidad": "Zaragoza",
+"lon": -0.8933685,
+"precision": "portal"
+},
 "ZGZ:8912": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -11937,6 +12177,16 @@
 "lat": 41.6561004,
 "localidad": "Zaragoza",
 "lon": -0.8810695,
+"precision": "portal"
+},
+"ZGZ:8924": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. de Madrid, 144",
+"fuente": "ayto_zaragoza",
+"lat": 41.6520063,
+"localidad": "Zaragoza",
+"lon": -0.9110112,
 "precision": "portal"
 },
 "ZGZ:8928": {
@@ -12037,6 +12287,16 @@
 "lat": 41.6665725,
 "localidad": "Zaragoza",
 "lon": -0.835372,
+"precision": "portal"
+},
+"ZGZ:8973": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Brazal de Cándala, 21  (Bº Santa Isabel)",
+"fuente": "ayto_zaragoza",
+"lat": 41.6703995,
+"localidad": "Zaragoza",
+"lon": -0.8330395,
 "precision": "portal"
 },
 "ZGZ:9013": {
