@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 from datetime import date, datetime
+from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -20,7 +22,10 @@ RAW_DIR = os.path.join(BASE_DIR, "data", "raw", "madrid")
 class MadridTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.result = parse_dir(RAW_DIR)
+        # No leer los ficheros que la actualización diaria acaba de descargar.
+        with tempfile.TemporaryDirectory() as fixture:
+            shutil.copy(os.path.join(RAW_DIR, "madrid_2026-10.pdf"), fixture)
+            cls.result = parse_dir(fixture, today=date(2026, 10, 15))
 
     def test_linea(self) -> None:
         row = parse_line(
@@ -50,10 +55,8 @@ class MadridTests(unittest.TestCase):
         self.assertEqual(self.result.pharmacies["MAD:46"].address, "PZ DEL ANGEL, 14")
         self.assertEqual(self.result.source.license, "CC BY 4.0")
 
-    def test_pdf_y_csv_coinciden_en_octubre(self) -> None:
-        """El CSV anual y el PDF de octubre dan los mismos turnos (sin avisos PDF_CSV_DIFIEREN)."""
-        octubre = [s for s in self.result.shifts if (s.start.year, s.start.month) == (2026, 10)]
-        self.assertEqual(len(octubre), 2199)  # el CSV trae 13 filas duplicadas que se cuentan una vez
+    def test_recuento_del_pdf_de_octubre(self) -> None:
+        self.assertEqual(len(self.result.shifts), 2199)
 
 
 class MadridCsvTests(unittest.TestCase):
@@ -80,6 +83,44 @@ class MadridCsvTests(unittest.TestCase):
         dias = sorted(s.start.date() for s in r.shifts)
         self.assertEqual(dias, [date(2026, 9, 15), date(2026, 11, 15)])  # agosto (>31 días) fuera, duplicado una vez
         self.assertEqual(r.pharmacies["MAD:46"].address, "PZ DEL ANGEL, 14")
+
+    def test_pdf_y_csv_coinciden_y_no_duplican_turnos(self) -> None:
+        fila = (
+            "MADRID;CENTRO;01/10/2026;46;PZ DEL ANGEL, 14;"
+            "SERVICIO 24 HORAS (09:30-09:30 H DÍA SIGUIENTE);913692318\r\n"
+        )
+        linea_pdf = (
+            "MADRID      CENTRO                    01/10/2026 46         PZ DEL ANGEL, 14"
+            "                                     SERVICIO 24 HORAS (09:30-09:30 H DÍA SIGUIENTE)   913692318"
+        )
+        with patch("ingesta.parsers.madrid.pdf_to_text", return_value=linea_pdf) as extraer:
+            r = parse_dir(self._dir(self.CAB + fila * 2, con_pdf=True), today=date(2026, 10, 15))
+        extraer.assert_called_once()
+        self.assertEqual(r.warnings, [])
+        self.assertEqual(len(r.shifts), 1)
+        self.assertEqual((r.shifts[0].pharmacy_id, r.shifts[0].kind), ("MAD:46", "24h"))
+
+    def test_pdf_con_fecha_excel_coincide_con_csv(self) -> None:
+        filas = (
+            "MADRID;CENTRO;31/12/2026;46;PZ DEL ANGEL, 14;"
+            "SERVICIO 24 HORAS (09:30-09:30 H DÍA SIGUIENTE);913692318\r\n"
+        )
+        linea = (
+            "MADRID      CENTRO                    46387 46         PZ DEL ANGEL, 14"
+            "                                     SERVICIO 24 HORAS (09:30-09:30 H DÍA SIGUIENTE)   913692318"
+        )
+        d = self._dir(self.CAB + filas, con_pdf=False)
+        (Path(d) / "madrid_2026-12.pdf").touch()
+        with patch("ingesta.parsers.madrid.pdf_to_text", return_value=linea):
+            r = parse_dir(d, today=date(2026, 12, 2))
+        self.assertEqual(r.warnings, [])
+        self.assertEqual(len(r.shifts), 1)
+        self.assertEqual(r.shifts[0].start.date(), date(2026, 12, 31))
+        self.assertEqual(r.shifts[0].end.date(), date(2027, 1, 1))
+        with patch("ingesta.parsers.madrid.pdf_to_text", return_value=linea.replace("46387", "46388")):
+            r = parse_dir(d, today=date(2026, 12, 2))
+        self.assertEqual(len(r.shifts), 1)  # Se conserva el CSV, no se añade una fecha fuera del PDF.
+        self.assertTrue(any("FECHA_EXCEL_FUERA_DE_MES: 01/01/2027" in w for w in r.warnings), r.warnings)
 
     def test_aviso_si_pdf_y_csv_no_coinciden(self) -> None:
         filas = "MADRID;CENTRO;01/10/2026;99999;CL FALSA, 1;SERVICIO DIURNO (09:30-23:00 H);910000000\r\n"
