@@ -9439,6 +9439,16 @@
 "lon": -1.7638595,
 "precision": "portal"
 },
+"NA:F00033": {
+"consulta": "IDENA F00033",
+"cp": null,
+"direccion": "Avda Zaragoza, 29",
+"fuente": "idena",
+"lat": 42.0600586,
+"localidad": "Tudela",
+"lon": -1.6012301,
+"precision": "portal"
+},
 "NA:F00037": {
 "consulta": "IDENA F00037",
 "cp": null,
@@ -9619,6 +9629,16 @@
 "lon": -2.371466,
 "precision": "portal"
 },
+"NA:F00094": {
+"consulta": "IDENA F00094",
+"cp": null,
+"direccion": "Pl Fueros, 2",
+"fuente": "idena",
+"lat": 42.1147466,
+"localidad": "Corella",
+"lon": -1.7839743,
+"precision": "portal"
+},
 "NA:F00095": {
 "consulta": "IDENA F00095",
 "cp": null,
@@ -9627,6 +9647,16 @@
 "lat": 42.1763578,
 "localidad": "Arguedas",
 "lon": -1.5969746,
+"precision": "portal"
+},
+"NA:F00097": {
+"consulta": "IDENA F00097",
+"cp": null,
+"direccion": "Pl Ayuntamiento, 1 . Ayuntamiento",
+"fuente": "idena",
+"lat": 42.3925913,
+"localidad": "Murillo el Fruto",
+"lon": -1.4622185,
 "precision": "portal"
 },
 "NA:F00098": {
@@ -9687,6 +9717,16 @@
 "lat": 43.079849,
 "localidad": "Leitza",
 "lon": -1.9161218,
+"precision": "portal"
+},
+"NA:F00117": {
+"consulta": "IDENA F00117",
+"cp": null,
+"direccion": "Avda del Salvador, 5",
+"fuente": "idena",
+"lat": 42.3895143,
+"localidad": "Falces",
+"lon": -1.7960569,
 "precision": "portal"
 },
 "NA:F00120": {
@@ -9847,6 +9887,16 @@
 "lat": 42.79002,
 "localidad": "Mutilva / Mutiloa",
 "lon": -1.6182962,
+"precision": "portal"
+},
+"NA:F00245": {
+"consulta": "IDENA F00245",
+"cp": null,
+"direccion": "C/ Mayor, 1",
+"fuente": "idena",
+"lat": 42.6596096,
+"localidad": "Villatuerta",
+"lon": -1.9916077,
 "precision": "portal"
 },
 "NA:F00246": {
@@ -10139,6 +10189,16 @@
 "lon": -1.5969316,
 "precision": "portal"
 },
+"NA:F00354": {
+"consulta": "IDENA F00354",
+"cp": null,
+"direccion": "C/ Cesar, 20",
+"fuente": "idena",
+"lat": 41.9989209,
+"localidad": "Cascante",
+"lon": -1.680871,
+"precision": "portal"
+},
 "NA:F00362": {
 "consulta": "IDENA F00362",
 "cp": null,
@@ -10339,6 +10399,16 @@
 "lon": -1.8935622,
 "precision": "portal"
 },
+"NA:F00410": {
+"consulta": "IDENA F00410",
+"cp": null,
+"direccion": "C/ Enrique de Labrit, 56",
+"fuente": "idena",
+"lat": 42.5732618,
+"localidad": "Sangüesa / Zangoza",
+"lon": -1.2834174,
+"precision": "portal"
+},
 "NA:F00417": {
 "consulta": "IDENA F00417",
 "cp": null,
@@ -10359,6 +10429,16 @@
 "lon": -1.6735667,
 "precision": "portal"
 },
+"NA:F00419": {
+"consulta": "IDENA F00419",
+"cp": null,
+"direccion": "C/ Cuesta de Loreto, 3",
+"fuente": "idena",
+"lat": 42.0593755,
+"localidad": "Tudela",
+"lon": -1.6072638,
+"precision": "portal"
+},
 "NA:F00420": {
 "consulta": "IDENA F00420",
 "cp": null,
@@ -10369,6 +10449,16 @@
 "lon": -2.0340313,
 "precision": "portal"
 },
+"NA:F00424": {
+"consulta": "IDENA F00424",
+"cp": null,
+"direccion": "C/ Fuente Canónigos, 16",
+"fuente": "idena",
+"lat": 42.0561159,
+"localidad": "Tudela",
+"lon": -1.5999148,
+"precision": "portal"
+},
 "NA:F00437": {
 "consulta": "IDENA F00437",
 "cp": null,
@@ -10377,6 +10467,16 @@
 "lat": 43.1321446,
 "localidad": "Doneztebe / Santesteban",
 "lon": -1.6729896,
+"precision": "portal"
+},
+"NA:F00440": {
+"consulta": "IDENA F00440",
+"cp": null,
+"direccion": "C/ Pelayo Sola, 10",
+"fuente": "idena",
+"lat": 42.3350165,
+"localidad": "San Adrián",
+"lon": -1.9321001,
 "precision": "portal"
 },
 "NA:F00441": {
@@ -10459,6 +10559,16 @@
 "lon": -1.6124198,
 "precision": "portal"
 },
+"NA:F00463": {
+"consulta": "IDENA F00463",
+"cp": null,
+"direccion": "C/ Camino Miranda, 8",
+"fuente": "idena",
+"lat": 42.5260479,
+"localidad": "Tafalla",
+"lon": -1.679697,
+"precision": "portal"
+},
 "NA:F00467": {
 "consulta": "IDENA F00467",
 "cp": null,
@@ -10527,6 +10637,16 @@
 "lat": 42.8058312,
 "localidad": "Pamplona / Iruña",
 "lon": -1.6737252,
+"precision": "portal"
+},
+"NA:F00481": {
+"consulta": "IDENA F00481",
+"cp": null,
+"direccion": "Trva Intxostia, 3",
+"fuente": "idena",
+"lat": 42.8951867,
+"localidad": "Altsasu / Alsasua",
+"lon": -2.1708327,
 "precision": "portal"
 },
 "NA:F00482": {
@@ -10677,6 +10797,16 @@
 "lat": 42.241396,
 "localidad": "Milagro",
 "lon": -1.7683581,
+"precision": "portal"
+},
+"NA:F00535": {
+"consulta": "IDENA F00535",
+"cp": null,
+"direccion": "C/ Griseras, 11",
+"fuente": "idena",
+"lat": 42.0539945,
+"localidad": "Tudela",
+"lon": -1.5987771,
 "precision": "portal"
 },
 "NA:F00538": {
@@ -10919,6 +11049,16 @@
 "lon": -1.6772468,
 "precision": "portal"
 },
+"NA:F00630": {
+"consulta": "IDENA F00630",
+"cp": null,
+"direccion": "Avda Zaragoza, 51",
+"fuente": "idena",
+"lat": 42.0575583,
+"localidad": "Tudela",
+"lon": -1.5992909,
+"precision": "portal"
+},
 "NA:F00632": {
 "consulta": "IDENA F00632",
 "cp": null,
@@ -10969,6 +11109,16 @@
 "lon": -1.8045478,
 "precision": "portal"
 },
+"NA:F00682": {
+"consulta": "IDENA F00682",
+"cp": null,
+"direccion": "C/ Alfonso el Batallador, 9 . Junto a gasolinera Iturrama",
+"fuente": "idena",
+"lat": 42.8029875,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6507702,
+"precision": "portal"
+},
 "NA:F00684": {
 "consulta": "IDENA F00684",
 "cp": null,
@@ -10977,6 +11127,16 @@
 "lat": 41.9977126,
 "localidad": "Ribaforada",
 "lon": -1.512791,
+"precision": "portal"
+},
+"NA:F00688": {
+"consulta": "IDENA F00688",
+"cp": null,
+"direccion": "C/ Melchor Enrico, 9 . Esquina Avda. Insituto",
+"fuente": "idena",
+"lat": 42.051474,
+"localidad": "Tudela",
+"lon": -1.6003551,
 "precision": "portal"
 },
 "NA:F00692": {

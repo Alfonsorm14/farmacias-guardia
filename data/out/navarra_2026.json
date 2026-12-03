@@ -4,7 +4,7 @@
     "publisher": "Gobierno de Navarra — Departamento de Salud (Open Data Navarra)",
     "url": "https://datosabiertos.navarra.es/dataset/farmacias-de-guardia",
     "license": "CC BY 4.0",
-    "retrieved_at": "2026-11-28T00:00:00+01:00"
+    "retrieved_at": "2026-12-03T00:00:00+01:00"
   },
   "pharmacies": [
     {
@@ -174,6 +174,19 @@
       "duty_phone": null,
       "zones": [
         "Tafalla - Artajona"
+      ]
+    },
+    {
+      "id": "NA:F00033",
+      "region": "15",
+      "holder": "Remon Huarte, Monica Lidia",
+      "address": "Avda Zaragoza, 29",
+      "locality": "Tudela",
+      "postal_code": null,
+      "phone": "948821172",
+      "duty_phone": null,
+      "zones": [
+        "Tudela"
       ]
     },
     {
@@ -411,6 +424,19 @@
       ]
     },
     {
+      "id": "NA:F00094",
+      "region": "15",
+      "holder": "Poyales Morales, Elena",
+      "address": "Pl Fueros, 2",
+      "locality": "Corella",
+      "postal_code": null,
+      "phone": "948780017",
+      "duty_phone": null,
+      "zones": [
+        "Área de Tudela"
+      ]
+    },
+    {
       "id": "NA:F00095",
       "region": "15",
       "holder": "Samanes Sastre, Ignacio",
@@ -421,6 +447,19 @@
       "duty_phone": null,
       "zones": [
         "Área de Tudela"
+      ]
+    },
+    {
+      "id": "NA:F00097",
+      "region": "15",
+      "holder": "Irigoyen Sanchez, Maria Pilar",
+      "address": "Pl Ayuntamiento, 1 . Ayuntamiento",
+      "locality": "Murillo el Fruto",
+      "postal_code": null,
+      "phone": "948725609",
+      "duty_phone": null,
+      "zones": [
+        "Carcastillo-Olite"
       ]
     },
     {
@@ -499,6 +538,19 @@
       "duty_phone": null,
       "zones": [
         "Etxarri Aranatz - Irurtzun - Leitza - Ulzama"
+      ]
+    },
+    {
+      "id": "NA:F00117",
+      "region": "15",
+      "holder": "Novoa Marotta, Nicolas",
+      "address": "Avda del Salvador, 5",
+      "locality": "Falces",
+      "postal_code": null,
+      "phone": "948734841",
+      "duty_phone": null,
+      "zones": [
+        "Peralta"
       ]
     },
     {
@@ -707,6 +759,19 @@
       "duty_phone": null,
       "zones": [
         "Pamplona y comarca/Iruñerria"
+      ]
+    },
+    {
+      "id": "NA:F00245",
+      "region": "15",
+      "holder": "Aznarez Araiz, Javier Esteban",
+      "address": "C/ Mayor, 1",
+      "locality": "Villatuerta",
+      "postal_code": null,
+      "phone": "948541105",
+      "duty_phone": null,
+      "zones": [
+        "Tierra Estella/Estellerria"
       ]
     },
     {
@@ -1087,6 +1152,19 @@
       ]
     },
     {
+      "id": "NA:F00354",
+      "region": "15",
+      "holder": "Ochoa Jarauta, Sara",
+      "address": "C/ Cesar, 20",
+      "locality": "Cascante",
+      "postal_code": null,
+      "phone": "948851580",
+      "duty_phone": null,
+      "zones": [
+        "Área de Tudela"
+      ]
+    },
+    {
       "id": "NA:F00362",
       "region": "15",
       "holder": "Lasaga Recondo, Aloña",
@@ -1347,6 +1425,19 @@
       ]
     },
     {
+      "id": "NA:F00410",
+      "region": "15",
+      "holder": "Sanchis Rodrigo, Antonio",
+      "address": "C/ Enrique de Labrit, 56",
+      "locality": "Sangüesa / Zangoza",
+      "postal_code": null,
+      "phone": "948871408",
+      "duty_phone": null,
+      "zones": [
+        "Sangüesa"
+      ]
+    },
+    {
       "id": "NA:F00417",
       "region": "15",
       "holder": "Salanueva de la Torre, Cristina",
@@ -1373,6 +1464,19 @@
       ]
     },
     {
+      "id": "NA:F00419",
+      "region": "15",
+      "holder": "Serrano Osta, Maria Concepcion",
+      "address": "C/ Cuesta de Loreto, 3",
+      "locality": "Tudela",
+      "postal_code": null,
+      "phone": "948847546",
+      "duty_phone": null,
+      "zones": [
+        "Tudela"
+      ]
+    },
+    {
       "id": "NA:F00420",
       "region": "15",
       "holder": "Pascual Blanco, Miguel Angel",
@@ -1386,6 +1490,19 @@
       ]
     },
     {
+      "id": "NA:F00424",
+      "region": "15",
+      "holder": "Betorz/Zuñiga Poblete/Cia, Veronica/Alicia",
+      "address": "C/ Fuente Canónigos, 16",
+      "locality": "Tudela",
+      "postal_code": null,
+      "phone": "948822130",
+      "duty_phone": null,
+      "zones": [
+        "Tudela"
+      ]
+    },
+    {
       "id": "NA:F00437",
       "region": "15",
       "holder": "Larrayoz Oses, Susana",
@@ -1396,6 +1513,19 @@
       "duty_phone": null,
       "zones": [
         "Doneztebe/Santesteban - Elizondo"
+      ]
+    },
+    {
+      "id": "NA:F00440",
+      "region": "15",
+      "holder": "Rubiales Salido, Alicia",
+      "address": "C/ Pelayo Sola, 10",
+      "locality": "San Adrián",
+      "postal_code": null,
+      "phone": "948670985",
+      "duty_phone": null,
+      "zones": [
+        "San Adrián"
       ]
     },
     {
@@ -1503,6 +1633,19 @@
       ]
     },
     {
+      "id": "NA:F00463",
+      "region": "15",
+      "holder": "Tesan Urchaga, Jose Luis",
+      "address": "C/ Camino Miranda, 8",
+      "locality": "Tafalla",
+      "postal_code": null,
+      "phone": "948755094",
+      "duty_phone": null,
+      "zones": [
+        "Tafalla - Artajona"
+      ]
+    },
+    {
       "id": "NA:F00467",
       "region": "15",
       "holder": "Gimeno Oses, Maria Carmen",
@@ -1591,6 +1734,19 @@
       "duty_phone": null,
       "zones": [
         "Pamplona y comarca/Iruñerria"
+      ]
+    },
+    {
+      "id": "NA:F00481",
+      "region": "15",
+      "holder": "Urbizu Azazeta, Idoia",
+      "address": "Trva Intxostia, 3",
+      "locality": "Altsasu / Alsasua",
+      "postal_code": null,
+      "phone": "948563450",
+      "duty_phone": null,
+      "zones": [
+        "Altsasu/Alsasua"
       ]
     },
     {
@@ -1786,6 +1942,19 @@
       "duty_phone": null,
       "zones": [
         "Peralta"
+      ]
+    },
+    {
+      "id": "NA:F00535",
+      "region": "15",
+      "holder": "Villanueva Roger, Sandra",
+      "address": "C/ Griseras, 11",
+      "locality": "Tudela",
+      "postal_code": null,
+      "phone": "948820478",
+      "duty_phone": null,
+      "zones": [
+        "Tudela"
       ]
     },
     {
@@ -2101,6 +2270,19 @@
       ]
     },
     {
+      "id": "NA:F00630",
+      "region": "15",
+      "holder": "Carrion Perez, Nestor",
+      "address": "Avda Zaragoza, 51",
+      "locality": "Tudela",
+      "postal_code": null,
+      "phone": "948820114",
+      "duty_phone": null,
+      "zones": [
+        "Tudela"
+      ]
+    },
+    {
       "id": "NA:F00632",
       "region": "15",
       "holder": "Ladron de Guevara Jimenez, Julio",
@@ -2166,6 +2348,19 @@
       ]
     },
     {
+      "id": "NA:F00682",
+      "region": "15",
+      "holder": "Beñaran/Lasheras, Arocena/Carbajo, Susana/Soledad",
+      "address": "C/ Alfonso el Batallador, 9 . Junto a gasolinera Iturrama",
+      "locality": "Pamplona / Iruña",
+      "postal_code": null,
+      "phone": "948266891",
+      "duty_phone": null,
+      "zones": [
+        "Pamplona y comarca/Iruñerria"
+      ]
+    },
+    {
       "id": "NA:F00684",
       "region": "15",
       "holder": "Pardo Martinez, Begoña",
@@ -2176,6 +2371,19 @@
       "duty_phone": null,
       "zones": [
         "Área de Tudela"
+      ]
+    },
+    {
+      "id": "NA:F00688",
+      "region": "15",
+      "holder": "Vela Lamana, Ainhoa",
+      "address": "C/ Melchor Enrico, 9 . Esquina Avda. Insituto",
+      "locality": "Tudela",
+      "postal_code": null,
+      "phone": "948414182",
+      "duty_phone": null,
+      "zones": [
+        "Tudela"
       ]
     },
     {
@@ -13134,6 +13342,15 @@
       "times_exact": true
     },
     {
+      "pharmacy_id": "NA:F00393",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-02T09:00:00+01:00",
+      "end": "2026-12-02T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-21 h)",
+      "times_exact": true
+    },
+    {
       "pharmacy_id": "NA:F00777",
       "zone": "Tudela",
       "start": "2026-12-02T09:00:00+01:00",
@@ -14434,6 +14651,1959 @@
       "zone": "Tudela",
       "start": "2026-12-06T21:00:00+01:00",
       "end": "2026-12-07T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tudela (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00481",
+      "zone": "Altsasu/Alsasua",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Altsasu/Alsasua (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00668",
+      "zone": "Aoiz - Auritz/Burguete",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-07T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Aoiz - Auritz/Burguete (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00097",
+      "zone": "Carcastillo-Olite",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Carcastillo-Olite (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00396",
+      "zone": "Doneztebe/Santesteban - Elizondo",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Doneztebe/Santesteban - Elizondo (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00127",
+      "zone": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00277",
+      "zone": "Isaba - Salazar",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-07T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Isaba - Salazar (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00669",
+      "zone": "Lesaka",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lesaka (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00120",
+      "zone": "Lodosa",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lodosa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00718",
+      "zone": "Los Arcos - Viana",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Los Arcos - Viana (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00117",
+      "zone": "Peralta",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Peralta (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00234",
+      "zone": "Puente la Reina/Gares",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-07T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Puente la Reina/Gares (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00623",
+      "zone": "San Adrián",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "San Adrián (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00410",
+      "zone": "Sangüesa",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Sangüesa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00463",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Tafalla - Artajona (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00617",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-07T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tafalla - Artajona (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00028",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-07T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00245",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-07T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00033",
+      "zone": "Tudela",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-07T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tudela (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00094",
+      "zone": "Área de Tudela",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00354",
+      "zone": "Área de Tudela",
+      "start": "2026-12-07T09:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00141",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T10:00:00+01:00",
+      "end": "2026-12-07T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T10:00:00+01:00",
+      "end": "2026-12-07T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T10:00:00+01:00",
+      "end": "2026-12-07T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T10:00:00+01:00",
+      "end": "2026-12-07T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T21:00:00+01:00",
+      "end": "2026-12-08T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T21:00:00+01:00",
+      "end": "2026-12-08T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T21:00:00+01:00",
+      "end": "2026-12-08T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T21:00:00+01:00",
+      "end": "2026-12-08T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-07T21:00:00+01:00",
+      "end": "2026-12-08T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00028",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-07T21:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tierra Estella/Estellerria (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00033",
+      "zone": "Tudela",
+      "start": "2026-12-07T21:00:00+01:00",
+      "end": "2026-12-08T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tudela (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00481",
+      "zone": "Altsasu/Alsasua",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Altsasu/Alsasua (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00668",
+      "zone": "Aoiz - Auritz/Burguete",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-08T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Aoiz - Auritz/Burguete (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00097",
+      "zone": "Carcastillo-Olite",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Carcastillo-Olite (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00396",
+      "zone": "Doneztebe/Santesteban - Elizondo",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Doneztebe/Santesteban - Elizondo (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00127",
+      "zone": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00277",
+      "zone": "Isaba - Salazar",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-08T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Isaba - Salazar (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00669",
+      "zone": "Lesaka",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lesaka (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00120",
+      "zone": "Lodosa",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lodosa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00718",
+      "zone": "Los Arcos - Viana",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Los Arcos - Viana (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00117",
+      "zone": "Peralta",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Peralta (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00234",
+      "zone": "Puente la Reina/Gares",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-08T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Puente la Reina/Gares (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00623",
+      "zone": "San Adrián",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "San Adrián (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00410",
+      "zone": "Sangüesa",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Sangüesa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00463",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Tafalla - Artajona (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00617",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-08T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tafalla - Artajona (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00029",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-08T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00245",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-08T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00535",
+      "zone": "Tudela",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-08T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tudela (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00094",
+      "zone": "Área de Tudela",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00354",
+      "zone": "Área de Tudela",
+      "start": "2026-12-08T09:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T10:00:00+01:00",
+      "end": "2026-12-08T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T10:00:00+01:00",
+      "end": "2026-12-08T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T10:00:00+01:00",
+      "end": "2026-12-08T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T10:00:00+01:00",
+      "end": "2026-12-08T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T21:00:00+01:00",
+      "end": "2026-12-09T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T21:00:00+01:00",
+      "end": "2026-12-09T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T21:00:00+01:00",
+      "end": "2026-12-09T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T21:00:00+01:00",
+      "end": "2026-12-09T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-08T21:00:00+01:00",
+      "end": "2026-12-09T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00029",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-08T21:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tierra Estella/Estellerria (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00535",
+      "zone": "Tudela",
+      "start": "2026-12-08T21:00:00+01:00",
+      "end": "2026-12-09T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tudela (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00481",
+      "zone": "Altsasu/Alsasua",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Altsasu/Alsasua (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00668",
+      "zone": "Aoiz - Auritz/Burguete",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-09T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Aoiz - Auritz/Burguete (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00097",
+      "zone": "Carcastillo-Olite",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Carcastillo-Olite (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00396",
+      "zone": "Doneztebe/Santesteban - Elizondo",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Doneztebe/Santesteban - Elizondo (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00127",
+      "zone": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00277",
+      "zone": "Isaba - Salazar",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-09T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Isaba - Salazar (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00669",
+      "zone": "Lesaka",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lesaka (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00120",
+      "zone": "Lodosa",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lodosa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00718",
+      "zone": "Los Arcos - Viana",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Los Arcos - Viana (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00117",
+      "zone": "Peralta",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Peralta (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00234",
+      "zone": "Puente la Reina/Gares",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-09T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Puente la Reina/Gares (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00623",
+      "zone": "San Adrián",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "San Adrián (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00410",
+      "zone": "Sangüesa",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Sangüesa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00463",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Tafalla - Artajona (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00617",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-09T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tafalla - Artajona (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00245",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-09T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00420",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-09T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00419",
+      "zone": "Tudela",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-09T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tudela (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00094",
+      "zone": "Área de Tudela",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00354",
+      "zone": "Área de Tudela",
+      "start": "2026-12-09T09:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00011",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T10:00:00+01:00",
+      "end": "2026-12-09T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00311",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T10:00:00+01:00",
+      "end": "2026-12-09T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00618",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T10:00:00+01:00",
+      "end": "2026-12-09T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T10:00:00+01:00",
+      "end": "2026-12-09T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T21:00:00+01:00",
+      "end": "2026-12-10T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T21:00:00+01:00",
+      "end": "2026-12-10T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T21:00:00+01:00",
+      "end": "2026-12-10T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T21:00:00+01:00",
+      "end": "2026-12-10T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-09T21:00:00+01:00",
+      "end": "2026-12-10T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00420",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-09T21:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tierra Estella/Estellerria (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00419",
+      "zone": "Tudela",
+      "start": "2026-12-09T21:00:00+01:00",
+      "end": "2026-12-10T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tudela (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00481",
+      "zone": "Altsasu/Alsasua",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Altsasu/Alsasua (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00668",
+      "zone": "Aoiz - Auritz/Burguete",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-10T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Aoiz - Auritz/Burguete (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00097",
+      "zone": "Carcastillo-Olite",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Carcastillo-Olite (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00396",
+      "zone": "Doneztebe/Santesteban - Elizondo",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Doneztebe/Santesteban - Elizondo (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00127",
+      "zone": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00277",
+      "zone": "Isaba - Salazar",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-10T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Isaba - Salazar (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00669",
+      "zone": "Lesaka",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lesaka (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00017",
+      "zone": "Lodosa",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lodosa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00718",
+      "zone": "Los Arcos - Viana",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Los Arcos - Viana (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00117",
+      "zone": "Peralta",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Peralta (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00234",
+      "zone": "Puente la Reina/Gares",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-10T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Puente la Reina/Gares (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00623",
+      "zone": "San Adrián",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "San Adrián (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00410",
+      "zone": "Sangüesa",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Sangüesa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00463",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Tafalla - Artajona (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00617",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-10T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tafalla - Artajona (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00245",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-10T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00482",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-10T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00761",
+      "zone": "Tudela",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-10T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tudela (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00094",
+      "zone": "Área de Tudela",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00354",
+      "zone": "Área de Tudela",
+      "start": "2026-12-10T09:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00201",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T10:00:00+01:00",
+      "end": "2026-12-10T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00455",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T10:00:00+01:00",
+      "end": "2026-12-10T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00480",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T10:00:00+01:00",
+      "end": "2026-12-10T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00822",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T10:00:00+01:00",
+      "end": "2026-12-10T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T21:00:00+01:00",
+      "end": "2026-12-11T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T21:00:00+01:00",
+      "end": "2026-12-11T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T21:00:00+01:00",
+      "end": "2026-12-11T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T21:00:00+01:00",
+      "end": "2026-12-11T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-10T21:00:00+01:00",
+      "end": "2026-12-11T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00482",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-10T21:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tierra Estella/Estellerria (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00424",
+      "zone": "Tudela",
+      "start": "2026-12-10T21:00:00+01:00",
+      "end": "2026-12-11T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tudela (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00481",
+      "zone": "Altsasu/Alsasua",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Altsasu/Alsasua (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00668",
+      "zone": "Aoiz - Auritz/Burguete",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-11T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Aoiz - Auritz/Burguete (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00097",
+      "zone": "Carcastillo-Olite",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Carcastillo-Olite (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00396",
+      "zone": "Doneztebe/Santesteban - Elizondo",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Doneztebe/Santesteban - Elizondo (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00127",
+      "zone": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00277",
+      "zone": "Isaba - Salazar",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-11T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Isaba - Salazar (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00669",
+      "zone": "Lesaka",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lesaka (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00017",
+      "zone": "Lodosa",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lodosa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00718",
+      "zone": "Los Arcos - Viana",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Los Arcos - Viana (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00117",
+      "zone": "Peralta",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Peralta (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00234",
+      "zone": "Puente la Reina/Gares",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-11T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Puente la Reina/Gares (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00623",
+      "zone": "San Adrián",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "San Adrián (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00410",
+      "zone": "Sangüesa",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Sangüesa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00463",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Tafalla - Artajona (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00617",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-11T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tafalla - Artajona (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00026",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-11T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00245",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-11T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00777",
+      "zone": "Tudela",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-11T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tudela (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00094",
+      "zone": "Área de Tudela",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00354",
+      "zone": "Área de Tudela",
+      "start": "2026-12-11T09:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00160",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T10:00:00+01:00",
+      "end": "2026-12-11T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00618",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T10:00:00+01:00",
+      "end": "2026-12-11T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T10:00:00+01:00",
+      "end": "2026-12-11T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T10:00:00+01:00",
+      "end": "2026-12-11T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T21:00:00+01:00",
+      "end": "2026-12-12T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T21:00:00+01:00",
+      "end": "2026-12-12T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T21:00:00+01:00",
+      "end": "2026-12-12T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T21:00:00+01:00",
+      "end": "2026-12-12T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-11T21:00:00+01:00",
+      "end": "2026-12-12T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00549",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-11T21:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tierra Estella/Estellerria (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00630",
+      "zone": "Tudela",
+      "start": "2026-12-11T21:00:00+01:00",
+      "end": "2026-12-12T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tudela (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00481",
+      "zone": "Altsasu/Alsasua",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Altsasu/Alsasua (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00322",
+      "zone": "Aoiz - Auritz/Burguete",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-12T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Aoiz - Auritz/Burguete (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00097",
+      "zone": "Carcastillo-Olite",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Carcastillo-Olite (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00396",
+      "zone": "Doneztebe/Santesteban - Elizondo",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Doneztebe/Santesteban - Elizondo (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00127",
+      "zone": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00277",
+      "zone": "Isaba - Salazar",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-12T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Isaba - Salazar (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00669",
+      "zone": "Lesaka",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lesaka (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00017",
+      "zone": "Lodosa",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lodosa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00718",
+      "zone": "Los Arcos - Viana",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Los Arcos - Viana (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00117",
+      "zone": "Peralta",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Peralta (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00234",
+      "zone": "Puente la Reina/Gares",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-12T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Puente la Reina/Gares (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00440",
+      "zone": "San Adrián",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "San Adrián (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00410",
+      "zone": "Sangüesa",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Sangüesa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00463",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Tafalla - Artajona (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00617",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-12T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tafalla - Artajona (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00245",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-12T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00393",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-12T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00688",
+      "zone": "Tudela",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-12T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tudela (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00094",
+      "zone": "Área de Tudela",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00354",
+      "zone": "Área de Tudela",
+      "start": "2026-12-12T09:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T10:00:00+01:00",
+      "end": "2026-12-12T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T10:00:00+01:00",
+      "end": "2026-12-12T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T10:00:00+01:00",
+      "end": "2026-12-12T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T10:00:00+01:00",
+      "end": "2026-12-12T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T21:00:00+01:00",
+      "end": "2026-12-13T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T21:00:00+01:00",
+      "end": "2026-12-13T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T21:00:00+01:00",
+      "end": "2026-12-13T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T21:00:00+01:00",
+      "end": "2026-12-13T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-12T21:00:00+01:00",
+      "end": "2026-12-13T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00393",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-12T21:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tierra Estella/Estellerria (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00688",
+      "zone": "Tudela",
+      "start": "2026-12-12T21:00:00+01:00",
+      "end": "2026-12-13T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tudela (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00481",
+      "zone": "Altsasu/Alsasua",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Altsasu/Alsasua (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00322",
+      "zone": "Aoiz - Auritz/Burguete",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-13T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Aoiz - Auritz/Burguete (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00097",
+      "zone": "Carcastillo-Olite",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Carcastillo-Olite (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00396",
+      "zone": "Doneztebe/Santesteban - Elizondo",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Doneztebe/Santesteban - Elizondo (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00127",
+      "zone": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Etxarri Aranatz - Irurtzun - Leitza - Ulzama (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00277",
+      "zone": "Isaba - Salazar",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-13T20:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Isaba - Salazar (9-20 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00669",
+      "zone": "Lesaka",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lesaka (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00017",
+      "zone": "Lodosa",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Lodosa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00718",
+      "zone": "Los Arcos - Viana",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Los Arcos - Viana (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00117",
+      "zone": "Peralta",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Peralta (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00234",
+      "zone": "Puente la Reina/Gares",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-13T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Puente la Reina/Gares (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00440",
+      "zone": "San Adrián",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "San Adrián (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00410",
+      "zone": "Sangüesa",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Sangüesa (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00463",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Tafalla - Artajona (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00617",
+      "zone": "Tafalla - Artajona",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-13T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tafalla - Artajona (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00245",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-13T22:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-22 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00503",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-13T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tierra Estella/Estellerria (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00761",
+      "zone": "Tudela",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-13T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Tudela (9-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00094",
+      "zone": "Área de Tudela",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00354",
+      "zone": "Área de Tudela",
+      "start": "2026-12-13T09:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "24h",
+      "raw_label": "Área de Tudela (9-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T10:00:00+01:00",
+      "end": "2026-12-13T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00682",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T10:00:00+01:00",
+      "end": "2026-12-13T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T10:00:00+01:00",
+      "end": "2026-12-13T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T10:00:00+01:00",
+      "end": "2026-12-13T21:00:00+01:00",
+      "kind": "diurna",
+      "raw_label": "Pamplona y comarca/Iruñerria (10-21 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00205",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T21:00:00+01:00",
+      "end": "2026-12-14T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00550",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T21:00:00+01:00",
+      "end": "2026-12-14T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00731",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T21:00:00+01:00",
+      "end": "2026-12-14T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00739",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T21:00:00+01:00",
+      "end": "2026-12-14T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00831",
+      "zone": "Pamplona y comarca/Iruñerria",
+      "start": "2026-12-13T21:00:00+01:00",
+      "end": "2026-12-14T10:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Pamplona y comarca/Iruñerria (21-10 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00503",
+      "zone": "Tierra Estella/Estellerria",
+      "start": "2026-12-13T21:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
+      "kind": "nocturna",
+      "raw_label": "Tierra Estella/Estellerria (21-9 h)",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "NA:F00761",
+      "zone": "Tudela",
+      "start": "2026-12-13T21:00:00+01:00",
+      "end": "2026-12-14T09:00:00+01:00",
       "kind": "nocturna",
       "raw_label": "Tudela (21-9 h)",
       "times_exact": true
