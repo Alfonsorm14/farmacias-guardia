@@ -11859,6 +11859,16 @@
 "lon": -0.8863247,
 "precision": "portal"
 },
+"ZGZ:8783": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Pº. Constitución, 6",
+"fuente": "ayto_zaragoza",
+"lat": 41.647582,
+"localidad": "Zaragoza",
+"lon": -0.8837186,
+"precision": "portal"
+},
 "ZGZ:8788": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -12357,6 +12367,16 @@
 "lat": 41.6494907,
 "localidad": "Zaragoza",
 "lon": -0.9074818,
+"precision": "portal"
+},
+"ZGZ:8929": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ María de Aragón, 22",
+"fuente": "ayto_zaragoza",
+"lat": 41.6413878,
+"localidad": "Zaragoza",
+"lon": -0.8632386,
 "precision": "portal"
 },
 "ZGZ:8930": {

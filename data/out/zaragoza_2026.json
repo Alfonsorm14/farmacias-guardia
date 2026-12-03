@@ -710,6 +710,19 @@
       ]
     },
     {
+      "id": "ZGZ:8783",
+      "region": "02",
+      "holder": "Gasco Lagunas, Ana María",
+      "address": "Pº. Constitución, 6",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976229947",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Centro-Junto a Plaza Paraíso"
+      ]
+    },
+    {
       "id": "ZGZ:8788",
       "region": "02",
       "holder": "Gandara Rodriguez de Campoamor, Norberto",
@@ -1358,6 +1371,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Delicias-Entrada por Vía Univérsitas"
+      ]
+    },
+    {
+      "id": "ZGZ:8929",
+      "region": "02",
+      "holder": "Torres Ferrandez, Luis",
+      "address": "C/ María de Aragón, 22",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976599043",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Las Fuentes- Frente Parque Torre Ramona"
       ]
     },
     {
@@ -3477,66 +3503,66 @@
       "times_exact": true
     },
     {
-      "pharmacy_id": "ZGZ:8737",
-      "zone": "ZARAGOZA - Sector Arrabal",
-      "start": "2026-12-02T09:15:00+01:00",
-      "end": "2026-12-03T09:15:00+01:00",
+      "pharmacy_id": "ZGZ:8693",
+      "zone": "ZARAGOZA - Sector Avda. Cataluña-Barrio La Jota",
+      "start": "2026-12-03T09:15:00+01:00",
+      "end": "2026-12-04T09:15:00+01:00",
       "kind": "24h",
-      "raw_label": "T-16 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "raw_label": "T-17 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     },
     {
-      "pharmacy_id": "ZGZ:8970",
-      "zone": "ZARAGOZA - Sector Avda. Cataluña",
-      "start": "2026-12-02T09:15:00+01:00",
-      "end": "2026-12-03T09:15:00+01:00",
+      "pharmacy_id": "ZGZ:8783",
+      "zone": "ZARAGOZA - Sector Centro-Junto a Plaza Paraíso",
+      "start": "2026-12-03T09:15:00+01:00",
+      "end": "2026-12-04T09:15:00+01:00",
       "kind": "24h",
-      "raw_label": "T-16 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "raw_label": "T-17 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     },
     {
-      "pharmacy_id": "ZGZ:8735",
-      "zone": "ZARAGOZA - Sector Centro-Esquina Ramón y Cajal",
-      "start": "2026-12-02T09:15:00+01:00",
-      "end": "2026-12-03T09:15:00+01:00",
+      "pharmacy_id": "ZGZ:8679",
+      "zone": "ZARAGOZA - Sector Delicias",
+      "start": "2026-12-03T09:15:00+01:00",
+      "end": "2026-12-04T09:15:00+01:00",
       "kind": "24h",
-      "raw_label": "T-16 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "raw_label": "T-17 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     },
     {
-      "pharmacy_id": "ZGZ:8928",
-      "zone": "ZARAGOZA - Sector Delicias-Entrada por Vía Univérsitas",
-      "start": "2026-12-02T09:15:00+01:00",
-      "end": "2026-12-03T09:15:00+01:00",
+      "pharmacy_id": "ZGZ:8801",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina C/ Biarritz-Urb. La Bombarda",
+      "start": "2026-12-03T09:15:00+01:00",
+      "end": "2026-12-04T09:15:00+01:00",
       "kind": "24h",
-      "raw_label": "T-16 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "raw_label": "T-17 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     },
     {
       "pharmacy_id": "ZGZ:8860",
       "zone": "ZARAGOZA - Sector Gran Vía",
-      "start": "2026-12-02T09:15:00+01:00",
-      "end": "2026-12-03T09:15:00+01:00",
+      "start": "2026-12-03T09:15:00+01:00",
+      "end": "2026-12-04T09:15:00+01:00",
       "kind": "24h",
-      "raw_label": "T-16 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "raw_label": "T-17 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     },
     {
-      "pharmacy_id": "ZGZ:8753",
-      "zone": "ZARAGOZA - Sector Las Fuentes",
-      "start": "2026-12-02T09:15:00+01:00",
-      "end": "2026-12-03T09:15:00+01:00",
+      "pharmacy_id": "ZGZ:8929",
+      "zone": "ZARAGOZA - Sector Las Fuentes- Frente Parque Torre Ramona",
+      "start": "2026-12-03T09:15:00+01:00",
+      "end": "2026-12-04T09:15:00+01:00",
       "kind": "24h",
-      "raw_label": "T-16 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "raw_label": "T-17 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     },
     {
       "pharmacy_id": "ZGZ:8845",
       "zone": "ZARAGOZA - Sector Romareda-Frente Romareda, entre Hosp. Miguel Servet y 3er Cinturón",
-      "start": "2026-12-02T09:15:00+01:00",
-      "end": "2026-12-03T09:15:00+01:00",
+      "start": "2026-12-03T09:15:00+01:00",
+      "end": "2026-12-04T09:15:00+01:00",
       "kind": "24h",
-      "raw_label": "T-16 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "raw_label": "T-17 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     }
   ],
