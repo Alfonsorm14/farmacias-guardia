@@ -11319,6 +11319,16 @@
 "lon": -0.9221594,
 "precision": "portal"
 },
+"ZGZ:20444": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ La Caza, 11",
+"fuente": "ayto_zaragoza",
+"lat": 41.6150414,
+"localidad": "Zaragoza",
+"lon": -0.9263254,
+"precision": "portal"
+},
 "ZGZ:20445": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -12159,6 +12169,16 @@
 "lon": -0.8850491,
 "precision": "portal"
 },
+"ZGZ:8812": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. Francisco de Goya, 72",
+"fuente": "ayto_zaragoza",
+"lat": 41.6457134,
+"localidad": "Zaragoza",
+"lon": -0.8931898,
+"precision": "portal"
+},
 "ZGZ:8814": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -12387,6 +12407,16 @@
 "lat": 41.6270895,
 "localidad": "Zaragoza",
 "lon": -0.8808768,
+"precision": "portal"
+},
+"ZGZ:8850": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Conde de Aranda, 53",
+"fuente": "ayto_zaragoza",
+"lat": 41.6553149,
+"localidad": "Zaragoza",
+"lon": -0.8895646,
 "precision": "portal"
 },
 "ZGZ:8853": {
