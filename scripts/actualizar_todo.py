@@ -10,7 +10,7 @@ Pasos:
 5. Exporta la instantánea de la app (app/assets/snapshot.json) y regenera los casos del test de
    paridad app/API (app/test/fixtures/paridad_api.json).
 
-Baleares y Murcia son anuales: sus PDF se descargan a mano cuando sale el año nuevo.
+Alicante, Baleares y Murcia son anuales: sus ficheros se descargan a mano cuando sale el año nuevo.
 
 Uso (Windows, desde la carpeta del proyecto):
     .venv\\Scripts\\python scripts\\actualizar_todo.py
@@ -122,6 +122,7 @@ def main() -> int:
             _descargar_madrid_csv()
         except (OSError, ValueError, KeyError) as exc:
             print(f"Madrid CSV: descarga fallida ({exc}); se usa lo ya guardado.")
+    _run("scripts/run_alicante.py")
     _run("scripts/run_navarra.py")
     _run("scripts/run_madrid.py")
     _run("scripts/run_zaragoza.py")
