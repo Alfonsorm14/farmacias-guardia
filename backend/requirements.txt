@@ -6,3 +6,5 @@ pytest>=8.0.0
 # Justificación tzdata: En sistemas Windows, la librería estándar zoneinfo requiere tzdata
 # para disponer de la base de datos de zonas horarias IANA (Europe/Madrid).
 tzdata>=2026.1
+# Justificación openpyxl: el parser de Alicante (ingesta/parsers/alicante.py) lee los Excel del COF.
+openpyxl>=3.1.0
