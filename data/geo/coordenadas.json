@@ -1,4 +1,6674 @@
 {
+"ALC:100002": {
+"consulta": "CALLE ADSUBIA, 9 | Ondara, Ondara",
+"cp": null,
+"direccion": "C/ ADSUBIA, 9D",
+"fuente": "cartociudad",
+"lat": 38.8174503,
+"localidad": "Ondara",
+"lon": 0.0239526,
+"precision": "portal"
+},
+"ALC:100005": {
+"consulta": "PLAZA DE ESPAÑA, 10 | Pinoso, el Pinós/Pinoso",
+"cp": null,
+"direccion": "PLAZA DE ESPAÑA, Nº10",
+"fuente": "cartociudad",
+"lat": 38.4034139,
+"localidad": "Pinoso",
+"lon": -1.0410148,
+"precision": "portal"
+},
+"ALC:100010": {
+"consulta": "AVENIDA JUAN CARLOS I, 18 | Elche/Elx, Elx/Elche",
+"cp": null,
+"direccion": "AV. JUAN CARLOS I, Nº18",
+"fuente": "cartociudad",
+"lat": 38.266482,
+"localidad": "Elche/Elx",
+"lon": -0.6932718,
+"precision": "calle"
+},
+"ALC:100013": {
+"consulta": "CALLE CARLOS GALIANA, 11 | Callosa De Segura, Callosa de Segura",
+"cp": null,
+"direccion": "C/ CARLOS GALIANA, Nº11",
+"fuente": "cartociudad",
+"lat": 38.1236955,
+"localidad": "Callosa de Segura",
+"lon": -0.8792681,
+"precision": "portal"
+},
+"ALC:100019": {
+"consulta": "AVENIDA CONDE DE ALTEA, 32 | Calpe/Calp, Calp",
+"cp": null,
+"direccion": "AV. CONDE DE ALTEA, Nº32",
+"fuente": "cartociudad",
+"lat": 38.6443573,
+"localidad": "Calpe/Calp",
+"lon": 0.0392377,
+"precision": "portal"
+},
+"ALC:100021": {
+"consulta": "CALLE RAMON Y CAJAL, 4 | Pinoso, el Pinós/Pinoso",
+"cp": null,
+"direccion": "C/ RAMON Y CAJAL, Nº4",
+"fuente": "cartociudad",
+"lat": 38.4025799,
+"localidad": "Pinoso",
+"lon": -1.0422936,
+"precision": "calle"
+},
+"ALC:100024": {
+"consulta": "CALLE CORTES VALENCIANAS, 4 | Jijona/Xixona, Xixona/Jijona",
+"cp": null,
+"direccion": "C/ CORTES VALENCIANAS, Nº4",
+"fuente": "cartociudad",
+"lat": 38.5316301,
+"localidad": "Jijona/Xixona",
+"lon": -0.5050471,
+"precision": "portal"
+},
+"ALC:100028": {
+"consulta": "CALLE CASTAÑOS, 9 | Alicante/Alacant, Alacant/Alicante",
+"cp": null,
+"direccion": "C/ CASTAÑOS, Nº9",
+"fuente": "cartociudad",
+"lat": 38.3448607,
+"localidad": "Alicante/Alacant",
+"lon": -0.4852279,
+"precision": "portal"
+},
+"ALC:100029": {
+"consulta": "CALLE PINTOR PICASSO, 1 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ PINTOR PICASSO, Nº1",
+"fuente": "cartociudad",
+"lat": 38.3957513,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5243309,
+"precision": "portal"
+},
+"ALC:100033": {
+"consulta": "CALLE SAN LORENZO, 25 | Alcoy/Alcoi, Alcoi/Alcoy",
+"cp": null,
+"direccion": "C/ SAN LORENZO, Nº25",
+"fuente": "nucleus_centroid",
+"lat": 38.6970717,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4650227,
+"precision": "localidad"
+},
+"ALC:100035": {
+"consulta": "AVENIDA CONSTITUCION, 10 | Jijona/Xixona, Xixona/Jijona",
+"cp": null,
+"direccion": "AV. CONSTITUCION, Nº10",
+"fuente": "cartociudad",
+"lat": 38.5396144,
+"localidad": "Jijona/Xixona",
+"lon": -0.5070521,
+"precision": "portal"
+},
+"ALC:100037": {
+"consulta": "PLAZA DE ESPAÑA, 9 | Callosa D'En Sarrià, Callosa d'en Sarrià",
+"cp": null,
+"direccion": "PLAZA DE ESPAÑA, 9 (APDO DE CORREOS 65)",
+"fuente": "cartociudad",
+"lat": 38.6514708,
+"localidad": "Callosa d'En Sarrià",
+"lon": -0.1225461,
+"precision": "portal"
+},
+"ALC:100041": {
+"consulta": "CALLE PADRE ANDRES IVARS, 1 | Benissa, Benissa",
+"cp": null,
+"direccion": "C/ PADRE ANDRES IVARS, Nº1",
+"fuente": "cartociudad",
+"lat": 38.7155104,
+"localidad": "Benissa",
+"lon": 0.0516477,
+"precision": "calle"
+},
+"ALC:100045": {
+"consulta": "CALLE PINTOR CASANOVA, 8 | Alcoy/Alcoi, Alcoi/Alcoy",
+"cp": null,
+"direccion": "C/ PINTOR CASANOVA, Nº8",
+"fuente": "nominatim",
+"lat": 38.7000155,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4733591,
+"precision": "calle"
+},
+"ALC:100046": {
+"consulta": "CALLE SAN CRISTOBAL, 9 | Biar, Biar",
+"cp": null,
+"direccion": "C/ SAN CRISTOBAL, Nº9",
+"fuente": "cartociudad",
+"lat": 38.6285954,
+"localidad": "Biar",
+"lon": -0.7631252,
+"precision": "portal"
+},
+"ALC:100050": {
+"consulta": "AVENIDA JUAN CARLOS I, 2 | Villajoyosa/Vila Joiosa (La), la Vila Joiosa/Villajoyosa",
+"cp": null,
+"direccion": "AV. JUAN CARLOS I, Nº2",
+"fuente": "cartociudad",
+"lat": 38.5078651,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.232559,
+"precision": "portal"
+},
+"ALC:100062": {
+"consulta": "AVENIDA RAMBLA, 24 | Sant Joan D'Alacant, Sant Joan d'Alacant",
+"cp": null,
+"direccion": "AV. RAMBLA, Nº24",
+"fuente": "nucleus_centroid",
+"lat": 38.4008453,
+"localidad": "Sant Joan d'Alacant",
+"lon": -0.4329233,
+"precision": "localidad"
+},
+"ALC:100064": {
+"consulta": "AVENIDA DE ALCOY, 90 | Alicante/Alacant, Alacant/Alicante",
+"cp": null,
+"direccion": "AV. DE ALCOY, Nº90",
+"fuente": "cartociudad",
+"lat": 38.3595098,
+"localidad": "Alicante/Alacant",
+"lon": -0.4908968,
+"precision": "calle"
+},
+"ALC:100068": {
+"consulta": "CALLE MARIA CRISTINA, 113 | Novelda, Novelda",
+"cp": null,
+"direccion": "C/ MARIA CRISTINA, Nº113",
+"fuente": "cartociudad",
+"lat": 38.3824115,
+"localidad": "Novelda",
+"lon": -0.7610894,
+"precision": "portal"
+},
+"ALC:100071": {
+"consulta": "CALLE JOSE SANCHEZ SAEZ, 50 | Elche/Elx, Elx/Elche",
+"cp": null,
+"direccion": "C/ JOSE SANCHEZ SAEZ, Nº50",
+"fuente": "cartociudad",
+"lat": 38.2733774,
+"localidad": "Elche/Elx",
+"lon": -0.683896,
+"precision": "portal"
+},
+"ALC:100073": {
+"consulta": "CALLE LUIS MARTI, 7 | Monóvar",
+"cp": null,
+"direccion": "C/ LUIS MARTI, Nº7",
+"fuente": "cartociudad",
+"lat": 38.4364239,
+"localidad": "Monóvar/Monòver",
+"lon": -0.8390532,
+"precision": "portal"
+},
+"ALC:100080": {
+"consulta": "CALLE HIST. VTE. RAMOS, 28 | Alicante",
+"cp": null,
+"direccion": "C/ HIST. VTE. RAMOS, Nº28 L-8 URB. PQ. AZALEAS",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100081": {
+"consulta": "AVENIDA MARQUES DE CAMPO, 48 | Denia",
+"cp": null,
+"direccion": "AV. MARQUES DE CAMPO, Nº48",
+"fuente": "cartociudad",
+"lat": 38.8407072,
+"localidad": "Denia",
+"lon": 0.1099075,
+"precision": "portal"
+},
+"ALC:100082": {
+"consulta": "CALLE NUEVA, 2 | Elda",
+"cp": null,
+"direccion": "C/ NUEVA, Nº2",
+"fuente": "cartociudad",
+"lat": 38.4776775,
+"localidad": "Elda",
+"lon": -0.7968531,
+"precision": "portal"
+},
+"ALC:100083": {
+"consulta": "CALLE LES BARQUES, 6 | Elche",
+"cp": null,
+"direccion": "C/ LES BARQUES, Nº6",
+"fuente": "cartociudad",
+"lat": 38.2638186,
+"localidad": "Elche/Elx",
+"lon": -0.6985764,
+"precision": "calle"
+},
+"ALC:100085": {
+"consulta": "CALLE COLON, 39 | Villajoyosa",
+"cp": null,
+"direccion": "C/ COLON, Nº39",
+"fuente": "cartociudad",
+"lat": 38.5076669,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2303698,
+"precision": "portal"
+},
+"ALC:100087": {
+"consulta": "CALLE CORREDERA, 33 | Elche",
+"cp": null,
+"direccion": "C/ CORREDERA, Nº33 (GLORIETA)",
+"fuente": "cartociudad",
+"lat": 38.2661588,
+"localidad": "Elche/Elx",
+"lon": -0.696123,
+"precision": "calle"
+},
+"ALC:100089": {
+"consulta": "CALLE VALERO, 55 | Elche",
+"cp": null,
+"direccion": "C/ BLAS VALERO, Nº55",
+"fuente": "cartociudad",
+"lat": 38.2682953,
+"localidad": "Elche/Elx",
+"lon": -0.7016287,
+"precision": "portal"
+},
+"ALC:100094": {
+"consulta": "AVENIDA ALFONSO X EL SABIO, 34 | Alicante",
+"cp": null,
+"direccion": "AV. ALFONSO X EL SABIO, Nº34",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100095": {
+"consulta": "PARQUE DOCTOR CALATAYUD, 12 | Aspe",
+"cp": null,
+"direccion": "PARQUE DR. CALATAYUD, Nº12",
+"fuente": "cartociudad",
+"lat": 38.3464221,
+"localidad": "Aspe",
+"lon": -0.767007,
+"precision": "portal"
+},
+"ALC:100097": {
+"consulta": "CALLE OLIVINO, 6 | Alicante",
+"cp": null,
+"direccion": "C/ OLIVINO, Nº6  BAJO COLONIA REQUENA",
+"fuente": "cartociudad",
+"lat": 38.3736436,
+"localidad": "Alicante/Alacant",
+"lon": -0.4863468,
+"precision": "portal"
+},
+"ALC:100099": {
+"consulta": "CALLE RAMON Y CAJAL, 6 | Albatera",
+"cp": null,
+"direccion": "C/ RAMON Y CAJAL, Nº6",
+"fuente": "cartociudad",
+"lat": 38.1782874,
+"localidad": "Albatera",
+"lon": -0.8695211,
+"precision": "portal"
+},
+"ALC:100104": {
+"consulta": "PLAZA RUPERTO CHAPI, 2 | Crevillent",
+"cp": null,
+"direccion": "PLAZA RUPERTO CHAPI, Nº2",
+"fuente": "casco_centroid",
+"lat": 38.2467165,
+"localidad": "Crevillent",
+"lon": -0.8075517,
+"precision": "localidad"
+},
+"ALC:100105": {
+"consulta": "CALLE MAYOR, 166 | Monóvar",
+"cp": null,
+"direccion": "C/ MAYOR, Nº166",
+"fuente": "nominatim",
+"lat": 38.4380233,
+"localidad": "Monóvar/Monòver",
+"lon": -0.8423706,
+"precision": "calle"
+},
+"ALC:100108": {
+"consulta": "AVENIDA MIRIAM, 4 | Alicante",
+"cp": null,
+"direccion": "AV. MIRIAM BLASCO, Nº4 LOCAL 2",
+"fuente": "nominatim",
+"lat": 38.3677425,
+"localidad": "Alicante/Alacant",
+"lon": -0.4343121,
+"precision": "calle"
+},
+"ALC:100111": {
+"consulta": "CALLE PADRE MANJON, 11 | Elda",
+"cp": null,
+"direccion": "C/ PADRE MANJON, Nº11",
+"fuente": "cartociudad",
+"lat": 38.4752552,
+"localidad": "Elda",
+"lon": -0.7948094,
+"precision": "portal"
+},
+"ALC:100114": {
+"consulta": "AVENIDA ALFONSO EL SABIO, 13 | Alicante",
+"cp": null,
+"direccion": "AV. ALFONSO EL SABIO Nº13",
+"fuente": "cartociudad",
+"lat": 38.3473897,
+"localidad": "Alicante/Alacant",
+"lon": -0.4865092,
+"precision": "portal"
+},
+"ALC:100116": {
+"consulta": "CALLE MALECON DEL CARMEN, 1 | Rojales",
+"cp": null,
+"direccion": "C/ MALECON DEL CARMEN, Nº1",
+"fuente": "nominatim",
+"lat": 38.0879886,
+"localidad": "Rojales",
+"lon": -0.7237949,
+"precision": "portal"
+},
+"ALC:100122": {
+"consulta": "CALLE CID, 64 | Alcoy",
+"cp": null,
+"direccion": "C/ CID, Nº64",
+"fuente": "nominatim",
+"lat": 38.7043715,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4754925,
+"precision": "portal"
+},
+"ALC:100124": {
+"consulta": "AVENIDA JAUME I, 6 | Alicante",
+"cp": null,
+"direccion": "AV. JAUME I, 6A",
+"fuente": "cartociudad",
+"lat": 38.3628328,
+"localidad": "Alicante/Alacant",
+"lon": -0.5069754,
+"precision": "calle"
+},
+"ALC:100125": {
+"consulta": "AVENIDA CARLOS SOLER | Mutxamel",
+"cp": null,
+"direccion": "AV. CARLOS SOLER, ESQ. C/DEL MAR",
+"fuente": "cartociudad",
+"lat": 38.4143145,
+"localidad": "Mutxamel",
+"lon": -0.4443659,
+"precision": "calle"
+},
+"ALC:100126": {
+"consulta": "CALLE SAN NICOLAS, 18 | Alcoy",
+"cp": null,
+"direccion": "C/ SAN NICOLAS, Nº18",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:100127": {
+"consulta": "PLAZA DE CUBERO, 10 | Orihuela",
+"cp": null,
+"direccion": "PLAZA DE CUBERO, Nº10",
+"fuente": "cartociudad",
+"lat": 38.084737,
+"localidad": "Orihuela",
+"lon": -0.947987,
+"precision": "calle"
+},
+"ALC:100129": {
+"consulta": "CALLE MIGUEL HERNANDEZ, 5 | Dolores",
+"cp": null,
+"direccion": "C/ MIGUEL HERNANDEZ, Nº5",
+"fuente": "cartociudad",
+"lat": 38.1385575,
+"localidad": "Dolores",
+"lon": -0.7694078,
+"precision": "portal"
+},
+"ALC:100130": {
+"consulta": "CALLE VALENCIA, 1 | Alicante",
+"cp": null,
+"direccion": "C/ VALENCIA, Nº1",
+"fuente": "cartociudad",
+"lat": 38.3522654,
+"localidad": "Alicante/Alacant",
+"lon": -0.4838281,
+"precision": "portal"
+},
+"ALC:100131": {
+"consulta": "CALLE PARDO GIMENO, 22 | Alicante",
+"cp": null,
+"direccion": "C/ PARDO GIMENO, Nº22 LOCAL 2",
+"fuente": "cartociudad",
+"lat": 38.3417645,
+"localidad": "Alicante/Alacant",
+"lon": -0.4976876,
+"precision": "portal"
+},
+"ALC:100132": {
+"consulta": "CALLE PINTOR GISBERT, 50 | Alicante",
+"cp": null,
+"direccion": "C/ PINTOR GISBERT, Nº50",
+"fuente": "cartociudad",
+"lat": 38.3479653,
+"localidad": "Alicante/Alacant",
+"lon": -0.497455,
+"precision": "portal"
+},
+"ALC:100133": {
+"consulta": "CALLE LA SEQUIA, 17 | Altea",
+"cp": null,
+"direccion": "C/ LA SEQUIA, Nº17",
+"fuente": "cartociudad",
+"lat": 38.6001687,
+"localidad": "Altea",
+"lon": -0.0491909,
+"precision": "portal"
+},
+"ALC:100136": {
+"consulta": "AVENIDA REINA VICTORIA, 30 | Elche",
+"cp": null,
+"direccion": "AV. REINA VICTORIA, Nº30",
+"fuente": "cartociudad",
+"lat": 38.2653356,
+"localidad": "Elche/Elx",
+"lon": -0.702983,
+"precision": "portal"
+},
+"ALC:100139": {
+"consulta": "CALLE CONSTITUCION, 3 | Denia",
+"cp": null,
+"direccion": "C/ CONSTITUCION, Nº3",
+"fuente": "cartociudad",
+"lat": 38.8407653,
+"localidad": "Denia",
+"lon": 0.105991,
+"precision": "portal"
+},
+"ALC:100150": {
+"consulta": "CALLE ALFONSO XIII, 5 | Orihuela",
+"cp": null,
+"direccion": "C/ ALFONSO XIII, Nº5",
+"fuente": "cartociudad",
+"lat": 38.0858496,
+"localidad": "Orihuela",
+"lon": -0.944347,
+"precision": "portal"
+},
+"ALC:100151": {
+"consulta": "CARRETERA DE ALCOY, 6 | Callosa d'En Sarrià",
+"cp": null,
+"direccion": "CARRETERA DE ALCOY, Nº6",
+"fuente": "osm_farmacia",
+"lat": 38.6500989,
+"localidad": "Callosa d'En Sarrià",
+"lon": -0.122153,
+"precision": "portal"
+},
+"ALC:100157": {
+"consulta": "CALLE ANGEL, 23 | Elche",
+"cp": null,
+"direccion": "C/ ANGEL, Nº23",
+"fuente": "cartociudad",
+"lat": 38.262516,
+"localidad": "Elche/Elx",
+"lon": -0.6970865,
+"precision": "portal"
+},
+"ALC:100158": {
+"consulta": "CALLE SAN JOSE, 42 | Aspe",
+"cp": null,
+"direccion": "C/ SAN JOSE, Nº42",
+"fuente": "cartociudad",
+"lat": 38.3448922,
+"localidad": "Aspe",
+"lon": -0.7697684,
+"precision": "portal"
+},
+"ALC:100162": {
+"consulta": "CALLE MAYOR, 5 | Orba",
+"cp": null,
+"direccion": "C/ MAYOR, Nº5",
+"fuente": "cartociudad",
+"lat": 38.7802477,
+"localidad": "Orba",
+"lon": -0.0634023,
+"precision": "portal"
+},
+"ALC:100165": {
+"consulta": "CALLE ANGEL C. CARRATALA, 2 | Alicante",
+"cp": null,
+"direccion": "C/ ANGEL C. CARRATALA, Nº2",
+"fuente": "cartociudad",
+"lat": 38.3440839,
+"localidad": "Alicante/Alacant",
+"lon": -0.5033786,
+"precision": "portal"
+},
+"ALC:100166": {
+"consulta": "AVENIDA TEODOMIRO, 9 | Orihuela",
+"cp": null,
+"direccion": "AV. TEODOMIRO, Nº9",
+"fuente": "cartociudad",
+"lat": 38.0805861,
+"localidad": "Orihuela",
+"lon": -0.9450311,
+"precision": "portal"
+},
+"ALC:100169": {
+"consulta": "GLORIETA DEPORTISTA JAVIER CABANAS, 9 | Alicante",
+"cp": null,
+"direccion": "GLORIETA DEPORTISTA JAVIER CABANAS, Nº9 L-4 Y 5",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100170": {
+"consulta": "AVENIDA CONSTITUCION, 22 | Callosa de Segura",
+"cp": null,
+"direccion": "AV. CONSTITUCION, Nº22",
+"fuente": "cartociudad",
+"lat": 38.1271489,
+"localidad": "Callosa de Segura",
+"lon": -0.8777225,
+"precision": "portal"
+},
+"ALC:100172": {
+"consulta": "AVENIDA DE FEDERICO SOTO, 24 | Alicante",
+"cp": null,
+"direccion": "AV. DE FEDERICO SOTO, Nº24",
+"fuente": "cartociudad",
+"lat": 38.3455036,
+"localidad": "Alicante/Alacant",
+"lon": -0.490084,
+"precision": "portal"
+},
+"ALC:100175": {
+"consulta": "CALLE JOSE ROMERO LOPEZ, 50 | Elche",
+"cp": null,
+"direccion": "C/ JOSE ROMERO LOPEZ, Nº50",
+"fuente": "cartociudad",
+"lat": 38.2731121,
+"localidad": "Elche/Elx",
+"lon": -0.7047943,
+"precision": "portal"
+},
+"ALC:100176": {
+"consulta": "CALLE JOSE ANTONIO, 8 | San Fulgencio",
+"cp": null,
+"direccion": "C/ JOSE ANTONIO, Nº8",
+"fuente": "casco_centroid",
+"lat": 38.1149482,
+"localidad": "San Fulgencio",
+"lon": -0.7174628,
+"precision": "localidad"
+},
+"ALC:100177": {
+"consulta": "CALLE SAN MATEO, 24 | Alicante",
+"cp": null,
+"direccion": "C/ SAN MATEO, Nº24",
+"fuente": "cartociudad",
+"lat": 38.3574883,
+"localidad": "Alicante/Alacant",
+"lon": -0.4788852,
+"precision": "calle"
+},
+"ALC:100181": {
+"consulta": "CALLE RAMON Y CAJAL, 20 | Pego",
+"cp": null,
+"direccion": "C/ RAMON Y CAJAL, Nº20",
+"fuente": "cartociudad",
+"lat": 38.8410594,
+"localidad": "Pego",
+"lon": -0.1168411,
+"precision": "calle"
+},
+"ALC:100182": {
+"consulta": "CALLE ITALIA, 23 | Alicante",
+"cp": null,
+"direccion": "C/ ITALIA, Nº23 (BOMBEROS)",
+"fuente": "cartociudad",
+"lat": 38.3407338,
+"localidad": "Alicante/Alacant",
+"lon": -0.4903784,
+"precision": "portal"
+},
+"ALC:100184": {
+"consulta": "AVENIDA JIJONA, 44 | Alicante",
+"cp": null,
+"direccion": "AV. JIJONA, Nº44 ESQ. C/CREVILLENTE",
+"fuente": "cartociudad",
+"lat": 38.3578547,
+"localidad": "Alicante/Alacant",
+"lon": -0.4847303,
+"precision": "calle"
+},
+"ALC:100186": {
+"consulta": "CALLE FOGUERER, 2 | Alicante",
+"cp": null,
+"direccion": "C/ FOGUERER, Nº2",
+"fuente": "cartociudad",
+"lat": 38.360458,
+"localidad": "Alicante/Alacant",
+"lon": -0.4801583,
+"precision": "portal"
+},
+"ALC:100187": {
+"consulta": "CALLE FEDERICO GARCIA LORCA, 36 | Elche",
+"cp": null,
+"direccion": "C/ FEDERICO GARCIA LORCA, Nº36",
+"fuente": "cartociudad",
+"lat": 38.2600858,
+"localidad": "Elche/Elx",
+"lon": -0.7032411,
+"precision": "calle"
+},
+"ALC:100188": {
+"consulta": "CALLE PRUDENCIO DE LA VIÑA, 9 | Alicante",
+"cp": null,
+"direccion": "C/ PRUDENCIO DE LA VIÑA, Nº9 ESQ. C/ANDROMEDA, N36",
+"fuente": "cartociudad",
+"lat": 38.3428403,
+"localidad": "Alicante/Alacant",
+"lon": -0.5111754,
+"precision": "portal"
+},
+"ALC:100189": {
+"consulta": "AVENIDA DEL CARMEN, 25 | Cox",
+"cp": null,
+"direccion": "AV. DEL CARMEN, Nº25",
+"fuente": "cartociudad",
+"lat": 38.1418198,
+"localidad": "Cox",
+"lon": -0.8878472,
+"precision": "portal"
+},
+"ALC:100192": {
+"consulta": "CALLE ANTONIO MAURA, 22 | Alicante",
+"cp": null,
+"direccion": "C/ ANTONIO MAURA, 22",
+"fuente": "cartociudad",
+"lat": 38.3555023,
+"localidad": "Alicante/Alacant",
+"lon": -0.4776787,
+"precision": "calle"
+},
+"ALC:100193": {
+"consulta": "CALLE CARLOS TORTOSA, 4 | Monóvar",
+"cp": null,
+"direccion": "C/ CARLOS TORTOSA, Nº4",
+"fuente": null,
+"lat": null,
+"localidad": "Monóvar/Monòver",
+"lon": null,
+"precision": null
+},
+"ALC:100197": {
+"consulta": "PLAZA DIVISION AZUL, 3 | Alicante",
+"cp": null,
+"direccion": "PLAZA DIVISION AZUL, Nº3",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100199": {
+"consulta": "CALLE ANTONIO MACHADO, 43 | Elche",
+"cp": null,
+"direccion": "C/ ANTONIO MACHADO, Nº43",
+"fuente": "cartociudad",
+"lat": 38.2623144,
+"localidad": "Elche/Elx",
+"lon": -0.7059845,
+"precision": "portal"
+},
+"ALC:100201": {
+"consulta": "AVENIDA DE ALICANTE, 24 | Elche",
+"cp": null,
+"direccion": "AV. DE ALICANTE, Nº24",
+"fuente": "cartociudad",
+"lat": 38.2685915,
+"localidad": "Elche/Elx",
+"lon": -0.6858464,
+"precision": "portal"
+},
+"ALC:100203": {
+"consulta": "PASEO DE LOS ABRETS, 7 | Crevillent",
+"cp": null,
+"direccion": "PASEO DE LOS ABRETS, Nº7",
+"fuente": "cartociudad",
+"lat": 38.2503412,
+"localidad": "Crevillent",
+"lon": -0.8077592,
+"precision": "calle"
+},
+"ALC:100206": {
+"consulta": "CALLE ALZAMORA, 19 | Alcoy",
+"cp": null,
+"direccion": "C/ ALZAMORA, Nº19",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:100208": {
+"consulta": "CALLE SEVILLA, 99 | Alicante",
+"cp": null,
+"direccion": "C/ SEVILLA, Nº99",
+"fuente": "cartociudad",
+"lat": 38.3561812,
+"localidad": "Alicante/Alacant",
+"lon": -0.4830744,
+"precision": "portal"
+},
+"ALC:100212": {
+"consulta": "CALLE MAYOR DEL PLA, 38 | Elche",
+"cp": null,
+"direccion": "C/ MAYOR DEL PLA, Nº38",
+"fuente": "cartociudad",
+"lat": 38.2629075,
+"localidad": "Elche/Elx",
+"lon": -0.7026651,
+"precision": "portal"
+},
+"ALC:100215": {
+"consulta": "AVENIDA DE MADRID, 65 | Petrer",
+"cp": null,
+"direccion": "AV. DE MADRID, Nº65",
+"fuente": "cartociudad",
+"lat": 38.4824541,
+"localidad": "Petrer",
+"lon": -0.7867178,
+"precision": "portal"
+},
+"ALC:100216": {
+"consulta": "CALLE SANTIAGO, 2 | Orihuela",
+"cp": null,
+"direccion": "C/ SANTIAGO, Nº2",
+"fuente": "cartociudad",
+"lat": 38.0879149,
+"localidad": "Orihuela",
+"lon": -0.9504618,
+"precision": "portal"
+},
+"ALC:100217": {
+"consulta": "CALLE ARAGON, 9 | Orihuela",
+"cp": null,
+"direccion": "C/ ARAGON, Nº9 ESQ. C/ OCARASA",
+"fuente": "cartociudad",
+"lat": 38.0817107,
+"localidad": "Orihuela",
+"lon": -0.9494375,
+"precision": "portal"
+},
+"ALC:100218": {
+"consulta": "CALLE DIPUTADO ANTONIO GARCIA MIRALLES | Alicante",
+"cp": null,
+"direccion": "C/ DIPUTADO ANTONIO GARCIA MIRALLES S/N ESQ GASTON",
+"fuente": "cartociudad",
+"lat": 38.3690507,
+"localidad": "Alicante/Alacant",
+"lon": -0.4792593,
+"precision": "calle"
+},
+"ALC:100226": {
+"consulta": "AVENIDA REINA VICTORIA, 118 | Elche",
+"cp": null,
+"direccion": "AV. REINA VICTORIA, Nº118",
+"fuente": "cartociudad",
+"lat": 38.2655109,
+"localidad": "Elche/Elx",
+"lon": -0.7094405,
+"precision": "calle"
+},
+"ALC:100229": {
+"consulta": "CALLE FEDERICO GARCIA LORCA, 78 | Elche",
+"cp": null,
+"direccion": "C/ FEDERICO GARCIA LORCA, Nº78",
+"fuente": "cartociudad",
+"lat": 38.2574014,
+"localidad": "Elche/Elx",
+"lon": -0.703402,
+"precision": "portal"
+},
+"ALC:100232": {
+"consulta": "AVENIDA DE LA PAZ, 31 | Ibi",
+"cp": null,
+"direccion": "AV. DE LA PAZ, Nº31",
+"fuente": "cartociudad",
+"lat": 38.6221153,
+"localidad": "Ibi",
+"lon": -0.5790991,
+"precision": "portal"
+},
+"ALC:100236": {
+"consulta": "CALLE MAYOR, 2 | Ràfol d'Almúnia (El)",
+"cp": null,
+"direccion": "C/ MAYOR, Nº2",
+"fuente": "cartociudad",
+"lat": 38.8204262,
+"localidad": "Ràfol d'Almúnia (El)",
+"lon": -0.0526573,
+"precision": "portal"
+},
+"ALC:100237": {
+"consulta": "CALLE VERGEL, 10 | Beniarbeig",
+"cp": null,
+"direccion": "C/ VERGEL, Nº10",
+"fuente": "cartociudad",
+"lat": 38.8230149,
+"localidad": "Beniarbeig",
+"lon": -0.0012594,
+"precision": "portal"
+},
+"ALC:100238": {
+"consulta": "CALLE OLIVER, 51 | Alcoy",
+"cp": null,
+"direccion": "C/ OLIVER, Nº51",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:100240": {
+"consulta": "AVENIDA DUQUE TAMAMES, 39 | Orihuela",
+"cp": null,
+"direccion": "AV. DUQUE TAMAMES, Nº39",
+"fuente": "cartociudad",
+"lat": 38.0821778,
+"localidad": "Orihuela",
+"lon": -0.9427592,
+"precision": "portal"
+},
+"ALC:100243": {
+"consulta": "CALLE DE IBI, 20 | Alcoy",
+"cp": null,
+"direccion": "C/ DE IBI, Nº20",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:100244": {
+"consulta": "CALLE JUAN GIL ALBERT, 13 | Alcoy",
+"cp": null,
+"direccion": "C/ JUAN GIL ALBERT, Nº13",
+"fuente": "cartociudad",
+"lat": 38.706333,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.472459,
+"precision": "portal"
+},
+"ALC:100245": {
+"consulta": "PLAZA DEL PONT, 2 | Elche",
+"cp": null,
+"direccion": "PLAZA DEL PONT, Nº2",
+"fuente": "cartociudad",
+"lat": 38.2631366,
+"localidad": "Elche/Elx",
+"lon": -0.7007936,
+"precision": "portal"
+},
+"ALC:100248": {
+"consulta": "CALLE ROGER DE LAURIA, 5 | Alcoy",
+"cp": null,
+"direccion": "C/ ROGER DE LAURIA, Nº5",
+"fuente": "cartociudad",
+"lat": 38.6960275,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4754862,
+"precision": "portal"
+},
+"ALC:100251": {
+"consulta": "CALLE FRANCESC CANTO, 34 | Elche",
+"cp": null,
+"direccion": "C/ FRANCESC CANTO, Nº 34",
+"fuente": "cartociudad",
+"lat": 38.2650096,
+"localidad": "Elche/Elx",
+"lon": -0.6774408,
+"precision": "calle"
+},
+"ALC:100254": {
+"consulta": "CALLE PELAYO, 14 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ PELAYO, Nº14",
+"fuente": "cartociudad",
+"lat": 38.3951984,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5181725,
+"precision": "portal"
+},
+"ALC:100255": {
+"consulta": "CALLE CRISTOBAL SANZ, 60 | Elche",
+"cp": null,
+"direccion": "C/ CRISTOBAL SANZ, Nº60",
+"fuente": "cartociudad",
+"lat": 38.2690602,
+"localidad": "Elche/Elx",
+"lon": -0.7035687,
+"precision": "portal"
+},
+"ALC:100256": {
+"consulta": "CALLE SABADELL, 10 | Alcoy",
+"cp": null,
+"direccion": "C/ SABADELL, Nº10",
+"fuente": "cartociudad",
+"lat": 38.7089502,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.466933,
+"precision": "calle"
+},
+"ALC:100257": {
+"consulta": "AVD GOLETA, 7 | Alicante",
+"cp": null,
+"direccion": "AVD.GOLETA, Nº7 (CABO HUERTAS)",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100259": {
+"consulta": "AVENIDA ILLICE, 60 | Elche",
+"cp": null,
+"direccion": "AV. ILLICE, Nº60 (TORRELLANO)",
+"fuente": "nominatim",
+"lat": 38.2923904,
+"localidad": "Elche/Elx",
+"lon": -0.5907987,
+"precision": "calle"
+},
+"ALC:100260": {
+"consulta": "CALLE MEXICO, 2 | Elche",
+"cp": null,
+"direccion": "C/MEXICO, Nº2 ESQ. AV. CORTES VALENCIANAS",
+"fuente": "cartociudad",
+"lat": 38.2735836,
+"localidad": "Elche/Elx",
+"lon": -0.7179101,
+"precision": "portal"
+},
+"ALC:100262": {
+"consulta": "CALLE CAPELLETES, 3 | Benitachell",
+"cp": null,
+"direccion": "C/ CAPELLETES Nº3",
+"fuente": "cartociudad",
+"lat": 38.7297304,
+"localidad": "Benitachell/Poble Nou de Benit",
+"lon": 0.1436315,
+"precision": "portal"
+},
+"ALC:100265": {
+"consulta": "CALLE MEJICO, 1 | Elda",
+"cp": null,
+"direccion": "C/ MEJICO, Nº1",
+"fuente": "cartociudad",
+"lat": 38.4713947,
+"localidad": "Elda",
+"lon": -0.7912931,
+"precision": "calle"
+},
+"ALC:100266": {
+"consulta": "CALLE LLAURADORS, 26 | Elche",
+"cp": null,
+"direccion": "C/ LLAURADORS, Nº26",
+"fuente": "cartociudad",
+"lat": 38.25461,
+"localidad": "Elche/Elx",
+"lon": -0.7060399,
+"precision": "portal"
+},
+"ALC:100268": {
+"consulta": "CALLE SANTA ROSA, 19 | Alcoy",
+"cp": null,
+"direccion": "C/ SANTA ROSA, Nº19",
+"fuente": "nominatim",
+"lat": 38.6974252,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4839141,
+"precision": "portal"
+},
+"ALC:100269": {
+"consulta": "CALLE EMILIO HERNANDEZ SELVA, 58 | Elche",
+"cp": null,
+"direccion": "C/ EMILIO HERNANDEZ SELVA, Nº58",
+"fuente": "cartociudad",
+"lat": 38.2718995,
+"localidad": "Elche/Elx",
+"lon": -0.7140388,
+"precision": "calle"
+},
+"ALC:100270": {
+"consulta": "CALLE MARIANO BENLLIURE, 78 | Elche",
+"cp": null,
+"direccion": "C/ MARIANO BENLLIURE, Nº78",
+"fuente": "cartociudad",
+"lat": 38.2631771,
+"localidad": "Elche/Elx",
+"lon": -0.7086736,
+"precision": "calle"
+},
+"ALC:100271": {
+"consulta": "PASEIG DEL COMTAT, 40 | Cocentaina",
+"cp": null,
+"direccion": "PASEIG DEL COMTAT, Nº40",
+"fuente": "casco_centroid",
+"lat": 38.7420049,
+"localidad": "Cocentaina",
+"lon": -0.439828,
+"precision": "localidad"
+},
+"ALC:100272": {
+"consulta": "CALLE ALAMEDA CAMILO SESTO, 55 | Alcoy",
+"cp": null,
+"direccion": "C/ ALAMEDA CAMILO SESTO, 55",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:100273": {
+"consulta": "CALLE VIRGEN DEL SOCORRO, 19 | Alicante",
+"cp": null,
+"direccion": "C/ VIRGEN DEL SOCORRO, Nº19",
+"fuente": "cartociudad",
+"lat": 38.3473566,
+"localidad": "Alicante/Alacant",
+"lon": -0.4763036,
+"precision": "portal"
+},
+"ALC:100276": {
+"consulta": "CALLE MAYOR, 29 | Almoradí",
+"cp": null,
+"direccion": "C/ MAYOR, Nº29 ESQ. C/ MIGUEL HERNANDEZ",
+"fuente": "cartociudad",
+"lat": 38.1081641,
+"localidad": "Almoradí",
+"lon": -0.7937381,
+"precision": "calle"
+},
+"ALC:100277": {
+"consulta": "AVENIDA DE NOVELDA, 63 | Elche",
+"cp": null,
+"direccion": "AV. DE NOVELDA, Nº63",
+"fuente": "cartociudad",
+"lat": 38.2730854,
+"localidad": "Elche/Elx",
+"lon": -0.7117528,
+"precision": "portal"
+},
+"ALC:100278": {
+"consulta": "CALLE MAESTRO LUIS TORREGROSA, 9 | Alicante",
+"cp": null,
+"direccion": "C/ MAESTRO LUIS TORREGROSA, Nº9",
+"fuente": "cartociudad",
+"lat": 38.3593266,
+"localidad": "Alicante/Alacant",
+"lon": -0.4758666,
+"precision": "portal"
+},
+"ALC:100280": {
+"consulta": "AVENIDA LLIBERTAD, 54 | Elche",
+"cp": null,
+"direccion": "AV. LLIBERTAD, Nº54",
+"fuente": "cartociudad",
+"lat": 38.2697861,
+"localidad": "Elche/Elx",
+"lon": -0.7058883,
+"precision": "portal"
+},
+"ALC:100285": {
+"consulta": "CALLE ALPUJARRA, 1 | Elche",
+"cp": null,
+"direccion": "C/ ALPUJARRA, Nº1",
+"fuente": "cartociudad",
+"lat": 38.2672692,
+"localidad": "Elche/Elx",
+"lon": -0.6949923,
+"precision": "portal"
+},
+"ALC:100286": {
+"consulta": "CALLE DE LA FERRERIA, 22 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "C/ DE LA FERRERIA, Nº22",
+"fuente": "cartociudad",
+"lat": 38.575793,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.1008657,
+"precision": "portal"
+},
+"ALC:100290": {
+"consulta": "CALLE ALFONSO XII, 2 | Mutxamel",
+"cp": null,
+"direccion": "C/ ALFONSO XII, Nº2",
+"fuente": "cartociudad",
+"lat": 38.4186646,
+"localidad": "Mutxamel",
+"lon": -0.4471438,
+"precision": "portal"
+},
+"ALC:100292": {
+"consulta": "AVENIDA TEODOMIRO, 10 | Orihuela",
+"cp": null,
+"direccion": "AV. TEODOMIRO, Nº10 Bº",
+"fuente": "cartociudad",
+"lat": 38.0820301,
+"localidad": "Orihuela",
+"lon": -0.9456135,
+"precision": "portal"
+},
+"ALC:100294": {
+"consulta": "CALLE BERGANTIN, 2 | Elche",
+"cp": null,
+"direccion": "C/ BERGANTIN, Nº2 ESQ. C/ JUAN GOSALBEZ (EL ALTET)",
+"fuente": "cartociudad",
+"lat": 38.2722292,
+"localidad": "Elche/Elx",
+"lon": -0.5387026,
+"precision": "portal"
+},
+"ALC:100299": {
+"consulta": "CALLE JUAN BAUTISTA LAFORA, 3 | Alicante",
+"cp": null,
+"direccion": "C/ JUAN BAUTISTA LAFORA, Nº3",
+"fuente": "cartociudad",
+"lat": 38.3449557,
+"localidad": "Alicante/Alacant",
+"lon": -0.4796325,
+"precision": "portal"
+},
+"ALC:100300": {
+"consulta": "CARRETERA HONDON DE LOS FRAILES, 9 | Albatera",
+"cp": null,
+"direccion": "CTRA. HONDON DE LOS FRAILES, Nº9",
+"fuente": "cartociudad",
+"lat": 38.1814664,
+"localidad": "Albatera",
+"lon": -0.8702427,
+"precision": "portal"
+},
+"ALC:100301": {
+"consulta": "AVENIDA REYES CATOLICOS, 85 | Novelda",
+"cp": null,
+"direccion": "AV. REYES CATOLICOS, Nº85",
+"fuente": "cartociudad",
+"lat": 38.379964,
+"localidad": "Novelda",
+"lon": -0.7707475,
+"precision": "calle"
+},
+"ALC:100304": {
+"consulta": "PLAZA DE MADRID, 10 | Elche",
+"cp": null,
+"direccion": "PLAZA DE MADRID, Nº10",
+"fuente": "cartociudad",
+"lat": 38.2690929,
+"localidad": "Elche/Elx",
+"lon": -0.711478,
+"precision": "calle"
+},
+"ALC:100306": {
+"consulta": "AVENIDA DE VILLAJOYOSA, 18 | Alicante",
+"cp": null,
+"direccion": "AV. DE VILLAJOYOSA, Nº18",
+"fuente": "cartociudad",
+"lat": 38.3499315,
+"localidad": "Alicante/Alacant",
+"lon": -0.4719931,
+"precision": "calle"
+},
+"ALC:100310": {
+"consulta": "COLONIA SANTA ISABEL | San Vicente del Raspeig",
+"cp": null,
+"direccion": "COLONIA SANTA ISABEL, LOCAL C",
+"fuente": "cartociudad",
+"lat": 38.381791,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5027025,
+"precision": "calle"
+},
+"ALC:100311": {
+"consulta": "CALLE HISTORIADOR VTE. RAMOS, 1 | Alicante",
+"cp": null,
+"direccion": "C/ HISTORIADOR VTE. RAMOS, B-1-Z LOCAL 3Z",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100312": {
+"consulta": "PLAZA GALICIA, 2 | Alicante",
+"cp": null,
+"direccion": "PLAZA GALICIA, 2 BAJO (ESQUINA C/ ORENSE)",
+"fuente": "cartociudad",
+"lat": 38.339091,
+"localidad": "Alicante/Alacant",
+"lon": -0.4901829,
+"precision": "portal"
+},
+"ALC:100313": {
+"consulta": "CALLE OLEGARIO DOMARCO SELLER, 69 | Elche",
+"cp": null,
+"direccion": "C/ OLEGARIO DOMARCO SELLER, Nº69",
+"fuente": "cartociudad",
+"lat": 38.2721418,
+"localidad": "Elche/Elx",
+"lon": -0.7070448,
+"precision": "portal"
+},
+"ALC:100314": {
+"consulta": "CALLE CAYETANO MARTINEZ, 3 | Elche",
+"cp": null,
+"direccion": "C/ CAYETANO MARTINEZ, Nº3",
+"fuente": "cartociudad",
+"lat": 38.2695901,
+"localidad": "Elche/Elx",
+"lon": -0.683722,
+"precision": "portal"
+},
+"ALC:100315": {
+"consulta": "AVENIDA DE NOVELDA, 110 | Elche",
+"cp": null,
+"direccion": "AV. DE NOVELDA, Nº110",
+"fuente": "cartociudad",
+"lat": 38.2755857,
+"localidad": "Elche/Elx",
+"lon": -0.7145175,
+"precision": "calle"
+},
+"ALC:100324": {
+"consulta": "AVENIDA DE LA LIBERTAD, 7 | Jávea",
+"cp": null,
+"direccion": "AV. DE LA LIBERTAD, Nº7",
+"fuente": "cartociudad",
+"lat": 38.7736599,
+"localidad": "Jávea/Xàbia",
+"lon": 0.1882779,
+"precision": "calle"
+},
+"ALC:100327": {
+"consulta": "CALLE ECCE HOMO, 12 | Pego",
+"cp": null,
+"direccion": "C/ ECCE HOMO, Nº12",
+"fuente": "casco_centroid",
+"lat": 38.8411506,
+"localidad": "Pego",
+"lon": -0.1145425,
+"precision": "localidad"
+},
+"ALC:100328": {
+"consulta": "AVENIDA JOSE MARTINEZ GONZALEZ, 74 | Elda",
+"cp": null,
+"direccion": "AV. JOSE MARTINEZ GONZALEZ, Nº74",
+"fuente": "cartociudad",
+"lat": 38.4772962,
+"localidad": "Elda",
+"lon": -0.7862389,
+"precision": "portal"
+},
+"ALC:100329": {
+"consulta": "AVENIDA PIN. XAVIER SOLER, 13 | Alicante",
+"cp": null,
+"direccion": "AV. PIN. XAVIER SOLER, Nº13 ED. LAS LOMAS VISTAH.",
+"fuente": "cartociudad",
+"lat": 38.3629734,
+"localidad": "Alicante/Alacant",
+"lon": -0.4672582,
+"precision": "calle"
+},
+"ALC:100333": {
+"consulta": "CALLE OBISPO ROCAMORA, 20 | Orihuela",
+"cp": null,
+"direccion": "C/ OBISPO ROCAMORA, Nº20",
+"fuente": "cartociudad",
+"lat": 38.0833946,
+"localidad": "Orihuela",
+"lon": -0.9432978,
+"precision": "portal"
+},
+"ALC:100337": {
+"consulta": "AVENIDA CONSTITUCION, 1 | Orihuela",
+"cp": null,
+"direccion": "AV. CONSTITUCION, ANGULO DE PZ. CAPUCHINOS, Nº1",
+"fuente": "cartociudad",
+"lat": 38.0904875,
+"localidad": "Orihuela",
+"lon": -0.9523166,
+"precision": "portal"
+},
+"ALC:100339": {
+"consulta": "AVENIDA DE MADRID, 39 | Petrer",
+"cp": null,
+"direccion": "AV. DE MADRID, Nº39",
+"fuente": "cartociudad",
+"lat": 38.4802953,
+"localidad": "Petrer",
+"lon": -0.7855559,
+"precision": "portal"
+},
+"ALC:100348": {
+"consulta": "CALLE POETA MIGUEL HERNANDEZ, 15 | Elche",
+"cp": null,
+"direccion": "C/ POETA MIGUEL HERNANDEZ, Nº15",
+"fuente": "cartociudad",
+"lat": 38.2642474,
+"localidad": "Elche/Elx",
+"lon": -0.7042116,
+"precision": "portal"
+},
+"ALC:100350": {
+"consulta": "CALLE BALTASAR CARRASCO, 34 | Alicante",
+"cp": null,
+"direccion": "C/ BALTASAR CARRASCO, Nº34",
+"fuente": "cartociudad",
+"lat": 38.3524693,
+"localidad": "Alicante/Alacant",
+"lon": -0.495834,
+"precision": "calle"
+},
+"ALC:100351": {
+"consulta": "CALLE CAPITAN ANTONIO MENA, 90 | Elche",
+"cp": null,
+"direccion": "C/ CAPITAN ANTONIO MENA, Nº90",
+"fuente": "cartociudad",
+"lat": 38.2610348,
+"localidad": "Elche/Elx",
+"lon": -0.7084996,
+"precision": "portal"
+},
+"ALC:100371": {
+"consulta": "AVENIDA DE SAX, 23 | Elda",
+"cp": null,
+"direccion": "AV. DE SAX, Nº23-25",
+"fuente": "cartociudad",
+"lat": 38.4835607,
+"localidad": "Elda",
+"lon": -0.7982568,
+"precision": "portal"
+},
+"ALC:100376": {
+"consulta": "CALLE MARTIN LUTHER KING, 9 | Alicante",
+"cp": null,
+"direccion": "C/ MARTIN LUTHER KING, Nº9 CON LA TRAVESIA 2ª",
+"fuente": "cartociudad",
+"lat": 38.3609181,
+"localidad": "Alicante/Alacant",
+"lon": -0.4892951,
+"precision": "calle"
+},
+"ALC:100378": {
+"consulta": "AVENIDA DE NOVELDA, 38 | Alicante",
+"cp": null,
+"direccion": "AV. DE NOVELDA, Nº38",
+"fuente": "cartociudad",
+"lat": 38.3616674,
+"localidad": "Alicante/Alacant",
+"lon": -0.4925274,
+"precision": "portal"
+},
+"ALC:100381": {
+"consulta": "CALLE MILLAN ASTRAY, 58 | Alicante",
+"cp": null,
+"direccion": "C/ MILLAN ASTRAY, Nº58 L-5",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100383": {
+"consulta": "AVENIDA CHAPI, 8 | Elda",
+"cp": null,
+"direccion": "AV. CHAPI, Nº8  ESQ. C/ VIRGEN DE MONTSERRAT",
+"fuente": "cartociudad",
+"lat": 38.4755262,
+"localidad": "Elda",
+"lon": -0.7962931,
+"precision": "portal"
+},
+"ALC:100390": {
+"consulta": "CALLE FERNANDO EL CATOLICO, 20 | Alcoy",
+"cp": null,
+"direccion": "C/ FERNANDO EL CATOLICO, Nº20",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:100395": {
+"consulta": "CALLE SIERRA DE MARIOLA, LETRA-G | Alicante",
+"cp": null,
+"direccion": "C/ SIERRA DE MARIOLA, LETRA-G",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100400": {
+"consulta": "CALLE CERVANTES, 45 | Novelda",
+"cp": null,
+"direccion": "C/ CERVANTES, Nº45",
+"fuente": "cartociudad",
+"lat": 38.3852563,
+"localidad": "Novelda",
+"lon": -0.7605569,
+"precision": "portal"
+},
+"ALC:100402": {
+"consulta": "CALLE LA IGLESIA, 6 | Moraira",
+"cp": null,
+"direccion": "C/ LA IGLESIA, Nº6",
+"fuente": null,
+"lat": null,
+"localidad": "Moraira",
+"lon": null,
+"precision": null
+},
+"ALC:100407": {
+"consulta": "CALLE AUSO Y MONZO, 14 | Alicante",
+"cp": null,
+"direccion": "C/ AUSO Y MONZO, Nº14",
+"fuente": "cartociudad",
+"lat": 38.3455609,
+"localidad": "Alicante/Alacant",
+"lon": -0.5059486,
+"precision": "portal"
+},
+"ALC:100409": {
+"consulta": "CALLE DOCTOR CARO, 101 | Elche",
+"cp": null,
+"direccion": "C/ DOCTOR CARO, Nº101 (87)",
+"fuente": "cartociudad",
+"lat": 38.2703974,
+"localidad": "Elche/Elx",
+"lon": -0.7009134,
+"precision": "calle"
+},
+"ALC:100412": {
+"consulta": "AVENIDA DE LA MARINA ALTA, 60 | Gata de Gorgos",
+"cp": null,
+"direccion": "AV. DE LA MARINA ALTA, Nº60",
+"fuente": "cartociudad",
+"lat": 38.7746377,
+"localidad": "Gata de Gorgos",
+"lon": 0.0855654,
+"precision": "portal"
+},
+"ALC:100418": {
+"consulta": "AVENIDA MAISONNAVE, 45 | Alicante",
+"cp": null,
+"direccion": "AV. MAISONNAVE, Nº45 Y 47",
+"fuente": "cartociudad",
+"lat": 38.3433664,
+"localidad": "Alicante/Alacant",
+"lon": -0.4939644,
+"precision": "calle"
+},
+"ALC:100419": {
+"consulta": "CALLE ANTONIO MORA FDEZ, 2 | Elche",
+"cp": null,
+"direccion": "C/ ANTONIO MORA FDEZ., Nº2 ESQ. FCO.VTE.RODRIGUEZ",
+"fuente": null,
+"lat": null,
+"localidad": "Elche/Elx",
+"lon": null,
+"precision": null
+},
+"ALC:100423": {
+"consulta": "CALLE JUAN DE JUANES, 9 | Alcoy",
+"cp": null,
+"direccion": "C/ JUAN DE JUANES, Nº9",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:100424": {
+"consulta": "CALLE SAN PABLO, 69 | Alicante",
+"cp": null,
+"direccion": "C/ SAN PABLO, Nº69",
+"fuente": "cartociudad",
+"lat": 38.3598032,
+"localidad": "Alicante/Alacant",
+"lon": -0.4778587,
+"precision": "portal"
+},
+"ALC:100425": {
+"consulta": "CALLE CARATULA, 10 | Elche",
+"cp": null,
+"direccion": "C/ CARATULA, Nº10",
+"fuente": "cartociudad",
+"lat": 38.2762016,
+"localidad": "Elche/Elx",
+"lon": -0.6794003,
+"precision": "portal"
+},
+"ALC:100430": {
+"consulta": "CALLE ESCULTOR RIDAURA, 7 | Alcoy",
+"cp": null,
+"direccion": "C/ ESCULTOR RIDAURA, Nº7",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:100434": {
+"consulta": "CALLE ASTURIAS, 2 | Alicante",
+"cp": null,
+"direccion": "C/ ASTURIAS, Nº2",
+"fuente": "cartociudad",
+"lat": 38.3435824,
+"localidad": "Alicante/Alacant",
+"lon": -0.508374,
+"precision": "portal"
+},
+"ALC:100437": {
+"consulta": "CALLE VICENTE CHAVARRI, 18 | Alicante",
+"cp": null,
+"direccion": "C/ VICENTE CHAVARRI, Nº18",
+"fuente": "cartociudad",
+"lat": 38.3410792,
+"localidad": "Alicante/Alacant",
+"lon": -0.5094012,
+"precision": "calle"
+},
+"ALC:100451": {
+"consulta": "AVENIDA ALCALDE LORENZO CARBONELL, 18 | Alicante",
+"cp": null,
+"direccion": "AV. ALCALDE LORENZO CARBONELL, Nº18",
+"fuente": "cartociudad",
+"lat": 38.3394289,
+"localidad": "Alicante/Alacant",
+"lon": -0.5050464,
+"precision": "portal"
+},
+"ALC:100452": {
+"consulta": "CALLE JAVEA, 96 | Alicante",
+"cp": null,
+"direccion": "C/ JAVEA, Nº96",
+"fuente": "cartociudad",
+"lat": 38.3636809,
+"localidad": "Alicante/Alacant",
+"lon": -0.4978085,
+"precision": "portal"
+},
+"ALC:100454": {
+"consulta": "AVENIDA AUSIAS MARCH, 114 | Elche",
+"cp": null,
+"direccion": "AVDA. AUSIAS MARCH Nº 114",
+"fuente": "cartociudad",
+"lat": 38.2779468,
+"localidad": "Elche/Elx",
+"lon": -0.7104381,
+"precision": "portal"
+},
+"ALC:100463": {
+"consulta": "AVENIDA DE BENIDORM, 9 | Parcent",
+"cp": null,
+"direccion": "AV. DE BENIDORM, Nº9",
+"fuente": "cartociudad",
+"lat": 38.7454586,
+"localidad": "Parcent",
+"lon": -0.0677418,
+"precision": "calle"
+},
+"ALC:100464": {
+"consulta": "AVENIDA REY JUAN CARLOS I, 33 | Jávea",
+"cp": null,
+"direccion": "AV. REY JUAN CARLOS I, Nº33",
+"fuente": null,
+"lat": null,
+"localidad": "Jávea/Xàbia",
+"lon": null,
+"precision": null
+},
+"ALC:100469": {
+"consulta": "CALLE CIUDAD REAL, 21 | Alicante",
+"cp": null,
+"direccion": "C/ CIUDAD REAL, Nº21",
+"fuente": "cartociudad",
+"lat": 38.353114,
+"localidad": "Alicante/Alacant",
+"lon": -0.5007174,
+"precision": "portal"
+},
+"ALC:100470": {
+"consulta": "CALLE PATI FOSC, 31 | Villajoyosa",
+"cp": null,
+"direccion": "C/ PATI FOSC, Nº31",
+"fuente": "cartociudad",
+"lat": 38.5109214,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2286233,
+"precision": "calle"
+},
+"ALC:100472": {
+"consulta": "AVENIDA DEL ALBIR, 44 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "AV. DEL ALBIR, Nº44 ED. EL LLOBARRO",
+"fuente": "cartociudad",
+"lat": 38.5715922,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.0693126,
+"precision": "calle"
+},
+"ALC:100474": {
+"consulta": "CALLE JOVELLANOS, 2 | Benilloba",
+"cp": null,
+"direccion": "C/ JOVELLANOS, Nº2",
+"fuente": "cartociudad",
+"lat": 38.7004448,
+"localidad": "Benilloba",
+"lon": -0.3863178,
+"precision": "portal"
+},
+"ALC:100477": {
+"consulta": "CALLE VICTORIA DE KENT, 33 | Elche",
+"cp": null,
+"direccion": "C/ VICTORIA DE KENT, Nº33",
+"fuente": "cartociudad",
+"lat": 38.2766882,
+"localidad": "Elche/Elx",
+"lon": -0.705655,
+"precision": "calle"
+},
+"ALC:100478": {
+"consulta": "CALLE MAYOR, 44 | Pilar de la Horadada",
+"cp": null,
+"direccion": "C/ MAYOR, Nº44",
+"fuente": "cartociudad",
+"lat": 37.8636105,
+"localidad": "Pilar de la Horadada",
+"lon": -0.789197,
+"precision": "portal"
+},
+"ALC:100480": {
+"consulta": "AVENIDA COSTABLANCA, 148 | Alicante",
+"cp": null,
+"direccion": "AV. COSTABLANCA, Nº148 -1-BJ-1",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:100481": {
+"consulta": "CALLE ELCHE, 2 | Denia",
+"cp": null,
+"direccion": "C/ ELCHE, Nº2",
+"fuente": "casco_centroid",
+"lat": 38.8389943,
+"localidad": "Denia",
+"lon": 0.0998179,
+"precision": "localidad"
+},
+"ALC:100482": {
+"consulta": "PASEO SAN PEDRO, 36 | Altea",
+"cp": null,
+"direccion": "PASEO SAN PEDRO, Nº36",
+"fuente": "casco_centroid",
+"lat": 38.6002965,
+"localidad": "Altea",
+"lon": -0.0573156,
+"precision": "localidad"
+},
+"ALC:100485": {
+"consulta": "CAMI ASSAGADOR DEL PALMAR, 20 | Denia",
+"cp": null,
+"direccion": "CAMI ASSAGADOR DEL PALMAR, 20 (c) N2-20 (b)",
+"fuente": "cartociudad",
+"lat": 38.8593968,
+"localidad": "Denia",
+"lon": 0.0509307,
+"precision": "portal"
+},
+"ALC:100486": {
+"consulta": "CALLE NTRA. SRA. DE MONSERRATE, 34 | Almoradí",
+"cp": null,
+"direccion": "C/ NTRA. SRA. DE MONSERRATE, Nº34",
+"fuente": "cartociudad",
+"lat": 38.1095367,
+"localidad": "Almoradí",
+"lon": -0.7871647,
+"precision": "portal"
+},
+"ALC:100490": {
+"consulta": "CALLE GRAN VIA, 1 | Alicante",
+"cp": null,
+"direccion": "C/ GRAN VIA, Nº1",
+"fuente": "cartociudad",
+"lat": 38.3614266,
+"localidad": "Alicante/Alacant",
+"lon": -0.4940989,
+"precision": "portal"
+},
+"ALC:100497": {
+"consulta": "AVENIDA DE LAS ADELFAS | Dehesa de Campoamor, Orihuela",
+"cp": null,
+"direccion": "AV. DE LAS ADELFAS, S/N (DEHESA CAMPOAMOR)",
+"fuente": "cartociudad",
+"lat": 37.9097424,
+"localidad": "Orihuela",
+"lon": -0.7434371,
+"precision": "calle"
+},
+"ALC:100502": {
+"consulta": "CALLE AYUNTAMIENTO, 37 | Sanet y Negrals",
+"cp": null,
+"direccion": "C/ AYUNTAMIENTO, Nº37",
+"fuente": "cartociudad",
+"lat": 38.8199142,
+"localidad": "Sanet y Negrals",
+"lon": -0.0362216,
+"precision": "portal"
+},
+"ALC:100507": {
+"consulta": "AVENIDA DE PEGO, 4 | Sagra",
+"cp": null,
+"direccion": "AV. DE PEGO, Nº4",
+"fuente": "cartociudad",
+"lat": 38.8093938,
+"localidad": "Sagra",
+"lon": -0.0668556,
+"precision": "portal"
+},
+"ALC:100512": {
+"consulta": "AVENIDA DOCTOR FLEMING, 22 | Ondara",
+"cp": null,
+"direccion": "AV. DOCTOR FLEMING, Nº22",
+"fuente": "cartociudad",
+"lat": 38.8272589,
+"localidad": "Ondara",
+"lon": 0.0153452,
+"precision": "portal"
+},
+"ALC:100516": {
+"consulta": "CALLE LA ERA, 5 | Penaguila",
+"cp": null,
+"direccion": "C/ LA ERA, Nº5",
+"fuente": "cartociudad",
+"lat": 38.6805119,
+"localidad": "Penaguila",
+"lon": -0.3604932,
+"precision": "portal"
+},
+"ALC:100525": {
+"consulta": "CALLE COLON, 14 | Llíber",
+"cp": null,
+"direccion": "C/ COLON, Nº14",
+"fuente": "cartociudad",
+"lat": 38.7426579,
+"localidad": "Llíber",
+"lon": 0.0052145,
+"precision": "portal"
+},
+"ALC:100528": {
+"consulta": "PLAZA DEL AYUNTAMIENTO, 1 | Senija",
+"cp": null,
+"direccion": "PLAZA DEL AYUNTAMIENTO, Nº1",
+"fuente": "cartociudad",
+"lat": 38.728178,
+"localidad": "Senija",
+"lon": 0.0417456,
+"precision": "portal"
+},
+"ALC:100533": {
+"consulta": "CALLE SAN ANTONIO, 1 | Alcoleja",
+"cp": null,
+"direccion": "C/ SAN ANTONIO, Nº1",
+"fuente": "casco_centroid",
+"lat": 38.6746473,
+"localidad": "Alcoleja",
+"lon": -0.3320632,
+"precision": "localidad"
+},
+"ALC:100537": {
+"consulta": "CALLE DAMASO NAVARRO | Petrer",
+"cp": null,
+"direccion": "C/ DAMASO NAVARRO, ESQ. SDAD UNION MUSICAL",
+"fuente": "cartociudad",
+"lat": 38.4790985,
+"localidad": "Petrer",
+"lon": -0.7720116,
+"precision": "calle"
+},
+"ALC:100538": {
+"consulta": "CALLE SAGRA, 21 | Tormos",
+"cp": null,
+"direccion": "C/ SAGRA, Nº21 ESQUINA C/ POU",
+"fuente": "casco_centroid",
+"lat": 38.8017931,
+"localidad": "Tormos",
+"lon": -0.0721957,
+"precision": "localidad"
+},
+"ALC:100554": {
+"consulta": "CALLE BENIARDA, 2 | Altea",
+"cp": null,
+"direccion": "C/ BENIARDA, Nº2",
+"fuente": "cartociudad",
+"lat": 38.5986843,
+"localidad": "Altea",
+"lon": -0.0551006,
+"precision": "portal"
+},
+"ALC:100556": {
+"consulta": "CALLE TARONGER, 15 | Elche",
+"cp": null,
+"direccion": "C/ TARONGER, Nº15 POL.PALMERAL",
+"fuente": "cartociudad",
+"lat": 38.2634986,
+"localidad": "Elche/Elx",
+"lon": -0.681002,
+"precision": "portal"
+},
+"ALC:100557": {
+"consulta": "CARRETERA MORAIRA-CALPE, 116 | Moraira",
+"cp": null,
+"direccion": "CTRA. MORAIRA-CALPE, Nº116 URB. PLAYA DORADA",
+"fuente": null,
+"lat": null,
+"localidad": "Moraira",
+"lon": null,
+"precision": null
+},
+"ALC:100558": {
+"consulta": "CALLE ALADROC, 1 | Nucia (la)",
+"cp": null,
+"direccion": "C/ ALADROC, Nº1 URB. HOLIDAY CLUB",
+"fuente": "cartociudad",
+"lat": 38.5800952,
+"localidad": "Nucia (la)",
+"lon": -0.1271591,
+"precision": "portal"
+},
+"ALC:100562": {
+"consulta": "CALLE RAMON GOMEZ SEMPERE, 28 | Alicante",
+"cp": null,
+"direccion": "C/ RAMON GOMEZ SEMPERE, Nº28",
+"fuente": "cartociudad",
+"lat": 38.3280955,
+"localidad": "Alicante/Alacant",
+"lon": -0.5172544,
+"precision": "portal"
+},
+"ALC:100566": {
+"consulta": "CALLE PAU CASALS, 5 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "C/ PAU CASALS, Nº5 L-2C PD.ALBIR ED. STA. BARBARA",
+"fuente": "cartociudad",
+"lat": 38.5752538,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.066818,
+"precision": "portal"
+},
+"ALC:100574": {
+"consulta": "AVENIDA DEL PINO, 41 | Pinar de Campoverde, Pilar de la Horadada",
+"cp": null,
+"direccion": "AV. DEL PINO Nº41-URB. PINAR CAMPOVERDE",
+"fuente": "cartociudad",
+"lat": 37.90896,
+"localidad": "Pilar de la Horadada",
+"lon": -0.8446369,
+"precision": "portal"
+},
+"ALC:100575": {
+"consulta": "PASEO MAYOR, 30 | Alicante",
+"cp": null,
+"direccion": "PASEO MAYOR, Nº30 (PTDA. REBOLLEDO)",
+"fuente": "cartociudad",
+"lat": 38.3452347,
+"localidad": "Alicante/Alacant",
+"lon": -0.4817669,
+"precision": "calle"
+},
+"ALC:100583": {
+"consulta": "CALLE VICENTE HIPOLITO, 39 | Alicante",
+"cp": null,
+"direccion": "C/ VICENTE HIPOLITO, Nº39 (PLAYA DE SAN JUAN)",
+"fuente": "cartociudad",
+"lat": 38.3718098,
+"localidad": "Alicante/Alacant",
+"lon": -0.4334223,
+"precision": "calle"
+},
+"ALC:100585": {
+"consulta": "CALLE AMSTERDAM, 14 | San Fulgencio",
+"cp": null,
+"direccion": "C/ AMSTERDAM, Nº14",
+"fuente": "nominatim",
+"lat": 38.1339413,
+"localidad": "San Fulgencio",
+"lon": -0.6842966,
+"precision": "portal"
+},
+"ALC:100589": {
+"consulta": "MONTE DE SANTA POLA, 32 | Gran Alacant, Santa Pola",
+"cp": null,
+"direccion": "MONTE DE SANTA POLA, Nº32 URB. GRAN ALACANT",
+"fuente": "cartociudad",
+"lat": 38.2242607,
+"localidad": "Santa Pola",
+"lon": -0.5250171,
+"precision": "portal"
+},
+"ALC:100590": {
+"consulta": "CALLE LUIS VIDAL, 12 | Monóvar",
+"cp": null,
+"direccion": "C/ LUIS VIDAL, Nº12",
+"fuente": null,
+"lat": null,
+"localidad": "Monóvar/Monòver",
+"lon": null,
+"precision": null
+},
+"ALC:100594": {
+"consulta": "AVENIDA SANTIAGO BERNABEU, 42 | Santa Pola",
+"cp": null,
+"direccion": "AV. SANTIAGO BERNABEU, Nº42-43",
+"fuente": "cartociudad",
+"lat": 38.1893563,
+"localidad": "Santa Pola",
+"lon": -0.5392976,
+"precision": "portal"
+},
+"ALC:100596": {
+"consulta": "AVENIDA CERVANTES, 29 | Guardamar del Segura",
+"cp": null,
+"direccion": "AV. CERVANTES, Nº29",
+"fuente": "cartociudad",
+"lat": 38.0877556,
+"localidad": "Guardamar del Segura",
+"lon": -0.649358,
+"precision": "calle"
+},
+"ALC:100601": {
+"consulta": "CALLE MAYOR, 5 | Benasau",
+"cp": null,
+"direccion": "C/ MAYOR, Nº5",
+"fuente": "cartociudad",
+"lat": 38.6911865,
+"localidad": "Benasau",
+"lon": -0.3437501,
+"precision": "portal"
+},
+"ALC:100618": {
+"consulta": "AVENIDA LA PAZ, 1 | Callosa de Segura",
+"cp": null,
+"direccion": "AV. LA PAZ, 1",
+"fuente": "cartociudad",
+"lat": 38.1238446,
+"localidad": "Callosa de Segura",
+"lon": -0.8727746,
+"precision": "portal"
+},
+"ALC:100621": {
+"consulta": "CAMI DE LA ERA, 7 | Facheca",
+"cp": null,
+"direccion": "CAMI DE LA ERA, Nº7",
+"fuente": null,
+"lat": null,
+"localidad": "Facheca",
+"lon": null,
+"precision": null
+},
+"ALC:100622": {
+"consulta": "CALLE MAIGMONA, 11 | Sant Joan d'Alacant",
+"cp": null,
+"direccion": "C/ MAIGMONA, Nº11-BAJO 2",
+"fuente": "cartociudad",
+"lat": 38.4025927,
+"localidad": "Sant Joan d'Alacant",
+"lon": -0.4379593,
+"precision": "calle"
+},
+"ALC:100631": {
+"consulta": "CALLE CAP NEGRET, 18 | Altea",
+"cp": null,
+"direccion": "C/ CAP NEGRET, Nº18 BAJO G",
+"fuente": "casco_centroid",
+"lat": 38.6002965,
+"localidad": "Altea",
+"lon": -0.0573156,
+"precision": "localidad"
+},
+"ALC:100636": {
+"consulta": "AVENIDA DE LA CONSTITUCION, 41 | Novelda",
+"cp": null,
+"direccion": "AV. DE LA CONSTITUCION, Nº41",
+"fuente": "cartociudad",
+"lat": 38.3825552,
+"localidad": "Novelda",
+"lon": -0.763899,
+"precision": "portal"
+},
+"ALC:100644": {
+"consulta": "AVENIDA EUROPA, 12 | Benidorm",
+"cp": null,
+"direccion": "AV. EUROPA, Nº12",
+"fuente": "cartociudad",
+"lat": 38.5394507,
+"localidad": "Benidorm",
+"lon": -0.1201439,
+"precision": "portal"
+},
+"ALC:100661": {
+"consulta": "AVENIDA IBAÑEZ, 11 | Santa Pola",
+"cp": null,
+"direccion": "AV. BLASCO IBAÑEZ, Nº11",
+"fuente": "casco_centroid",
+"lat": 38.1942638,
+"localidad": "Santa Pola",
+"lon": -0.5586218,
+"precision": "localidad"
+},
+"ALC:100662": {
+"consulta": "CARRETERA ALCORAYA, 88 | Alicante",
+"cp": null,
+"direccion": "CTRA. ALCORAYA, Nº88 -PTDA. CAÑADA FENOLLAR",
+"fuente": "cartociudad",
+"lat": 38.359393,
+"localidad": "Alicante/Alacant",
+"lon": -0.4908082,
+"precision": "portal"
+},
+"ALC:100669": {
+"consulta": "PLAZA DE LA FIGUERA, 5 | Guardamar del Segura",
+"cp": null,
+"direccion": "PLAZA DE LA FIGUERA, 5 LOCAL 19",
+"fuente": "cartociudad",
+"lat": 38.0613426,
+"localidad": "Guardamar del Segura",
+"lon": -0.6839349,
+"precision": "portal"
+},
+"ALC:100670": {
+"consulta": "CALLE RIO TURIA, 23 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/RIO TURIA Nº23, C.C. SOL Y LUZ",
+"fuente": "cartociudad",
+"lat": 38.3910937,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5059923,
+"precision": "portal"
+},
+"ALC:100678": {
+"consulta": "AVENIDA DE ALICANTE, 82 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "AV. DE ALICANTE, Nº82 - ESQ. FRANCIA",
+"fuente": "cartociudad",
+"lat": 38.3913841,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5161977,
+"precision": "portal"
+},
+"ALC:100680": {
+"consulta": "AVENIDA LEPANTO, 12 | Jávea",
+"cp": null,
+"direccion": "AV. LEPANTO, Nº12",
+"fuente": "cartociudad",
+"lat": 38.7926673,
+"localidad": "Jávea/Xàbia",
+"lon": 0.180808,
+"precision": "portal"
+},
+"ALC:100682": {
+"consulta": "AVENIDA ANTONIO MACHADO, 115 | Torrevieja",
+"cp": null,
+"direccion": "AV. ANTONIO MACHADO, 115",
+"fuente": "cartociudad",
+"lat": 37.9795642,
+"localidad": "Torrevieja",
+"lon": -0.6774789,
+"precision": "portal"
+},
+"ALC:100692": {
+"consulta": "CALLE ALCALDE JUAN HERNANDEZ RIZO, 6 | Elche",
+"cp": null,
+"direccion": "C/ ALCALDE JUAN HERNANDEZ RIZO, N6-L-2",
+"fuente": null,
+"lat": null,
+"localidad": "Elche/Elx",
+"lon": null,
+"precision": null
+},
+"ALC:100693": {
+"consulta": "AVENIDA MIGUEL HERNANDEZ, 1 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "AV. MIGUEL HERNANDEZ, Nº1 L- 2 UR. SAN RAFAEL",
+"fuente": "cartociudad",
+"lat": 38.5882646,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.1160826,
+"precision": "portal"
+},
+"ALC:100694": {
+"consulta": "AVENIDA DEL PLA-CABO DE LA NAO, 126 | Jávea",
+"cp": null,
+"direccion": "AV. DEL PLA-CABO DE LA NAO, Nº126 L-E",
+"fuente": "cartociudad",
+"lat": 38.774471,
+"localidad": "Jávea/Xàbia",
+"lon": 0.1845066,
+"precision": "calle"
+},
+"ALC:100697": {
+"consulta": "CALLE LA PAZ, 10 | Mutxamel",
+"cp": null,
+"direccion": "C/ LA PAZ, Nº10 LOCAL 3",
+"fuente": "cartociudad",
+"lat": 38.4117519,
+"localidad": "Mutxamel",
+"lon": -0.4451941,
+"precision": "portal"
+},
+"ALC:100698": {
+"consulta": "AVENIDA DEL FERROCARRIL, 19 | Cocentaina",
+"cp": null,
+"direccion": "AV. DEL FERROCARRIL, Nº19",
+"fuente": "cartociudad",
+"lat": 38.7390942,
+"localidad": "Cocentaina",
+"lon": -0.4382167,
+"precision": "portal"
+},
+"ALC:100700": {
+"consulta": "CARRETERA DE AGOST, 21 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "CTRA DE AGOST Nº21 ESQ. C/BENITO PEREZ GALDOS,Nº99",
+"fuente": "cartociudad",
+"lat": 38.3996616,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5298243,
+"precision": "portal"
+},
+"ALC:100715": {
+"consulta": "CAMI VELL DE ALTEA, 41 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "CAMI VELL DE ALTEA, Nº41",
+"fuente": "cartociudad",
+"lat": 38.5716262,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.0758263,
+"precision": "portal"
+},
+"ALC:100717": {
+"consulta": "CALLE SANTISIMA TRINIDAD, 90 | Crevillent",
+"cp": null,
+"direccion": "C/ SANTISIMA TRINIDAD, Nº90",
+"fuente": "cartociudad",
+"lat": 38.2457635,
+"localidad": "Crevillent",
+"lon": -0.8120505,
+"precision": "portal"
+},
+"ALC:100719": {
+"consulta": "CALLE DE ELCHE, 36 | Santa Pola",
+"cp": null,
+"direccion": "C/ DE ELCHE, Nº36",
+"fuente": "cartociudad",
+"lat": 38.1942417,
+"localidad": "Santa Pola",
+"lon": -0.5574268,
+"precision": "portal"
+},
+"ALC:100721": {
+"consulta": "CALLE TIRSO DE MOLINA, 52 | Novelda",
+"cp": null,
+"direccion": "C/ TIRSO DE MOLINA, Nº52 BJ-ACCESO EN C/VIRIATO",
+"fuente": "cartociudad",
+"lat": 38.3872435,
+"localidad": "Novelda",
+"lon": -0.7717278,
+"precision": "portal"
+},
+"ALC:100726": {
+"consulta": "CALLE NUEVA, 12 | Tollos",
+"cp": null,
+"direccion": "C/ NUEVA, Nº12",
+"fuente": "cartociudad",
+"lat": 38.7565575,
+"localidad": "Tollos",
+"lon": -0.274834,
+"precision": "portal"
+},
+"ALC:100732": {
+"consulta": "AVENIDA DE LA MARINA BAIXA, 35 | Nucia (la)",
+"cp": null,
+"direccion": "AV. DE LA MARINA BAIXA, Nº35",
+"fuente": "cartociudad",
+"lat": 38.6112018,
+"localidad": "Nucia (la)",
+"lon": -0.1269033,
+"precision": "portal"
+},
+"ALC:100735": {
+"consulta": "CALLE LA HUERTA, 152 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ LA HUERTA, Nº152, BAJO Nº1",
+"fuente": "cartociudad",
+"lat": 38.3949854,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5156872,
+"precision": "portal"
+},
+"ALC:100739": {
+"consulta": "AVENIDA GANDIA, 65 | Muro de Alcoy",
+"cp": null,
+"direccion": "AV. GANDIA, Nº65",
+"fuente": "cartociudad",
+"lat": 38.7812214,
+"localidad": "Muro de Alcoy",
+"lon": -0.4417787,
+"precision": "portal"
+},
+"ALC:100742": {
+"consulta": "AVENIDA DE PALMELA, 16 | Jávea",
+"cp": null,
+"direccion": "AV. DE PALMELA, Nº 16",
+"fuente": "cartociudad",
+"lat": 38.785537,
+"localidad": "Jávea/Xàbia",
+"lon": 0.1627094,
+"precision": "portal"
+},
+"ALC:100747": {
+"consulta": "CALLE NAPOLES, 7 | Jávea",
+"cp": null,
+"direccion": "C/ NAPOLES, 7 LOCAL 3",
+"fuente": "cartociudad",
+"lat": 38.7842879,
+"localidad": "Jávea/Xàbia",
+"lon": 0.1805557,
+"precision": "portal"
+},
+"ALC:100752": {
+"consulta": "CALLE CIUDAD REAL, 2 | Moraira",
+"cp": null,
+"direccion": "C/ CIUDAD REAL, Nº2 L- 3",
+"fuente": null,
+"lat": null,
+"localidad": "Moraira",
+"lon": null,
+"precision": null
+},
+"ALC:100764": {
+"consulta": "CAMINO VIEJO DE ELDA, 43 | Petrer",
+"cp": null,
+"direccion": "C/CAMINO VIEJO DE ELDA, Nº43 ESQ. C/NOVELDA",
+"fuente": "cartociudad",
+"lat": 38.4819802,
+"localidad": "Petrer",
+"lon": -0.7842634,
+"precision": "portal"
+},
+"ALC:100765": {
+"consulta": "CALLE JAIME BALMES, 18 | Elda",
+"cp": null,
+"direccion": "C/ JAIME BALMES, Nº18",
+"fuente": "cartociudad",
+"lat": 38.4806704,
+"localidad": "Elda",
+"lon": -0.7901797,
+"precision": "portal"
+},
+"ALC:100769": {
+"consulta": "CALLE ALHELI, 21 | Torre de la Horadada, Pilar de la Horadada",
+"cp": null,
+"direccion": "C/ ALHELI, Nº21 TORRE DE LA HORADADA",
+"fuente": "nominatim",
+"lat": 37.8538781,
+"localidad": "Pilar de la Horadada",
+"lon": -0.7672914,
+"precision": "calle"
+},
+"ALC:100770": {
+"consulta": "CALLE BARRANQUET, 14 | Villajoyosa",
+"cp": null,
+"direccion": "C/ BARRANQUET, Nº14 ESQ. AV.BENIDORM",
+"fuente": "cartociudad",
+"lat": 38.5092865,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2297002,
+"precision": "portal"
+},
+"ALC:100778": {
+"consulta": "AVENIDA REGANTES, 49 | Ciudad Quesada, Rojales",
+"cp": null,
+"direccion": "AV. REGANTES, Nº49-URB. CIUDAD QUESADA",
+"fuente": "cartociudad",
+"lat": 38.0616505,
+"localidad": "Rojales",
+"lon": -0.7202766,
+"precision": "calle"
+},
+"ALC:100781": {
+"consulta": "AVENIDA VICENTE FERRER, 1 | Crevillent",
+"cp": null,
+"direccion": "AVDA. VICENTE FERRER, Nº1",
+"fuente": "nominatim",
+"lat": 38.2465611,
+"localidad": "Crevillent",
+"lon": -0.8043632,
+"precision": "calle"
+},
+"ALC:100784": {
+"consulta": "CALLE SAN ANTONIO, 25 | Santa Pola",
+"cp": null,
+"direccion": "C/ SAN ANTONIO, Nº25",
+"fuente": "cartociudad",
+"lat": 38.1924852,
+"localidad": "Santa Pola",
+"lon": -0.5580283,
+"precision": "portal"
+},
+"ALC:100786": {
+"consulta": "CALLE OSA MENOR, 2 | Mutxamel",
+"cp": null,
+"direccion": "C/ OSA MENOR, Nº2 L-1",
+"fuente": "cartociudad",
+"lat": 38.4023043,
+"localidad": "Mutxamel",
+"lon": -0.4712077,
+"precision": "calle"
+},
+"ALC:100791": {
+"consulta": "CALLE EL SALT, 4 | Sant Joan d'Alacant",
+"cp": null,
+"direccion": "C/ EL SALT, Nº4B LOCALES 4 Y 5",
+"fuente": "osm_farmacia",
+"lat": 38.4057802,
+"localidad": "Sant Joan d'Alacant",
+"lon": -0.4377902,
+"precision": "portal"
+},
+"ALC:100794": {
+"consulta": "AVENIDA COLOMER, 3 | Jávea",
+"cp": null,
+"direccion": "AV. COLOMER, Nº3",
+"fuente": "cartociudad",
+"lat": 38.7872609,
+"localidad": "Jávea/Xàbia",
+"lon": 0.1573632,
+"precision": "portal"
+},
+"ALC:100796": {
+"consulta": "AVENIDA PAIS VALENCIA, 66 | Benissa",
+"cp": null,
+"direccion": "AVDA. PAIS VALENCIA, Nº 66",
+"fuente": "osm_farmacia",
+"lat": 38.7152649,
+"localidad": "Benissa",
+"lon": 0.0536235,
+"precision": "portal"
+},
+"ALC:100797": {
+"consulta": "AVENIDA DE LA PAZ, 36 | Onil",
+"cp": null,
+"direccion": "AVDA DE LA PAZ,Nº36",
+"fuente": "cartociudad",
+"lat": 38.627296,
+"localidad": "Onil",
+"lon": -0.6794303,
+"precision": "portal"
+},
+"ALC:100798": {
+"consulta": "CALLE C. LA ALMAZARA L-13 CALLE LA HUERTA, 11 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C.C. LA ALMAZARA L-13 C/ LA HUERTA, Nº11",
+"fuente": null,
+"lat": null,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": null,
+"precision": null
+},
+"ALC:100800": {
+"consulta": "CALLE BULEVAR LOS MUSICOS, 18 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "C/ BULEVAR LOS MUSICOS, Nº18 FASE 2 BJ. ED.VIMINAL",
+"fuente": "cartociudad",
+"lat": 38.5736619,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.0707786,
+"precision": "portal"
+},
+"ALC:100801": {
+"consulta": "CALLE SANT JOSEP, 2 | Benimassot",
+"cp": null,
+"direccion": "C/ SANT JOSEP, Nº2",
+"fuente": "nominatim",
+"lat": 38.7494917,
+"localidad": "Benimassot",
+"lon": -0.2924172,
+"precision": "calle"
+},
+"ALC:100802": {
+"consulta": "PLAZA SIERRA DE CASTILLA, 2 | San Fulgencio",
+"cp": null,
+"direccion": "C/ PLAZA SIERRA DE CASTILLA,Nº2 L.9 URB. LA MARINA",
+"fuente": "casco_centroid",
+"lat": 38.1149482,
+"localidad": "San Fulgencio",
+"lon": -0.7174628,
+"precision": "localidad"
+},
+"ALC:100803": {
+"consulta": "CALLE CRISTOBAL COLON, 16 | Almoradí",
+"cp": null,
+"direccion": "C/ CRISTOBAL COLON, Nº16, ESQ. RAMON Y CAJAL",
+"fuente": "cartociudad",
+"lat": 38.111909,
+"localidad": "Almoradí",
+"lon": -0.7890066,
+"precision": "portal"
+},
+"ALC:100806": {
+"consulta": "CALLE HERMANOS KENNEDY, 3 | Monforte del Cid",
+"cp": null,
+"direccion": "C/ HERMANOS KENNEDY, Nº3",
+"fuente": "nominatim",
+"lat": 38.3828309,
+"localidad": "Monforte del Cid",
+"lon": -0.730426,
+"precision": "calle"
+},
+"ALC:100809": {
+"consulta": "AVENIDA ONIL, 58 | Castalla",
+"cp": null,
+"direccion": "AV. ONIL, Nº 58-60 BAJO",
+"fuente": "cartociudad",
+"lat": 38.5959398,
+"localidad": "Castalla",
+"lon": -0.6695559,
+"precision": "calle"
+},
+"ALC:100810": {
+"consulta": "CALLE DOCTOR PEDRO DOMENECH, 17 | Verger (el)",
+"cp": null,
+"direccion": "C/ DR. PEDRO DOMENECH, Nº17 - 5 ESQ. DR. FLEMING",
+"fuente": "cartociudad",
+"lat": 38.8435971,
+"localidad": "Verger (el)",
+"lon": 0.0085161,
+"precision": "portal"
+},
+"ALC:100811": {
+"consulta": "CALLE JUAN XXIII, 42 | Mutxamel",
+"cp": null,
+"direccion": "C/ JUAN XXIII, Nº42",
+"fuente": "cartociudad",
+"lat": 38.4169236,
+"localidad": "Mutxamel",
+"lon": -0.4419224,
+"precision": "portal"
+},
+"ALC:100812": {
+"consulta": "AVENIDA DOCTOR GARCIA ROGEL, 4 | Orihuela",
+"cp": null,
+"direccion": "AV. DOCTOR GARCIA ROGEL, Nº4",
+"fuente": "cartociudad",
+"lat": 38.0894836,
+"localidad": "Orihuela",
+"lon": -0.9399307,
+"precision": "portal"
+},
+"ALC:100814": {
+"consulta": "CALLE FCO. TORMO DE HARO, 18 | Orihuela",
+"cp": null,
+"direccion": "C/ FCO. TORMO DE HARO, Nº18",
+"fuente": "cartociudad",
+"lat": 38.0815958,
+"localidad": "Orihuela",
+"lon": -0.9518816,
+"precision": "portal"
+},
+"ALC:100815": {
+"consulta": "CALLE COLON, 72 | Villajoyosa",
+"cp": null,
+"direccion": "C/ COLON, Nº72-74",
+"fuente": "cartociudad",
+"lat": 38.5089762,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2269367,
+"precision": "portal"
+},
+"ALC:100816": {
+"consulta": "AVENIDA DE LA VEGA, 48 | Orihuela",
+"cp": null,
+"direccion": "AV. DE LA VEGA, Nº48",
+"fuente": "cartociudad",
+"lat": 38.0801362,
+"localidad": "Orihuela",
+"lon": -0.9475582,
+"precision": "portal"
+},
+"ALC:100817": {
+"consulta": "CALLE PINTOR SOROLLA, 22 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ PINTOR SOROLLA, Nº22",
+"fuente": "cartociudad",
+"lat": 38.398663,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5256087,
+"precision": "portal"
+},
+"ALC:100818": {
+"consulta": "AVENIDA SALAMANCA | Rojales",
+"cp": null,
+"direccion": "AV.SALAMANCA ESQ.AV.JORGE MTNEZ ASPAR C.COM.16-18",
+"fuente": "cartociudad",
+"lat": 38.0523834,
+"localidad": "Rojales",
+"lon": -0.719899,
+"precision": "calle"
+},
+"ALC:100820": {
+"consulta": "CALLE MANUEL FLORES, 4 | Catral",
+"cp": null,
+"direccion": "C/ MANUEL FLORES, Nº 4",
+"fuente": "cartociudad",
+"lat": 38.1597374,
+"localidad": "Catral",
+"lon": -0.8010445,
+"precision": "portal"
+},
+"ALC:100823": {
+"consulta": "AVENIDA DE LA LIBERTAD, 36 | Redován",
+"cp": null,
+"direccion": "AV. DE LA LIBERTAD, 36",
+"fuente": "cartociudad",
+"lat": 38.1127505,
+"localidad": "Redován",
+"lon": -0.9084664,
+"precision": "portal"
+},
+"ALC:110001": {
+"consulta": "AVENIDA PAIS VALENCIANO, 9 | Muro de Alcoy",
+"cp": null,
+"direccion": "AV. PAIS VALENCIANO, Nº9",
+"fuente": "cartociudad",
+"lat": 38.7816944,
+"localidad": "Muro de Alcoy",
+"lon": -0.4341972,
+"precision": "calle"
+},
+"ALC:110003": {
+"consulta": "CALLE PURISIMA, 38 | Bigastro",
+"cp": null,
+"direccion": "C/ PURISIMA, Nº38",
+"fuente": "cartociudad",
+"lat": 38.0627097,
+"localidad": "Bigastro",
+"lon": -0.8976882,
+"precision": "portal"
+},
+"ALC:110006": {
+"consulta": "CALLE EMILIO CASTELAR, 37 | Novelda",
+"cp": null,
+"direccion": "C/ EMILIO CASTELAR, Nº37",
+"fuente": "cartociudad",
+"lat": 38.3846459,
+"localidad": "Novelda",
+"lon": -0.7677011,
+"precision": "portal"
+},
+"ALC:110008": {
+"consulta": "CALLE SANTA JUSTA, 5 | Orihuela",
+"cp": null,
+"direccion": "C/ SANTA JUSTA, Nº5",
+"fuente": "cartociudad",
+"lat": 38.0855354,
+"localidad": "Orihuela",
+"lon": -0.9495488,
+"precision": "portal"
+},
+"ALC:110009": {
+"consulta": "CALLE DOCTOR FLEMING, 43 | Campello (el)",
+"cp": null,
+"direccion": "C/ DOCTOR FLEMING, Nº43",
+"fuente": "cartociudad",
+"lat": 38.4286043,
+"localidad": "Campello (el)",
+"lon": -0.3995393,
+"precision": "portal"
+},
+"ALC:110011": {
+"consulta": "CALLE PADRE MELCHOR, 8 | Benissa",
+"cp": null,
+"direccion": "C/ PADRE MELCHOR, Nº8",
+"fuente": "cartociudad",
+"lat": 38.715092,
+"localidad": "Benissa",
+"lon": 0.0492431,
+"precision": "portal"
+},
+"ALC:110012": {
+"consulta": "AVENIDA JOAN FUSTER, 28 | Denia",
+"cp": null,
+"direccion": "AV. JOAN FUSTER, Nº28-B IZQ.",
+"fuente": "cartociudad",
+"lat": 38.8364122,
+"localidad": "Denia",
+"lon": 0.1094753,
+"precision": "portal"
+},
+"ALC:110014": {
+"consulta": "PLAZA CONSTITUCION, 11 | Almoradí",
+"cp": null,
+"direccion": "PLAZA CONSTITUCION, Nº11",
+"fuente": "cartociudad",
+"lat": 38.1254474,
+"localidad": "Almoradí",
+"lon": -0.8007251,
+"precision": "portal"
+},
+"ALC:110016": {
+"consulta": "AVENIDA ALFONSO EL SABIO, 4 | Alicante",
+"cp": null,
+"direccion": "AV. ALFONSO EL SABIO, Nº4",
+"fuente": "cartociudad",
+"lat": 38.3481837,
+"localidad": "Alicante/Alacant",
+"lon": -0.4851976,
+"precision": "portal"
+},
+"ALC:110017": {
+"consulta": "CALLE SAN ROQUE, 1 | Crevillent",
+"cp": null,
+"direccion": "C/ SAN ROQUE, Nº1",
+"fuente": "cartociudad",
+"lat": 38.2481856,
+"localidad": "Crevillent",
+"lon": -0.8094649,
+"precision": "portal"
+},
+"ALC:110018": {
+"consulta": "CALLE OLIVER, 15 | Alcoy",
+"cp": null,
+"direccion": "C/ OLIVER, Nº15 ESQ. C/ ISABEL II",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:110020": {
+"consulta": "CALLE FEDERICO GARCIA LORCA, 8 | Benejúzar",
+"cp": null,
+"direccion": "C/ FEDERICO GARCIA LORCA, 8",
+"fuente": "cartociudad",
+"lat": 38.0787668,
+"localidad": "Benejúzar",
+"lon": -0.8374395,
+"precision": "portal"
+},
+"ALC:110022": {
+"consulta": "CALLE SAN CARLOS, 131 | Alicante",
+"cp": null,
+"direccion": "C/ SAN CARLOS, Nº131 ESQ. C/ DR. SAPENA",
+"fuente": "cartociudad",
+"lat": 38.3535133,
+"localidad": "Alicante/Alacant",
+"lon": -0.4777618,
+"precision": "portal"
+},
+"ALC:110025": {
+"consulta": "CALLE MEDICO VICENTE REYES, 12 | Alicante",
+"cp": null,
+"direccion": "C/ MEDICO VICENTE REYES, Nº12 L-4",
+"fuente": "cartociudad",
+"lat": 38.3630328,
+"localidad": "Alicante/Alacant",
+"lon": -0.4735277,
+"precision": "calle"
+},
+"ALC:110026": {
+"consulta": "CALLE MAYOR, 29 | Ibi",
+"cp": null,
+"direccion": "C/ MAYOR, Nº29",
+"fuente": "cartociudad",
+"lat": 38.6261013,
+"localidad": "Ibi",
+"lon": -0.575929,
+"precision": "portal"
+},
+"ALC:110027": {
+"consulta": "AVENIDA CONSTITUCION, 17 | Onil",
+"cp": null,
+"direccion": "AV. CONSTITUCION, Nº17-21 ESQ. C/ BARBERAN Y COLL",
+"fuente": "cartociudad",
+"lat": 38.6300782,
+"localidad": "Onil",
+"lon": -0.6728543,
+"precision": "calle"
+},
+"ALC:110032": {
+"consulta": "CALLE FRANCESC PERERA, 4 | Alcoy",
+"cp": null,
+"direccion": "C/ FRANCESC PERERA, Nº4",
+"fuente": "cartociudad",
+"lat": 38.7000758,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4828667,
+"precision": "portal"
+},
+"ALC:110033": {
+"consulta": "CALLE SAN LORENZO, 25 | Alcoy",
+"cp": null,
+"direccion": "C/ SAN LORENZO, Nº25",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:110034": {
+"consulta": "CALLE LILLO JUAN, 118 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/LILLO JUAN, Nº118 LOC.1 BLQ.9 DEL C.RE",
+"fuente": "cartociudad",
+"lat": 38.4031187,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5288931,
+"precision": "portal"
+},
+"ALC:110036": {
+"consulta": "CALLE RAFAEL ALTAMIRA, 1 | Alicante",
+"cp": null,
+"direccion": "C/ RAFAEL ALTAMIRA, Nº1",
+"fuente": "cartociudad",
+"lat": 38.3443169,
+"localidad": "Alicante/Alacant",
+"lon": -0.4829364,
+"precision": "portal"
+},
+"ALC:110038": {
+"consulta": "CALLE JOAQUIN MARIA LOPEZ, 1 | Villena",
+"cp": null,
+"direccion": "C/ JOAQUIN MARIA LOPEZ, Nº1",
+"fuente": "cartociudad",
+"lat": 38.6315507,
+"localidad": "Villena",
+"lon": -0.8653419,
+"precision": "portal"
+},
+"ALC:110039": {
+"consulta": "AVENIDA RAMBLA MENDEZ NUÑEZ, 39 | Alicante",
+"cp": null,
+"direccion": "AV. RAMBLA MENDEZ NUÑEZ, Nº39",
+"fuente": "cartociudad",
+"lat": 38.3467326,
+"localidad": "Alicante/Alacant",
+"lon": -0.4847201,
+"precision": "portal"
+},
+"ALC:110040": {
+"consulta": "AVENIDA CASTO RICHART F, 12 | Monforte del Cid",
+"cp": null,
+"direccion": "AV. CASTO RICHART F., Nº12",
+"fuente": "cartociudad",
+"lat": 38.3794732,
+"localidad": "Monforte del Cid",
+"lon": -0.7280803,
+"precision": "calle"
+},
+"ALC:110042": {
+"consulta": "PLAZA DE CALVO SOTELO, 1 | Alicante",
+"cp": null,
+"direccion": "PLAZA DE CALVO SOTELO, Nº1",
+"fuente": "cartociudad",
+"lat": 38.343467,
+"localidad": "Alicante/Alacant",
+"lon": -0.4876479,
+"precision": "portal"
+},
+"ALC:110043": {
+"consulta": "CALLE SAN JUAN, 2 | Catral",
+"cp": null,
+"direccion": "C/ SAN JUAN, Nº2",
+"fuente": "cartociudad",
+"lat": 38.1595781,
+"localidad": "Catral",
+"lon": -0.8037128,
+"precision": "portal"
+},
+"ALC:110044": {
+"consulta": "CALLE CAPITAN POSTIGO, 5 | Villena",
+"cp": null,
+"direccion": "C/ CAPITAN POSTIGO, Nº5",
+"fuente": "cartociudad",
+"lat": 38.6388303,
+"localidad": "Villena",
+"lon": -0.8685903,
+"precision": "portal"
+},
+"ALC:110045": {
+"consulta": "CALLE PINTOR CASANOVA, 8 | Alcoy",
+"cp": null,
+"direccion": "C/ PINTOR CASANOVA, Nº8",
+"fuente": "nominatim",
+"lat": 38.7000155,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4733591,
+"precision": "calle"
+},
+"ALC:110047": {
+"consulta": "PLAZA DE PIO XII, 7 | Alicante",
+"cp": null,
+"direccion": "PLAZA DE PIO XII,  Nº7",
+"fuente": "cartociudad",
+"lat": 38.3553297,
+"localidad": "Alicante/Alacant",
+"lon": -0.4798797,
+"precision": "portal"
+},
+"ALC:110048": {
+"consulta": "AVENIDA ANTONIO MARTIN TRENCO, 12 | Alicante",
+"cp": null,
+"direccion": "AV. ANTONIO MARTIN TRENCO, Nº12",
+"fuente": "cartociudad",
+"lat": 38.3486629,
+"localidad": "Alicante/Alacant",
+"lon": -0.4990218,
+"precision": "portal"
+},
+"ALC:110051": {
+"consulta": "AVENIDA DE ORIHUELA, 106 | Alicante",
+"cp": null,
+"direccion": "AV. DE ORIHUELA, Nº106",
+"fuente": "cartociudad",
+"lat": 38.344909,
+"localidad": "Alicante/Alacant",
+"lon": -0.5117877,
+"precision": "portal"
+},
+"ALC:110052": {
+"consulta": "AVENIDA ALFONSO X EL SABIO, 18 | Alicante",
+"cp": null,
+"direccion": "AV. ALFONSO X EL SABIO, Nº18",
+"fuente": "cartociudad",
+"lat": 38.3470727,
+"localidad": "Alicante/Alacant",
+"lon": -0.48825,
+"precision": "calle"
+},
+"ALC:110053": {
+"consulta": "PLAZA SANTA FAZ | San Vicente del Raspeig",
+"cp": null,
+"direccion": "PLAZA SANTA FAZ, ESQ. LA LIBERTAD",
+"fuente": "cartociudad",
+"lat": 38.3983542,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5200417,
+"precision": "calle"
+},
+"ALC:110056": {
+"consulta": "CALLE CANOVAS DEL CASTILLO, 7 | Petrer",
+"cp": null,
+"direccion": "C/ CANOVAS DEL CASTILLO, Nº7",
+"fuente": "cartociudad",
+"lat": 38.4844949,
+"localidad": "Petrer",
+"lon": -0.7711346,
+"precision": "calle"
+},
+"ALC:110057": {
+"consulta": "PLAZA DEL DOCTOR CALATAYUD, 15 | Pedreguer",
+"cp": null,
+"direccion": "PLAZA DEL DOCTOR CALATAYUD, Nº15",
+"fuente": "cartociudad",
+"lat": 38.7934133,
+"localidad": "Pedreguer",
+"lon": 0.0337736,
+"precision": "portal"
+},
+"ALC:110059": {
+"consulta": "CALLE SANTO TOMAS, 11 | Alcoy",
+"cp": null,
+"direccion": "C/ SANTO TOMAS, Nº11",
+"fuente": "nominatim",
+"lat": 38.6993818,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4746721,
+"precision": "calle"
+},
+"ALC:110060": {
+"consulta": "AVENIDA PAIS VALENCIANO, 76 | Cocentaina",
+"cp": null,
+"direccion": "AV. PAIS VALENCIANO, Nº76",
+"fuente": "cartociudad",
+"lat": 38.7432699,
+"localidad": "Cocentaina",
+"lon": -0.4381329,
+"precision": "portal"
+},
+"ALC:110065": {
+"consulta": "CALLE PADRE MULET, 8 | Gata de Gorgos",
+"cp": null,
+"direccion": "C/ PADRE MULET, Nº8",
+"fuente": "osm_farmacia",
+"lat": 38.7743057,
+"localidad": "Gata de Gorgos",
+"lon": 0.0838106,
+"precision": "portal"
+},
+"ALC:110067": {
+"consulta": "CALLE MAYOR, 2 | Novelda",
+"cp": null,
+"direccion": "C/ MAYOR, Nº2",
+"fuente": "nominatim",
+"lat": 38.3871896,
+"localidad": "Novelda",
+"lon": -0.7656758,
+"precision": "calle"
+},
+"ALC:110069": {
+"consulta": "CALLE SALVADOR, 25 | Elche",
+"cp": null,
+"direccion": "C/ SALVADOR, Nº25",
+"fuente": "cartociudad",
+"lat": 38.2644699,
+"localidad": "Elche/Elx",
+"lon": -0.6973588,
+"precision": "portal"
+},
+"ALC:110070": {
+"consulta": "CALLE EUGENIO D'ORS, 5 | Elche",
+"cp": null,
+"direccion": "C/ EUGENIO D'ORS, Nº5 URB.HTº RIPOLL B-D3",
+"fuente": "nominatim",
+"lat": 38.2634379,
+"localidad": "Elche/Elx",
+"lon": -0.6947075,
+"precision": "calle"
+},
+"ALC:110072": {
+"consulta": "CALLE CALDERON DE LA BARCA, 8 | Alicante",
+"cp": null,
+"direccion": "C/ CALDERON DE LA BARCA, Nº8",
+"fuente": "cartociudad",
+"lat": 38.3487018,
+"localidad": "Alicante/Alacant",
+"lon": -0.4859037,
+"precision": "portal"
+},
+"ALC:110074": {
+"consulta": "CALLE JOAQUIN MARIA LOPEZ, 6 | Villena",
+"cp": null,
+"direccion": "C/ JOAQUIN MARIA LOPEZ, Nº6, BAJO",
+"fuente": "cartociudad",
+"lat": 38.6313909,
+"localidad": "Villena",
+"lon": -0.8655705,
+"precision": "calle"
+},
+"ALC:110076": {
+"consulta": "AVENIDA RAMBLA, 66 | Sant Joan d'Alacant",
+"cp": null,
+"direccion": "AV. RAMBLA, Nº66",
+"fuente": "casco_centroid",
+"lat": 38.4008453,
+"localidad": "Sant Joan d'Alacant",
+"lon": -0.4329233,
+"precision": "localidad"
+},
+"ALC:110077": {
+"consulta": "CALLE GLORIETA, 11 | Santa Pola",
+"cp": null,
+"direccion": "C/ GLORIETA, Nº11",
+"fuente": "cartociudad",
+"lat": 38.1926822,
+"localidad": "Santa Pola",
+"lon": -0.5555233,
+"precision": "calle"
+},
+"ALC:110079": {
+"consulta": "CALLE MAYOR, 29 | Alicante",
+"cp": null,
+"direccion": "C/ MAYOR, Nº29",
+"fuente": "cartociudad",
+"lat": 38.3451076,
+"localidad": "Alicante/Alacant",
+"lon": -0.4820673,
+"precision": "calle"
+},
+"ALC:110084": {
+"consulta": "AVENIDA CONSTITUCION, 11 | Banyeres de Mariola",
+"cp": null,
+"direccion": "AV. CONSTITUCION, Nº11",
+"fuente": "cartociudad",
+"lat": 38.7173026,
+"localidad": "Banyeres de Mariola",
+"lon": -0.6584304,
+"precision": "calle"
+},
+"ALC:110086": {
+"consulta": "CALLE CAPITAN SEGARRA, 11 | Alicante",
+"cp": null,
+"direccion": "C/ CAPITAN SEGARRA, Nº11",
+"fuente": "cartociudad",
+"lat": 38.3484084,
+"localidad": "Alicante/Alacant",
+"lon": -0.4866766,
+"precision": "portal"
+},
+"ALC:110088": {
+"consulta": "CALLE RAMBLA BAJA, 91 | Callosa de Segura",
+"cp": null,
+"direccion": "C/ RAMBLA BAJA Nº 91",
+"fuente": "cartociudad",
+"lat": 38.1264199,
+"localidad": "Callosa de Segura",
+"lon": -0.8739334,
+"precision": "portal"
+},
+"ALC:110092": {
+"consulta": "CALLE CANALEJAS, 5 | Alicante",
+"cp": null,
+"direccion": "C/ CANALEJAS Nº5 BAJO IZQUIERDA",
+"fuente": "cartociudad",
+"lat": 38.3425185,
+"localidad": "Alicante/Alacant",
+"lon": -0.4869144,
+"precision": "portal"
+},
+"ALC:110093": {
+"consulta": "CALLE CARMEN VIDAL | Alcoy",
+"cp": null,
+"direccion": "C/ CARMEN VIDAL, S/N",
+"fuente": "cartociudad",
+"lat": 38.7079161,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4741072,
+"precision": "calle"
+},
+"ALC:110096": {
+"consulta": "CALLE GERONA, 1 | Alicante",
+"cp": null,
+"direccion": "C/ GERONA Nº1-A",
+"fuente": "cartociudad",
+"lat": 38.3447747,
+"localidad": "Alicante/Alacant",
+"lon": -0.484149,
+"precision": "portal"
+},
+"ALC:110098": {
+"consulta": "PLAZA DEL PLA, 10 | Cocentaina",
+"cp": null,
+"direccion": "PLAZA DEL PLA, Nº10",
+"fuente": "cartociudad",
+"lat": 38.7431601,
+"localidad": "Cocentaina",
+"lon": -0.4405473,
+"precision": "portal"
+},
+"ALC:110100": {
+"consulta": "CALLE CORREDORA, 41 | Elche",
+"cp": null,
+"direccion": "C/ CORREDORA, Nº41",
+"fuente": "cartociudad",
+"lat": 38.2662714,
+"localidad": "Elche/Elx",
+"lon": -0.6957827,
+"precision": "calle"
+},
+"ALC:110106": {
+"consulta": "AVENIDA GENERAL MARVA, 10 | Alicante",
+"cp": null,
+"direccion": "AV. GENERAL MARVA, Nº10",
+"fuente": "cartociudad",
+"lat": 38.3471526,
+"localidad": "Alicante/Alacant",
+"lon": -0.4912415,
+"precision": "portal"
+},
+"ALC:110110": {
+"consulta": "CALLE SAN NICOLAS, 103 | Alcoy",
+"cp": null,
+"direccion": "C/ SAN NICOLAS, Nº103",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:110112": {
+"consulta": "CALLE ALICANTE, 8 | Dolores",
+"cp": null,
+"direccion": "C/ ALICANTE, Nº8",
+"fuente": "cartociudad",
+"lat": 38.1388685,
+"localidad": "Dolores",
+"lon": -0.7717038,
+"precision": "calle"
+},
+"ALC:110113": {
+"consulta": "CALLE CANTALLOPS, 5 | Elche",
+"cp": null,
+"direccion": "CALLE CANTALLOPS, Nº5",
+"fuente": "cartociudad",
+"lat": 38.2736974,
+"localidad": "Elche/Elx",
+"lon": -0.6700131,
+"precision": "portal"
+},
+"ALC:110117": {
+"consulta": "AVENIDA JAIME I, 4 | Pego",
+"cp": null,
+"direccion": "AV. JAIME I, Nº4",
+"fuente": "cartociudad",
+"lat": 38.8409937,
+"localidad": "Pego",
+"lon": -0.1165211,
+"precision": "portal"
+},
+"ALC:110118": {
+"consulta": "CALLE MARQUES DE ESTRELLA, 11 | Verger (el)",
+"cp": null,
+"direccion": "C/ MARQUES DE ESTRELLA, Nº11",
+"fuente": "cartociudad",
+"lat": 38.8459668,
+"localidad": "Verger (el)",
+"lon": 0.0091877,
+"precision": "portal"
+},
+"ALC:110120": {
+"consulta": "CALLE LA CREU, 17 | Banyeres de Mariola",
+"cp": null,
+"direccion": "C/ LA CREU, Nº17",
+"fuente": "cartociudad",
+"lat": 38.7170733,
+"localidad": "Banyeres de Mariola",
+"lon": -0.6566987,
+"precision": "calle"
+},
+"ALC:110133": {
+"consulta": "CALLE LA SEQUIA, 17 | Altea",
+"cp": null,
+"direccion": "C/ LA SEQUIA, Nº17",
+"fuente": "cartociudad",
+"lat": 38.6001687,
+"localidad": "Altea",
+"lon": -0.0491909,
+"precision": "portal"
+},
+"ALC:110134": {
+"consulta": "CALLE SANTA LUCIA, 2 | Crevillent",
+"cp": null,
+"direccion": "C/SANTA LUCIA, Nº2",
+"fuente": "cartociudad",
+"lat": 38.2499943,
+"localidad": "Crevillent",
+"lon": -0.8126741,
+"precision": "portal"
+},
+"ALC:110137": {
+"consulta": "CALLE MAYOR, 9 | Guardamar del Segura",
+"cp": null,
+"direccion": "C/ MAYOR, Nº9",
+"fuente": "cartociudad",
+"lat": 38.0907631,
+"localidad": "Guardamar del Segura",
+"lon": -0.6548429,
+"precision": "portal"
+},
+"ALC:110142": {
+"consulta": "CALLE DEL TEATRO, 9 | Alicante",
+"cp": null,
+"direccion": "C/ DEL TEATRO, Nº9",
+"fuente": "cartociudad",
+"lat": 38.3457386,
+"localidad": "Alicante/Alacant",
+"lon": -0.486274,
+"precision": "portal"
+},
+"ALC:110144": {
+"consulta": "AVENIDA CONSTITUCION, 4 | Aspe",
+"cp": null,
+"direccion": "AV. CONSTITUCION, Nº4",
+"fuente": "cartociudad",
+"lat": 38.3462326,
+"localidad": "Aspe",
+"lon": -0.769165,
+"precision": "portal"
+},
+"ALC:110147": {
+"consulta": "CALLE TEODORO ALENDA, 24 | Aspe",
+"cp": null,
+"direccion": "C/ TEODORO ALENDA, Nº24",
+"fuente": "cartociudad",
+"lat": 38.3451461,
+"localidad": "Aspe",
+"lon": -0.7680147,
+"precision": "calle"
+},
+"ALC:110148": {
+"consulta": "AVENIDA ALAMEDA, 28 | Alcoy",
+"cp": null,
+"direccion": "AV. ALAMEDA, Nº28",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:110149": {
+"consulta": "RONDA DE LES MURALLES, 3 | Denia",
+"cp": null,
+"direccion": "RONDA DE LES MURALLES Nº 3",
+"fuente": "nominatim",
+"lat": 38.8400574,
+"localidad": "Denia",
+"lon": 0.1019602,
+"precision": "portal"
+},
+"ALC:110152": {
+"consulta": "CALLE SAN NICOLAS, 5 | Alcoy",
+"cp": null,
+"direccion": "C/ SAN NICOLAS, Nº5",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:110153": {
+"consulta": "CALLE PEDREGUER, 10 | Alicante",
+"cp": null,
+"direccion": "C/ PEDREGUER, Nº10 ESQ. C/DE PEGO",
+"fuente": "cartociudad",
+"lat": 38.3288707,
+"localidad": "Alicante/Alacant",
+"lon": -0.5108394,
+"precision": "calle"
+},
+"ALC:110154": {
+"consulta": "RONDA DE COLON, 4 | Jávea",
+"cp": null,
+"direccion": "RONDA DE COLON, Nº4",
+"fuente": "cartociudad",
+"lat": 38.7876487,
+"localidad": "Jávea/Xàbia",
+"lon": 0.1607741,
+"precision": "portal"
+},
+"ALC:110155": {
+"consulta": "CALLE MAYOR, 75 | Almoradí",
+"cp": null,
+"direccion": "C/ MAYOR, Nº75",
+"fuente": "cartociudad",
+"lat": 38.1061793,
+"localidad": "Almoradí",
+"lon": -0.7966606,
+"precision": "portal"
+},
+"ALC:110156": {
+"consulta": "AVENIDA JAIME I EL CONQUISTADOR, 33 | Aspe",
+"cp": null,
+"direccion": "AV. JAIME I EL CONQUISTADOR, Nº33",
+"fuente": null,
+"lat": null,
+"localidad": "Aspe",
+"lon": null,
+"precision": null
+},
+"ALC:110157": {
+"consulta": "CALLE ANGEL, 23 | Elche",
+"cp": null,
+"direccion": "C/ ANGEL, Nº23",
+"fuente": "cartociudad",
+"lat": 38.262516,
+"localidad": "Elche/Elx",
+"lon": -0.6970865,
+"precision": "portal"
+},
+"ALC:110160": {
+"consulta": "CALLE PLA DE LA SEQUIA, 14 | Jalón",
+"cp": null,
+"direccion": "C/ PLA DE LA SEQUIA, Nº 14",
+"fuente": "cartociudad",
+"lat": 38.7421285,
+"localidad": "Jalón/Xaló",
+"lon": -0.0123574,
+"precision": "portal"
+},
+"ALC:110161": {
+"consulta": "PLAZA DE LA IGLESIA, 11 | Jávea",
+"cp": null,
+"direccion": "PLAZA DE LA IGLESIA, Nº11 ESQ. SANTA MARTA",
+"fuente": null,
+"lat": null,
+"localidad": "Jávea/Xàbia",
+"lon": null,
+"precision": null
+},
+"ALC:110163": {
+"consulta": "AVENIDA NOVELDA, 48 | Elche",
+"cp": null,
+"direccion": "AV. NOVELDA, Nº48",
+"fuente": "cartociudad",
+"lat": 38.2720896,
+"localidad": "Elche/Elx",
+"lon": -0.7106646,
+"precision": "calle"
+},
+"ALC:110164": {
+"consulta": "AVENIDA CONDES DE SOTO AMENO, 9 | Alicante",
+"cp": null,
+"direccion": "AV.CONDES DE SOTO AMENO, Nº9",
+"fuente": "cartociudad",
+"lat": 38.3487129,
+"localidad": "Alicante/Alacant",
+"lon": -0.4946992,
+"precision": "calle"
+},
+"ALC:110167": {
+"consulta": "AVENIDA PAIS VALENCIANO, 29 | Guardamar del Segura",
+"cp": null,
+"direccion": "AV. PAIS VALENCIANO, Nº29",
+"fuente": "cartociudad",
+"lat": 38.0884476,
+"localidad": "Guardamar del Segura",
+"lon": -0.6542101,
+"precision": "portal"
+},
+"ALC:110168": {
+"consulta": "CALLE MEDICO JOSE PITARCH, 6 | Teulada",
+"cp": null,
+"direccion": "C/ MEDICO JOSE PITARCH, Nº6",
+"fuente": "casco_centroid",
+"lat": 38.728352,
+"localidad": "Teulada",
+"lon": 0.1023425,
+"precision": "localidad"
+},
+"ALC:110171": {
+"consulta": "CALLE HERMANOS SOTO CHAPULI, 2 | Alicante",
+"cp": null,
+"direccion": "C/ HERMANOS SOTO CHAPULI, 2",
+"fuente": "cartociudad",
+"lat": 38.3587628,
+"localidad": "Alicante/Alacant",
+"lon": -0.4841399,
+"precision": "portal"
+},
+"ALC:110173": {
+"consulta": "CALLE MAESTRO CABALLERO, 1 | Alicante",
+"cp": null,
+"direccion": "C/ MAESTRO CABALLERO, Nº1",
+"fuente": "cartociudad",
+"lat": 38.3520224,
+"localidad": "Alicante/Alacant",
+"lon": -0.4875791,
+"precision": "calle"
+},
+"ALC:110174": {
+"consulta": "AVENIDA REINA VICTORIA, 73 | Elche",
+"cp": null,
+"direccion": "AV. REINA VICTORIA, Nº73",
+"fuente": "cartociudad",
+"lat": 38.2654853,
+"localidad": "Elche/Elx",
+"lon": -0.7061653,
+"precision": "calle"
+},
+"ALC:110179": {
+"consulta": "CALLE LEOPOLDO PARDINEZ, 16 | Petrer",
+"cp": null,
+"direccion": "C/ LEOPOLDO PARDINEZ, Nº16",
+"fuente": "cartociudad",
+"lat": 38.4832149,
+"localidad": "Petrer",
+"lon": -0.7722502,
+"precision": "portal"
+},
+"ALC:110190": {
+"consulta": "CALLE SAN JERONIMO, 4 | Redován",
+"cp": null,
+"direccion": "C/ SAN JERONIMO, Nº4",
+"fuente": "cartociudad",
+"lat": 38.114023,
+"localidad": "Redován",
+"lon": -0.9070156,
+"precision": "portal"
+},
+"ALC:110191": {
+"consulta": "AVENIDA DE NOVELDA, 83 | Alicante",
+"cp": null,
+"direccion": "AV. DE NOVELDA, Nº83",
+"fuente": "cartociudad",
+"lat": 38.3643722,
+"localidad": "Alicante/Alacant",
+"lon": -0.4947732,
+"precision": "portal"
+},
+"ALC:110195": {
+"consulta": "PLAZA DE ESPAÑA, 19 | Agost",
+"cp": null,
+"direccion": "PLAZA DE ESPAÑA, Nº19",
+"fuente": "cartociudad",
+"lat": 38.4388924,
+"localidad": "Agost",
+"lon": -0.6386263,
+"precision": "calle"
+},
+"ALC:110196": {
+"consulta": "CALLE FILET DE FORA, 86 | Elche",
+"cp": null,
+"direccion": "C/ FILET DE FORA, Nº86",
+"fuente": "cartociudad",
+"lat": 38.2604376,
+"localidad": "Elche/Elx",
+"lon": -0.6964697,
+"precision": "portal"
+},
+"ALC:110198": {
+"consulta": "CALLE ELOY ARENAS, 46 | Alicante",
+"cp": null,
+"direccion": "C/ ELOY ARENAS, Nº46",
+"fuente": "cartociudad",
+"lat": 38.3485768,
+"localidad": "Alicante/Alacant",
+"lon": -0.5124465,
+"precision": "calle"
+},
+"ALC:110200": {
+"consulta": "CALLE SAN CARLOS, 67 | Alicante",
+"cp": null,
+"direccion": "C/ SAN CARLOS, Nº67",
+"fuente": "cartociudad",
+"lat": 38.3535413,
+"localidad": "Alicante/Alacant",
+"lon": -0.4812295,
+"precision": "portal"
+},
+"ALC:110202": {
+"consulta": "AVENIDA CHAPI, 31 | Elda",
+"cp": null,
+"direccion": "AV. CHAPI, Nº31",
+"fuente": "cartociudad",
+"lat": 38.4742816,
+"localidad": "Elda",
+"lon": -0.7953386,
+"precision": "portal"
+},
+"ALC:110204": {
+"consulta": "CALLE MAYOR, 21 | Pilar de la Horadada",
+"cp": null,
+"direccion": "C/ MAYOR, Nº21",
+"fuente": "cartociudad",
+"lat": 37.8651346,
+"localidad": "Pilar de la Horadada",
+"lon": -0.7922113,
+"precision": "portal"
+},
+"ALC:110207": {
+"consulta": "AVENIDA CONSTITUCION, 98 | Villena",
+"cp": null,
+"direccion": "AV. CONSTITUCION, Nº98",
+"fuente": "cartociudad",
+"lat": 38.6359882,
+"localidad": "Villena",
+"lon": -0.8657537,
+"precision": "portal"
+},
+"ALC:110210": {
+"consulta": "CALLE ABAJO, 13 | Callosa de Segura",
+"cp": null,
+"direccion": "C/ ABAJO, Nº13",
+"fuente": "cartociudad",
+"lat": 38.121503,
+"localidad": "Callosa de Segura",
+"lon": -0.8790952,
+"precision": "portal"
+},
+"ALC:110212": {
+"consulta": "CALLE MAYOR DEL PLA, 38 | Elche",
+"cp": null,
+"direccion": "C/ MAYOR DEL PLA, Nº38",
+"fuente": "cartociudad",
+"lat": 38.2629075,
+"localidad": "Elche/Elx",
+"lon": -0.7026651,
+"precision": "portal"
+},
+"ALC:110213": {
+"consulta": "CALLE GENERAL LACY, 12 | Alicante",
+"cp": null,
+"direccion": "C/ GENERAL LACY, Nº12 LOCAL 22",
+"fuente": "cartociudad",
+"lat": 38.3447614,
+"localidad": "Alicante/Alacant",
+"lon": -0.4922318,
+"precision": "portal"
+},
+"ALC:110214": {
+"consulta": "CALLE FOGLIETTI, 38 | Alicante",
+"cp": null,
+"direccion": "C/ FOGLIETTI, Nº38",
+"fuente": "cartociudad",
+"lat": 38.3406603,
+"localidad": "Alicante/Alacant",
+"lon": -0.4995411,
+"precision": "portal"
+},
+"ALC:110219": {
+"consulta": "CALLE SAN ISIDRO, 18 | Alcoy",
+"cp": null,
+"direccion": "C/ SAN ISIDRO, Nº18",
+"fuente": "nominatim",
+"lat": 38.7003196,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4809141,
+"precision": "portal"
+},
+"ALC:110222": {
+"consulta": "CALLE REYES CATOLICOS, 24 | Alicante",
+"cp": null,
+"direccion": "C/ REYES CATOLICOS, Nº24",
+"fuente": "cartociudad",
+"lat": 38.3421974,
+"localidad": "Alicante/Alacant",
+"lon": -0.4909266,
+"precision": "portal"
+},
+"ALC:110223": {
+"consulta": "AVENIDA CONSTITUCION, 36 | Formentera del Segura",
+"cp": null,
+"direccion": "AV. CONSTITUCION, Nº36",
+"fuente": "cartociudad",
+"lat": 38.0864859,
+"localidad": "Formentera del Segura",
+"lon": -0.7466731,
+"precision": "portal"
+},
+"ALC:110224": {
+"consulta": "AVENIDA HISTORIADOR VICENTE RAMOS, ED. GALATEA | Alicante",
+"cp": null,
+"direccion": "AV. HISTORIADOR VICENTE RAMOS, ED. GALATEA, LOC.12",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:110225": {
+"consulta": "CALLE PADRE ESPLA, 63 | Alicante",
+"cp": null,
+"direccion": "C/ PADRE ESPLA, Nº63 ESQ. C/ HUESCA",
+"fuente": "cartociudad",
+"lat": 38.3583051,
+"localidad": "Alicante/Alacant",
+"lon": -0.4732565,
+"precision": "calle"
+},
+"ALC:110227": {
+"consulta": "CALLE PERU, 14 | Alicante",
+"cp": null,
+"direccion": "C/ PERU, Nº14 (SAN GABRIEL)",
+"fuente": "cartociudad",
+"lat": 38.332854,
+"localidad": "Alicante/Alacant",
+"lon": -0.508704,
+"precision": "portal"
+},
+"ALC:110228": {
+"consulta": "CALLE CONCEPCION ARENAL, 2 | Elche",
+"cp": null,
+"direccion": "C/ CONCEPCION ARENAL, Nº2",
+"fuente": "cartociudad",
+"lat": 38.2685598,
+"localidad": "Elche/Elx",
+"lon": -0.7071015,
+"precision": "portal"
+},
+"ALC:110231": {
+"consulta": "PLAZA CONSTITUCION, 3 | Alicante",
+"cp": null,
+"direccion": "PLAZA CONSTITUCION, Nº3 (VILLAFRANQUEZA)",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:110234": {
+"consulta": "AVENIDA REINA VICTORIA, 5 | Elche",
+"cp": null,
+"direccion": "AV. REINA VICTORIA, Nº5",
+"fuente": "cartociudad",
+"lat": 38.2652419,
+"localidad": "Elche/Elx",
+"lon": -0.700911,
+"precision": "calle"
+},
+"ALC:110235": {
+"consulta": "AVENIDA ALCOY, 10 | Alicante",
+"cp": null,
+"direccion": "AV. ALCOY, Nº10",
+"fuente": "cartociudad",
+"lat": 38.3560263,
+"localidad": "Alicante/Alacant",
+"lon": -0.4882847,
+"precision": "portal"
+},
+"ALC:110241": {
+"consulta": "CALLE PURISIMA, 52 | Elche",
+"cp": null,
+"direccion": "C/ PURISIMA, Nº52 (TORRELLANO)",
+"fuente": "cartociudad",
+"lat": 38.2941,
+"localidad": "Elche/Elx",
+"lon": -0.5880502,
+"precision": "portal"
+},
+"ALC:110246": {
+"consulta": "AVENIDA AGUILERA, 46 | Alicante",
+"cp": null,
+"direccion": "AV. AGUILERA, Nº46",
+"fuente": "cartociudad",
+"lat": 38.3431318,
+"localidad": "Alicante/Alacant",
+"lon": -0.499392,
+"precision": "portal"
+},
+"ALC:110249": {
+"consulta": "PLAZA DE ORAN, LETRA H | Alicante",
+"cp": null,
+"direccion": "PLAZA DE ORAN, LETRA H",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:110252": {
+"consulta": "CALLE BENISA, 2 | Alicante",
+"cp": null,
+"direccion": "C/ BENISA, Nº2",
+"fuente": "cartociudad",
+"lat": 38.3706109,
+"localidad": "Alicante/Alacant",
+"lon": -0.4815461,
+"precision": "portal"
+},
+"ALC:110253": {
+"consulta": "CALLE MANUEL VICENTE PASTOR, 65 | Elche",
+"cp": null,
+"direccion": "C/ MANUEL VICENTE PASTOR, Nº65",
+"fuente": "cartociudad",
+"lat": 38.2737341,
+"localidad": "Elche/Elx",
+"lon": -0.7064632,
+"precision": "portal"
+},
+"ALC:110258": {
+"consulta": "CALLE SAN FULGENCIO, 1 | Alicante",
+"cp": null,
+"direccion": "C/ SAN FULGENCIO, Nº1-ESCQ. MAESTRO ALONSO",
+"fuente": "cartociudad",
+"lat": 38.3638326,
+"localidad": "Alicante/Alacant",
+"lon": -0.4840822,
+"precision": "portal"
+},
+"ALC:110261": {
+"consulta": "CALLE COLON, 121 | Villajoyosa",
+"cp": null,
+"direccion": "C/ COLON, Nº121",
+"fuente": "cartociudad",
+"lat": 38.5105906,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2239812,
+"precision": "portal"
+},
+"ALC:110263": {
+"consulta": "CALLE SAN BARTOLOME, 63 | Campello (el)",
+"cp": null,
+"direccion": "C/ SAN BARTOLOME, Nº63",
+"fuente": "casco_centroid",
+"lat": 38.4295414,
+"localidad": "Campello (el)",
+"lon": -0.397119,
+"precision": "localidad"
+},
+"ALC:110264": {
+"consulta": "PLAZA DE ESPAÑA, 4 | Callosa de Segura",
+"cp": null,
+"direccion": "PLAZA DE ESPAÑA, Nº4",
+"fuente": "cartociudad",
+"lat": 38.1227305,
+"localidad": "Callosa de Segura",
+"lon": -0.8795049,
+"precision": "portal"
+},
+"ALC:110271": {
+"consulta": "PASEIG DEL COMTAT, 40 | Cocentaina",
+"cp": null,
+"direccion": "PASEIG DEL COMTAT, Nº40",
+"fuente": "casco_centroid",
+"lat": 38.7420049,
+"localidad": "Cocentaina",
+"lon": -0.439828,
+"precision": "localidad"
+},
+"ALC:110279": {
+"consulta": "AVENIDA DE LA PAZ, 38 | Jacarilla",
+"cp": null,
+"direccion": "AV. DE LA PAZ, Nº38",
+"fuente": "cartociudad",
+"lat": 38.0617281,
+"localidad": "Jacarilla",
+"lon": -0.8679553,
+"precision": "portal"
+},
+"ALC:110281": {
+"consulta": "CALLE GABRIEL MIRO, 6 | Polop",
+"cp": null,
+"direccion": "C/ GABRIEL MIRO, Nº6 LOCAL 2",
+"fuente": "cartociudad",
+"lat": 38.6227689,
+"localidad": "Polop",
+"lon": -0.1329029,
+"precision": "portal"
+},
+"ALC:110282": {
+"consulta": "CALLE VIRGEN DE LA PAZ, 30 | Agost",
+"cp": null,
+"direccion": "C/ VIRGEN DE LA PAZ, Nº30",
+"fuente": "casco_centroid",
+"lat": 38.4348647,
+"localidad": "Agost",
+"lon": -0.637573,
+"precision": "localidad"
+},
+"ALC:110283": {
+"consulta": "CALLE POETA MIGUEL HERNANDEZ, 72 | Elche",
+"cp": null,
+"direccion": "C/ POETA MIGUEL HERNANDEZ, Nº72",
+"fuente": "cartociudad",
+"lat": 38.2645324,
+"localidad": "Elche/Elx",
+"lon": -0.7072082,
+"precision": "portal"
+},
+"ALC:110284": {
+"consulta": "CALLE MARTIN DE TORRES, 38 | Elche",
+"cp": null,
+"direccion": "C/ MARTIN DE TORRES, Nº38",
+"fuente": "cartociudad",
+"lat": 38.2681021,
+"localidad": "Elche/Elx",
+"lon": -0.6911102,
+"precision": "portal"
+},
+"ALC:110289": {
+"consulta": "CALLE FERNANDA SANTAMARIA, 74 | Elche",
+"cp": null,
+"direccion": "C/ FERNANDA SANTAMARIA, Nº74",
+"fuente": "cartociudad",
+"lat": 38.2602823,
+"localidad": "Elche/Elx",
+"lon": -0.7105271,
+"precision": "calle"
+},
+"ALC:110295": {
+"consulta": "CALLE DOCTOR FERRAN, 8 | Ibi",
+"cp": null,
+"direccion": "C/ DOCTOR FERRAN, Nº8",
+"fuente": "nominatim",
+"lat": 38.6231477,
+"localidad": "Ibi",
+"lon": -0.5754244,
+"precision": "calle"
+},
+"ALC:110297": {
+"consulta": "CALLE ARZOBISPO LOACES, 8 | Alicante",
+"cp": null,
+"direccion": "C/ ARZOBISPO LOACES, Nº8",
+"fuente": "cartociudad",
+"lat": 38.3408688,
+"localidad": "Alicante/Alacant",
+"lon": -0.4884657,
+"precision": "calle"
+},
+"ALC:110298": {
+"consulta": "CALLE BRIGADIER ALGARRA, 28 | Petrer",
+"cp": null,
+"direccion": "C/ BRIGADIER ALGARRA, Nº28",
+"fuente": "cartociudad",
+"lat": 38.4826398,
+"localidad": "Petrer",
+"lon": -0.7810807,
+"precision": "portal"
+},
+"ALC:110302": {
+"consulta": "CALLE HERMANOS NAVARRO CARACENA, 65 | Elche",
+"cp": null,
+"direccion": "CALLE HERMANOS NAVARRO CARACENA, 65",
+"fuente": "cartociudad",
+"lat": 38.2730359,
+"localidad": "Elche/Elx",
+"lon": -0.708939,
+"precision": "calle"
+},
+"ALC:110303": {
+"consulta": "CALLE DOCTOR SAPENA, 26 | Alicante",
+"cp": null,
+"direccion": "C/ DOCTOR SAPENA, Nº26",
+"fuente": "cartociudad",
+"lat": 38.3539405,
+"localidad": "Alicante/Alacant",
+"lon": -0.4770829,
+"precision": "calle"
+},
+"ALC:110305": {
+"consulta": "CALLE POETA MIGUEL HERNANDEZ, 109 | Elche",
+"cp": null,
+"direccion": "C/ POETA MIGUEL HERNANDEZ, Nº109",
+"fuente": "cartociudad",
+"lat": 38.2646814,
+"localidad": "Elche/Elx",
+"lon": -0.7108247,
+"precision": "calle"
+},
+"ALC:110316": {
+"consulta": "CALLE LA CORREDERA, 6 | Villena",
+"cp": null,
+"direccion": "C/ LA CORREDERA, Nº6",
+"fuente": "cartociudad",
+"lat": 38.6303935,
+"localidad": "Villena",
+"lon": -0.8631255,
+"precision": "portal"
+},
+"ALC:110320": {
+"consulta": "CALLE GRAN VIA, 32 | Sax",
+"cp": null,
+"direccion": "C/ GRAN VIA, Nº32",
+"fuente": "cartociudad",
+"lat": 38.5359052,
+"localidad": "Sax",
+"lon": -0.8194848,
+"precision": "portal"
+},
+"ALC:110321": {
+"consulta": "CALLE INMACULADA DEL PLA, 12 | Alicante",
+"cp": null,
+"direccion": "C/ INMACULADA DEL PLA, Nº12",
+"fuente": "cartociudad",
+"lat": 38.3569607,
+"localidad": "Alicante/Alacant",
+"lon": -0.4740038,
+"precision": "portal"
+},
+"ALC:110322": {
+"consulta": "PLAZA AYUNTAMIENTO, 22 | Altea",
+"cp": null,
+"direccion": "PLAZA AYUNTAMIENTO, Nº22",
+"fuente": null,
+"lat": null,
+"localidad": "Altea",
+"lon": null,
+"precision": null
+},
+"ALC:110323": {
+"consulta": "CALLE RAMON VICENTE SERRANO, 59 | Elche",
+"cp": null,
+"direccion": "C/ RAMON VICENTE SERRANO, Nº59",
+"fuente": "cartociudad",
+"lat": 38.2751816,
+"localidad": "Elche/Elx",
+"lon": -0.7032974,
+"precision": "portal"
+},
+"ALC:110325": {
+"consulta": "PLAZA DE ARGEL, 3 | Alicante",
+"cp": null,
+"direccion": "PLAZA DE ARGEL, Nº3",
+"fuente": "cartociudad",
+"lat": 38.3741483,
+"localidad": "Alicante/Alacant",
+"lon": -0.4913588,
+"precision": "calle"
+},
+"ALC:110326": {
+"consulta": "CALLE POETA GARCILASO, 6 | Alicante",
+"cp": null,
+"direccion": "C/ POETA GARCILASO, Nº6",
+"fuente": "cartociudad",
+"lat": 38.3505118,
+"localidad": "Alicante/Alacant",
+"lon": -0.4955218,
+"precision": "portal"
+},
+"ALC:110330": {
+"consulta": "CALLE JACARILLA, 7 | Elche",
+"cp": null,
+"direccion": "C/ JACARILLA, Nº7",
+"fuente": "cartociudad",
+"lat": 38.2634211,
+"localidad": "Elche/Elx",
+"lon": -0.7196536,
+"precision": "portal"
+},
+"ALC:110331": {
+"consulta": "CALLE GORGA, 9 | Alicante",
+"cp": null,
+"direccion": "C/ GORGA, Nº9",
+"fuente": "cartociudad",
+"lat": 38.3661162,
+"localidad": "Alicante/Alacant",
+"lon": -0.4834251,
+"precision": "portal"
+},
+"ALC:110332": {
+"consulta": "PINTOR AGRASOT, 72 | Orihuela",
+"cp": null,
+"direccion": "PINTOR AGRASOT, 72 ESQ. PROL. RONDA SANTO DOMINGO",
+"fuente": "cartociudad",
+"lat": 38.0869778,
+"localidad": "Orihuela",
+"lon": -0.9400025,
+"precision": "calle"
+},
+"ALC:110334": {
+"consulta": "CALLE PATRICIA FERRANDIZ | Denia",
+"cp": null,
+"direccion": "C/ PATRICIA FERRANDIZ, S/N",
+"fuente": "cartociudad",
+"lat": 38.8382315,
+"localidad": "Denia",
+"lon": 0.1077787,
+"precision": "calle"
+},
+"ALC:110335": {
+"consulta": "CALLE LUIS BRAILLE, 17 | Alcoy",
+"cp": null,
+"direccion": "C/ LUIS BRAILLE, Nº17",
+"fuente": "cartociudad",
+"lat": 38.6977647,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.486202,
+"precision": "portal"
+},
+"ALC:110341": {
+"consulta": "CALLE CRUZ DEL SUR, 45 | Alicante",
+"cp": null,
+"direccion": "C/ CRUZ DEL SUR, Nº45",
+"fuente": "cartociudad",
+"lat": 38.3469648,
+"localidad": "Alicante/Alacant",
+"lon": -0.5096613,
+"precision": "portal"
+},
+"ALC:110342": {
+"consulta": "CALLE LOS MONTESINOS, 7 | Alicante",
+"cp": null,
+"direccion": "C/ LOS MONTESINOS, Nº7",
+"fuente": "cartociudad",
+"lat": 38.3685393,
+"localidad": "Alicante/Alacant",
+"lon": -0.4742874,
+"precision": "portal"
+},
+"ALC:110343": {
+"consulta": "AVENIDA PINTOR BAEZA, 8 | Alicante",
+"cp": null,
+"direccion": "AV. PINTOR BAEZA, Nº8",
+"fuente": "cartociudad",
+"lat": 38.3615667,
+"localidad": "Alicante/Alacant",
+"lon": -0.4865961,
+"precision": "portal"
+},
+"ALC:110344": {
+"consulta": "CALLE BENITO PEREZ GALDOS, 39 | Elche",
+"cp": null,
+"direccion": "C/ BENITO PEREZ GALDOS, Nº39",
+"fuente": "cartociudad",
+"lat": 38.2663192,
+"localidad": "Elche/Elx",
+"lon": -0.7074338,
+"precision": "portal"
+},
+"ALC:110345": {
+"consulta": "CALLE RAMON VICENTE SERRANO, 25 | Elche",
+"cp": null,
+"direccion": "C/ RAMON VICENTE SERRANO, Nº25 ESQ C/JUAN CARACENA",
+"fuente": "cartociudad",
+"lat": 38.2725216,
+"localidad": "Elche/Elx",
+"lon": -0.7022245,
+"precision": "portal"
+},
+"ALC:110346": {
+"consulta": "CALLE VIRGEN DE LA SALUD, 7 | Alicante",
+"cp": null,
+"direccion": "C/ VIRGEN DE LA SALUD, Nº7",
+"fuente": "cartociudad",
+"lat": 38.3695939,
+"localidad": "Alicante/Alacant",
+"lon": -0.4985363,
+"precision": "portal"
+},
+"ALC:110347": {
+"consulta": "AVENIDA BENITO PEREZ GALDOS, 47 | Alicante",
+"cp": null,
+"direccion": "AV. BENITO PEREZ GALDOS, Nº47-49",
+"fuente": "cartociudad",
+"lat": 38.3470648,
+"localidad": "Alicante/Alacant",
+"lon": -0.4934778,
+"precision": "portal"
+},
+"ALC:110349": {
+"consulta": "CALLE JUAN GIL ALBERT, 18 | Alcoy",
+"cp": null,
+"direccion": "C/ JUAN GIL ALBERT, Nº18",
+"fuente": "cartociudad",
+"lat": 38.706709,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4720234,
+"precision": "calle"
+},
+"ALC:110352": {
+"consulta": "AVENIDA DE DOLORES, 1 | Elche",
+"cp": null,
+"direccion": "AVDA. DE DOLORES, 1 ESQUINA C/ MARIANO SOLER OLMOS",
+"fuente": "cartociudad",
+"lat": 38.2569295,
+"localidad": "Elche/Elx",
+"lon": -0.6971048,
+"precision": "portal"
+},
+"ALC:110353": {
+"consulta": "CALLE EDUARDO LANGUCHA, 3 | Alicante",
+"cp": null,
+"direccion": "C/ EDUARDO LANGUCHA, Nº3-5",
+"fuente": "cartociudad",
+"lat": 38.3466526,
+"localidad": "Alicante/Alacant",
+"lon": -0.5134539,
+"precision": "portal"
+},
+"ALC:110354": {
+"consulta": "AVENIDA PADRE ESPLA, 35 | Alicante",
+"cp": null,
+"direccion": "AV. PADRE ESPLA, Nº35",
+"fuente": "cartociudad",
+"lat": 38.3568724,
+"localidad": "Alicante/Alacant",
+"lon": -0.4769157,
+"precision": "calle"
+},
+"ALC:110358": {
+"consulta": "PLAZA DEL RASET, 6 | Denia",
+"cp": null,
+"direccion": "PLAZA DEL RASET, Nº6",
+"fuente": "cartociudad",
+"lat": 38.8455615,
+"localidad": "Denia",
+"lon": 0.1084666,
+"precision": "portal"
+},
+"ALC:110360": {
+"consulta": "PLAZA DE LA ERMITA, 7 | Muro de Alcoy",
+"cp": null,
+"direccion": "PLAZA DE LA ERMITA, Nº7",
+"fuente": "cartociudad",
+"lat": 38.7801925,
+"localidad": "Muro de Alcoy",
+"lon": -0.4392675,
+"precision": "calle"
+},
+"ALC:110361": {
+"consulta": "CALLE ALMIRANTE ANTEQUERA, 5 | Santa Pola",
+"cp": null,
+"direccion": "C/ ALMIRANTE ANTEQUERA, Nº5",
+"fuente": "cartociudad",
+"lat": 38.1915892,
+"localidad": "Santa Pola",
+"lon": -0.5541246,
+"precision": "portal"
+},
+"ALC:110363": {
+"consulta": "CALLE JOSE JOAQUIN LANDERER, 10 | Elche",
+"cp": null,
+"direccion": "C/ JOSE JOAQUIN LANDERER, Nº10",
+"fuente": "cartociudad",
+"lat": 38.2770739,
+"localidad": "Elche/Elx",
+"lon": -0.6771184,
+"precision": "portal"
+},
+"ALC:110364": {
+"consulta": "PLAZA JOAQUIN MARIA LOPEZ, 12 | Alicante",
+"cp": null,
+"direccion": "PLAZA JOAQUIN MARIA LOPEZ, Nº12",
+"fuente": "cartociudad",
+"lat": 38.3625466,
+"localidad": "Alicante/Alacant",
+"lon": -0.4952443,
+"precision": "portal"
+},
+"ALC:110365": {
+"consulta": "PDTA. FCO. BAS MINGOT, 71 | Alicante",
+"cp": null,
+"direccion": "PDTA. FCO. BAS MINGOT, Nº71-73",
+"fuente": "cartociudad",
+"lat": 38.3742113,
+"localidad": "Alicante/Alacant",
+"lon": -0.4801506,
+"precision": "calle"
+},
+"ALC:110366": {
+"consulta": "CALLE CONSTITUCION, 15 | Ibi",
+"cp": null,
+"direccion": "C/ CONSTITUCION, Nº15",
+"fuente": "cartociudad",
+"lat": 38.6244114,
+"localidad": "Ibi",
+"lon": -0.5752974,
+"precision": "portal"
+},
+"ALC:110368": {
+"consulta": "CALLE HILARION ESLAVA, 53 | Elche",
+"cp": null,
+"direccion": "C/ HILARION ESLAVA, 53",
+"fuente": "cartociudad",
+"lat": 38.2611147,
+"localidad": "Elche/Elx",
+"lon": -0.7048024,
+"precision": "portal"
+},
+"ALC:110369": {
+"consulta": "AVENIDA DE LA HISPANIDAD, 39 | Alcoy",
+"cp": null,
+"direccion": "AV. DE LA HISPANIDAD, Nº39",
+"fuente": "cartociudad",
+"lat": 38.7072385,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4689541,
+"precision": "calle"
+},
+"ALC:110370": {
+"consulta": "CALLE SAN FRANCISCO, 4 | Villena",
+"cp": null,
+"direccion": "C/ SAN FRANCISCO, Nº4",
+"fuente": "cartociudad",
+"lat": 38.6303242,
+"localidad": "Villena",
+"lon": -0.865637,
+"precision": "portal"
+},
+"ALC:110372": {
+"consulta": "AVENIDA DE LOS ALMENDROS, 15 | Calpe",
+"cp": null,
+"direccion": "AV. DE LOS ALMENDROS, Nº15",
+"fuente": "cartociudad",
+"lat": 38.6451896,
+"localidad": "Calpe/Calp",
+"lon": 0.0465653,
+"precision": "portal"
+},
+"ALC:110374": {
+"consulta": "CALLE OBISPO WINIBAL, 25 | Elche",
+"cp": null,
+"direccion": "C/ OBISPO WINIBAL, Nº25",
+"fuente": "cartociudad",
+"lat": 38.2713083,
+"localidad": "Elche/Elx",
+"lon": -0.6839593,
+"precision": "portal"
+},
+"ALC:110377": {
+"consulta": "CALLE CARDENAL CISNEROS, 5 | Villena",
+"cp": null,
+"direccion": "C/ CARDENAL CISNEROS, Nº5",
+"fuente": "cartociudad",
+"lat": 38.6406667,
+"localidad": "Villena",
+"lon": -0.8675048,
+"precision": "portal"
+},
+"ALC:110380": {
+"consulta": "CALLE GABRIEL PAYA, 52 | Petrer",
+"cp": null,
+"direccion": "C/ GABRIEL PAYA, Nº52",
+"fuente": "cartociudad",
+"lat": 38.4848154,
+"localidad": "Petrer",
+"lon": -0.7738712,
+"precision": "calle"
+},
+"ALC:110382": {
+"consulta": "CALLE SOCIEDAD CULTURAL Y DEPORTIVA BETIS-FLORIDA, 15 | Alicante",
+"cp": null,
+"direccion": "C/ SOCIEDAD CULTURAL Y DEPORTIVA BETIS-FLORIDA, 15",
+"fuente": "nominatim",
+"lat": 38.3443416,
+"localidad": "Alicante/Alacant",
+"lon": -0.515764,
+"precision": "calle"
+},
+"ALC:110384": {
+"consulta": "CALLE RUPERTO CHAPI, 33 | Elche",
+"cp": null,
+"direccion": "C/ RUPERTO CHAPI, Nº33",
+"fuente": "cartociudad",
+"lat": 38.2667684,
+"localidad": "Elche/Elx",
+"lon": -0.7031287,
+"precision": "calle"
+},
+"ALC:110386": {
+"consulta": "CALLE SEVILLA, 1 | Jávea",
+"cp": null,
+"direccion": "C/ SEVILLA, Nº1 - ED. ADUMAR Nº1",
+"fuente": "cartociudad",
+"lat": 38.7946596,
+"localidad": "Jávea/Xàbia",
+"lon": 0.180867,
+"precision": "portal"
+},
+"ALC:110391": {
+"consulta": "CALLE TATO, 3 | Alicante",
+"cp": null,
+"direccion": "C/ TATO, Nº3",
+"fuente": "cartociudad",
+"lat": 38.3461144,
+"localidad": "Alicante/Alacant",
+"lon": -0.4962884,
+"precision": "portal"
+},
+"ALC:110392": {
+"consulta": "CALLE HILARION ESLAVA, 125 | Elche",
+"cp": null,
+"direccion": "C/ HILARION ESLAVA, Nº125",
+"fuente": "cartociudad",
+"lat": 38.2568306,
+"localidad": "Elche/Elx",
+"lon": -0.7050937,
+"precision": "portal"
+},
+"ALC:110393": {
+"consulta": "CALLE NAVAS, 22 | Alicante",
+"cp": null,
+"direccion": "C/ NAVAS, Nº22",
+"fuente": "cartociudad",
+"lat": 38.3448179,
+"localidad": "Alicante/Alacant",
+"lon": -0.486792,
+"precision": "portal"
+},
+"ALC:110394": {
+"consulta": "CALLE ALCOY, 1 | Onil",
+"cp": null,
+"direccion": "C/ ALCOY, 1",
+"fuente": "cartociudad",
+"lat": 38.6287791,
+"localidad": "Onil",
+"lon": -0.6735121,
+"precision": "portal"
+},
+"ALC:110401": {
+"consulta": "AVENIDA DE DENIA, 2 | Alicante",
+"cp": null,
+"direccion": "AV. DE DENIA, S/N-C. COMERCIAL PLAZA MAR 2",
+"fuente": "cartociudad",
+"lat": 38.3570579,
+"localidad": "Alicante/Alacant",
+"lon": -0.4682341,
+"precision": "portal"
+},
+"ALC:110404": {
+"consulta": "CALLE SANTA MARIA MAZARELLO, 3 | Alicante",
+"cp": null,
+"direccion": "C/ SANTA MARIA MAZARELLO, Nº3",
+"fuente": "cartociudad",
+"lat": 38.3413318,
+"localidad": "Alicante/Alacant",
+"lon": -0.5022975,
+"precision": "portal"
+},
+"ALC:110406": {
+"consulta": "AVENIDA OSCAR ESPLA, 27 | Alicante",
+"cp": null,
+"direccion": "AV. OSCAR ESPLA, Nº27",
+"fuente": "cartociudad",
+"lat": 38.3415072,
+"localidad": "Alicante/Alacant",
+"lon": -0.4944039,
+"precision": "portal"
+},
+"ALC:110410": {
+"consulta": "CALLE ESCULTOR PERESEJO, 36 | Alcoy",
+"cp": null,
+"direccion": "C/ ESCULTOR PERESEJO, Nº36",
+"fuente": "nominatim",
+"lat": 38.7015548,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4851198,
+"precision": "calle"
+},
+"ALC:110411": {
+"consulta": "AVENIDA FEDERICO GARCIA LORCA, 21 | Benijófar",
+"cp": null,
+"direccion": "AVDA. FEDERICO GARCIA LORCA, Nº21",
+"fuente": "cartociudad",
+"lat": 38.0803163,
+"localidad": "Benijófar",
+"lon": -0.7378217,
+"precision": "portal"
+},
+"ALC:110413": {
+"consulta": "AVENIDA CONDE LUMIARES, 38 | Alicante",
+"cp": null,
+"direccion": "AV. CONDE LUMIARES, Nº38",
+"fuente": "cartociudad",
+"lat": 38.3591523,
+"localidad": "Alicante/Alacant",
+"lon": -0.4861729,
+"precision": "portal"
+},
+"ALC:110414": {
+"consulta": "CALLE BONO GUARNER, 46 | Alicante",
+"cp": null,
+"direccion": "C/ BONO GUARNER, Nº46",
+"fuente": "cartociudad",
+"lat": 38.3472116,
+"localidad": "Alicante/Alacant",
+"lon": -0.4991666,
+"precision": "portal"
+},
+"ALC:110420": {
+"consulta": "AVENIDA MEXICO, 27 | Alicante",
+"cp": null,
+"direccion": "AV. MEXICO, Nº27 LOCALES 14-15-16",
+"fuente": "cartociudad",
+"lat": 38.3378506,
+"localidad": "Alicante/Alacant",
+"lon": -0.5083366,
+"precision": "portal"
+},
+"ALC:110421": {
+"consulta": "CALLE ISAAC ALBENIZ, 2 | Aspe",
+"cp": null,
+"direccion": "C/ ISAAC ALBENIZ, Nº2",
+"fuente": "cartociudad",
+"lat": 38.3409501,
+"localidad": "Aspe",
+"lon": -0.7668837,
+"precision": "calle"
+},
+"ALC:110422": {
+"consulta": "CALLE ANTONIO NOGUERA, 5 | Alicante",
+"cp": null,
+"direccion": "C/ ANTONIO NOGUERA, Nº5",
+"fuente": "cartociudad",
+"lat": 38.3648456,
+"localidad": "Alicante/Alacant",
+"lon": -0.4823878,
+"precision": "portal"
+},
+"ALC:110426": {
+"consulta": "AVENIDA DE LA LIBERTAD, 114 | Elche",
+"cp": null,
+"direccion": "AV. DE LA LIBERTAD, Nº114",
+"fuente": "cartociudad",
+"lat": 38.2645406,
+"localidad": "Elche/Elx",
+"lon": -0.7121383,
+"precision": "calle"
+},
+"ALC:110427": {
+"consulta": "GRAN VIA CONDE CASAS ROJAS, 3 | Alicante",
+"cp": null,
+"direccion": "GRAN VIA CONDE CASAS ROJAS, Nº3",
+"fuente": "cartociudad",
+"lat": 38.3463257,
+"localidad": "Alicante/Alacant",
+"lon": -0.507989,
+"precision": "portal"
+},
+"ALC:110428": {
+"consulta": "CALLE JAIME I EL CONQUISTADOR, 5 | Ibi",
+"cp": null,
+"direccion": "C/ JAIME I EL CONQUISTADOR, Nº5",
+"fuente": "cartociudad",
+"lat": 38.62394,
+"localidad": "Ibi",
+"lon": -0.5673133,
+"precision": "portal"
+},
+"ALC:110431": {
+"consulta": "AVENIDA DE ALICANTE, 73 | Elche",
+"cp": null,
+"direccion": "AV. DE ALICANTE, Nº73",
+"fuente": "cartociudad",
+"lat": 38.2701348,
+"localidad": "Elche/Elx",
+"lon": -0.6805255,
+"precision": "portal"
+},
+"ALC:110432": {
+"consulta": "CALLE DAYA VIEJA, 17 | Alicante",
+"cp": null,
+"direccion": "C/ DAYA VIEJA, Nº17 LOCAL B-1",
+"fuente": "cartociudad",
+"lat": 38.3669198,
+"localidad": "Alicante/Alacant",
+"lon": -0.4886805,
+"precision": "portal"
+},
+"ALC:110433": {
+"consulta": "AVENIDA COSTA, 128 | Alicante",
+"cp": null,
+"direccion": "AV. COSTA BLANCA, Nº128",
+"fuente": "cartociudad",
+"lat": 38.3668265,
+"localidad": "Alicante/Alacant",
+"lon": -0.4112733,
+"precision": "portal"
+},
+"ALC:110435": {
+"consulta": "CALLE CERDA, 104 | Alicante",
+"cp": null,
+"direccion": "C/ CERDA, Nº104-106 LOCAL 1",
+"fuente": "cartociudad",
+"lat": 38.3645688,
+"localidad": "Alicante/Alacant",
+"lon": -0.4961294,
+"precision": "portal"
+},
+"ALC:110436": {
+"consulta": "CALLE HERMANOS DOCTORES SERVER CERDA, 2 | Alicante",
+"cp": null,
+"direccion": "C/ HERMANOS DOCTORES SERVER CERDA, 2",
+"fuente": "nominatim",
+"lat": 38.3625459,
+"localidad": "Alicante/Alacant",
+"lon": -0.4778909,
+"precision": "portal"
+},
+"ALC:110438": {
+"consulta": "CALLE MONSERRATE GUILABERT VALERO, 69 | Elche",
+"cp": null,
+"direccion": "C/ MONSERRATE GUILABERT VALERO, Nº69",
+"fuente": "cartociudad",
+"lat": 38.2690533,
+"localidad": "Elche/Elx",
+"lon": -0.7130245,
+"precision": "calle"
+},
+"ALC:110441": {
+"consulta": "CALLE ITALIA, 39 | Alicante",
+"cp": null,
+"direccion": "C/ ITALIA, Nº39",
+"fuente": "cartociudad",
+"lat": 38.3397925,
+"localidad": "Alicante/Alacant",
+"lon": -0.4924679,
+"precision": "portal"
+},
+"ALC:110443": {
+"consulta": "AVENIDA PAIS VALENCIANO, 123 | Guardamar del Segura",
+"cp": null,
+"direccion": "AV. PAIS VALENCIANO, Nº123",
+"fuente": "cartociudad",
+"lat": 38.0832809,
+"localidad": "Guardamar del Segura",
+"lon": -0.6546042,
+"precision": "portal"
+},
+"ALC:110446": {
+"consulta": "AVENIDA ALFONSO XIII, 48 | Elda",
+"cp": null,
+"direccion": "AV. ALFONSO XIII, Nº48",
+"fuente": "cartociudad",
+"lat": 38.4724442,
+"localidad": "Elda",
+"lon": -0.7975254,
+"precision": "portal"
+},
+"ALC:110449": {
+"consulta": "CALLE PABLO SURRA DE GARAY, 15 | Elche",
+"cp": null,
+"direccion": "C/ PABLO SURRA DE GARAY, Nº15",
+"fuente": "cartociudad",
+"lat": 38.2681988,
+"localidad": "Elche/Elx",
+"lon": -0.7134037,
+"precision": "portal"
+},
+"ALC:110450": {
+"consulta": "CALLE PINTOR PEYRET, 38 | Alicante",
+"cp": null,
+"direccion": "C/ PINTOR PEYRET, Nº38",
+"fuente": "cartociudad",
+"lat": 38.3748167,
+"localidad": "Alicante/Alacant",
+"lon": -0.4935765,
+"precision": "portal"
+},
+"ALC:110453": {
+"consulta": "AVENIDA DE ALICANTE, 45 | Denia",
+"cp": null,
+"direccion": "AV. DE ALICANTE, Nº45",
+"fuente": "cartociudad",
+"lat": 38.8389045,
+"localidad": "Denia",
+"lon": 0.0995903,
+"precision": "portal"
+},
+"ALC:110456": {
+"consulta": "CALLE MAR, 2 | Santa Pola",
+"cp": null,
+"direccion": "C/ MAR, Nº2",
+"fuente": "cartociudad",
+"lat": 38.1903194,
+"localidad": "Santa Pola",
+"lon": -0.549282,
+"precision": "portal"
+},
+"ALC:110458": {
+"consulta": "CALLE CRISTOBAL SANZ, 31 | Santa Pola",
+"cp": null,
+"direccion": "C/ CRISTOBAL SANZ, Nº31",
+"fuente": "cartociudad",
+"lat": 38.1936921,
+"localidad": "Santa Pola",
+"lon": -0.5810154,
+"precision": "calle"
+},
+"ALC:110459": {
+"consulta": "CALLE LA NIÑA, 7 | Calpe",
+"cp": null,
+"direccion": "C/ LA NIÑA, Nº7",
+"fuente": "cartociudad",
+"lat": 38.6419173,
+"localidad": "Calpe/Calp",
+"lon": 0.0526031,
+"precision": "calle"
+},
+"ALC:110462": {
+"consulta": "AVENIDA MIGUEL HERNANDEZ, 37 | Ibi",
+"cp": null,
+"direccion": "AV. MIGUEL HERNANDEZ, Nº37",
+"fuente": "cartociudad",
+"lat": 38.6194714,
+"localidad": "Ibi",
+"lon": -0.5745806,
+"precision": "portal"
+},
+"ALC:110465": {
+"consulta": "CALLE JUAN DE LA CIERVA, 40 | Campello (el)",
+"cp": null,
+"direccion": "C/ JUAN DE LA CIERVA Nº40 (PLAYA MUCHAVISTA)",
+"fuente": "cartociudad",
+"lat": 38.3888996,
+"localidad": "Campello (el)",
+"lon": -0.4110637,
+"precision": "portal"
+},
+"ALC:110466": {
+"consulta": "CALLE ARTURO, 23 | Alicante",
+"cp": null,
+"direccion": "C/ ARTURO, Nº23",
+"fuente": "cartociudad",
+"lat": 38.3415679,
+"localidad": "Alicante/Alacant",
+"lon": -0.5136879,
+"precision": "portal"
+},
+"ALC:110467": {
+"consulta": "AVENIDA DE LA CONSTITUCION, 179 | Villena",
+"cp": null,
+"direccion": "AV. DE LA CONSTITUCION, Nº179",
+"fuente": "cartociudad",
+"lat": 38.6442044,
+"localidad": "Villena",
+"lon": -0.8698185,
+"precision": "portal"
+},
+"ALC:110473": {
+"consulta": "CALLE MUSICO CARBONELL, 5 | Alcoy",
+"cp": null,
+"direccion": "C/ MUSICO CARBONELL, Nº5",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:110475": {
+"consulta": "CALLE PRIMAVERA, 19 | Alicante",
+"cp": null,
+"direccion": "C/ PRIMAVERA, Nº19",
+"fuente": "cartociudad",
+"lat": 38.3622612,
+"localidad": "Alicante/Alacant",
+"lon": -0.4818432,
+"precision": "portal"
+},
+"ALC:110483": {
+"consulta": "CARRETERA CALLOSA, 67 | Altea la Vella, Altea",
+"cp": null,
+"direccion": "C/ CTRA. CALLOSA, Nº67, LOCAL 2 (ALTEA LA VELLA)",
+"fuente": "nominatim",
+"lat": 38.6304955,
+"localidad": "Altea",
+"lon": -0.0447124,
+"precision": "portal"
+},
+"ALC:110492": {
+"consulta": "PLAZA DE LA CONSTITUCION, 9 | Sant Joan d'Alacant",
+"cp": null,
+"direccion": "PLAZA DE LA CONSTITUCION, Nº9",
+"fuente": "nominatim",
+"lat": 38.3958139,
+"localidad": "Sant Joan d'Alacant",
+"lon": -0.4332755,
+"precision": "calle"
+},
+"ALC:110493": {
+"consulta": "CALLE CASTELLON, 5 | Crevillent",
+"cp": null,
+"direccion": "C/ CASTELLON, Nº5",
+"fuente": "cartociudad",
+"lat": 38.2460597,
+"localidad": "Crevillent",
+"lon": -0.8027787,
+"precision": "portal"
+},
+"ALC:110495": {
+"consulta": "CALLE DOCTOR FLEMING, 22 | Benidoleig",
+"cp": null,
+"direccion": "C/ DR. FLEMING, Nº22",
+"fuente": "cartociudad",
+"lat": 38.7924243,
+"localidad": "Benidoleig",
+"lon": -0.028601,
+"precision": "portal"
+},
+"ALC:110499": {
+"consulta": "CALLE RUIZ DE ALARCON, 5 | Alicante",
+"cp": null,
+"direccion": "C/ RUIZ DE ALARCON, Nº5",
+"fuente": "cartociudad",
+"lat": 38.3668469,
+"localidad": "Alicante/Alacant",
+"lon": -0.5061081,
+"precision": "portal"
+},
+"ALC:110501": {
+"consulta": "AVENIDA ALICANTE, 64 | Villena",
+"cp": null,
+"direccion": "AV. ALICANTE, Nº 64",
+"fuente": "cartociudad",
+"lat": 38.6292259,
+"localidad": "Villena",
+"lon": -0.8548627,
+"precision": "portal"
+},
+"ALC:110508": {
+"consulta": "CALLE SANTA ANNA, 9 | Vall de Laguar (la)",
+"cp": null,
+"direccion": "C/ SANTA ANNA, Nº9",
+"fuente": "cartociudad",
+"lat": 38.7801972,
+"localidad": "Vall de Laguar (la)",
+"lon": -0.1024946,
+"precision": "portal"
+},
+"ALC:110515": {
+"consulta": "CALLE ORDEN DE CALATRAVA, 17 | Castell de Castells",
+"cp": null,
+"direccion": "C/ ORDEN DE CALATRAVA, Nº17",
+"fuente": "cartociudad",
+"lat": 38.7237612,
+"localidad": "Castell de Castells",
+"lon": -0.194433,
+"precision": "calle"
+},
+"ALC:110518": {
+"consulta": "CALLE JOSE MARTI GADEA, 2 | Balones",
+"cp": null,
+"direccion": "C/ JOSE MARTI GADEA, Nº2",
+"fuente": "cartociudad",
+"lat": 38.7364534,
+"localidad": "Balones",
+"lon": -0.3418185,
+"precision": "portal"
+},
+"ALC:110519": {
+"consulta": "CALLE VALIENTE | Alcalalí",
+"cp": null,
+"direccion": "C/ VALIENTE ESQ. CALVARIO",
+"fuente": "cartociudad",
+"lat": 38.749942,
+"localidad": "Alcalalí",
+"lon": -0.0391428,
+"precision": "calle"
+},
+"ALC:110521": {
+"consulta": "CALLE PADRE SIRERA, 12 | Murla",
+"cp": null,
+"direccion": "C/ PADRE SIRERA, Nº12",
+"fuente": "cartociudad",
+"lat": 38.7597889,
+"localidad": "Murla",
+"lon": -0.0834395,
+"precision": "portal"
+},
+"ALC:110522": {
+"consulta": "CALLE NOU, 20 | Benigembla",
+"cp": null,
+"direccion": "C/ NOU, Nº20",
+"fuente": "cartociudad",
+"lat": 38.7549006,
+"localidad": "Benigembla",
+"lon": -0.1096209,
+"precision": "portal"
+},
+"ALC:110529": {
+"consulta": "CALLE SAN ANDREU, 37 | Benimeli",
+"cp": null,
+"direccion": "C/ SAN ANDREU, Nº37 ESQ. SEGARIA",
+"fuente": "cartociudad",
+"lat": 38.8221471,
+"localidad": "Benimeli",
+"lon": -0.0432742,
+"precision": "calle"
+},
+"ALC:110535": {
+"consulta": "CALLE ANTONIO BROTONS PASTOR, 152 | Elche",
+"cp": null,
+"direccion": "C/ ANTONIO BROTONS PASTOR, Nº152",
+"fuente": "cartociudad",
+"lat": 38.2673499,
+"localidad": "Elche/Elx",
+"lon": -0.7163456,
+"precision": "portal"
+},
+"ALC:110536": {
+"consulta": "CALLE MARE DE DEU DE GRACIA, 14 | Gorga",
+"cp": null,
+"direccion": "C/ MARE DE DEU DE GRACIA, Nº14",
+"fuente": "cartociudad",
+"lat": 38.7196832,
+"localidad": "Gorga",
+"lon": -0.3556257,
+"precision": "portal"
+},
+"ALC:110542": {
+"consulta": "CALLE ALBACETE, 22 | Torre de la Horadada, Pilar de la Horadada",
+"cp": null,
+"direccion": "C/ ALBACETE, Nº22-TORRE DE LA HORADADA",
+"fuente": "cartociudad",
+"lat": 37.8695839,
+"localidad": "Pilar de la Horadada",
+"lon": -0.7584576,
+"precision": "calle"
+},
+"ALC:110544": {
+"consulta": "CALLE CERVANTES, 51 | Villajoyosa",
+"cp": null,
+"direccion": "C/ CERVANTES, Nº51",
+"fuente": "cartociudad",
+"lat": 38.5047009,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2372226,
+"precision": "portal"
+},
+"ALC:110550": {
+"consulta": "AVENIDA SAN BARTOLOME TIRAJANA, 28 | Elche",
+"cp": null,
+"direccion": "AV. SAN BARTOLOME TIRAJANA, Nº28-ARENALES",
+"fuente": "cartociudad",
+"lat": 38.2538746,
+"localidad": "Elche/Elx",
+"lon": -0.5175756,
+"precision": "portal"
+},
+"ALC:110551": {
+"consulta": "AVENIDA JAIME I, 38 | Benidorm",
+"cp": null,
+"direccion": "AV. JAIME I, Nº38-ED.ROCABLANCA L-3",
+"fuente": "cartociudad",
+"lat": 38.5412919,
+"localidad": "Benidorm",
+"lon": -0.133894,
+"precision": "portal"
+},
+"ALC:110559": {
+"consulta": "CALLE CALVARIO, 39 | Albatera",
+"cp": null,
+"direccion": "C/ CALVARIO, Nº39",
+"fuente": "cartociudad",
+"lat": 38.1823912,
+"localidad": "Albatera",
+"lon": -0.8737989,
+"precision": "calle"
+},
+"ALC:110560": {
+"consulta": "CALLE HISTORIA, 2 | Elda",
+"cp": null,
+"direccion": "C/ HISTORIA Nº2 ESQ. ASTRONOMIA",
+"fuente": "cartociudad",
+"lat": 38.4793625,
+"localidad": "Elda",
+"lon": -0.8018789,
+"precision": "portal"
+},
+"ALC:110561": {
+"consulta": "CALLE PINTOR ANTONIO AMOROS, 2 | Alicante",
+"cp": null,
+"direccion": "C/ PINTOR ANTONIO AMOROS, Nº2 ESQ. C/BELLEA FOC",
+"fuente": "cartociudad",
+"lat": 38.3701388,
+"localidad": "Alicante/Alacant",
+"lon": -0.4714807,
+"precision": "portal"
+},
+"ALC:110567": {
+"consulta": "CALLE CONCEJAL LORENZO LLANERAS, 9 | Alicante",
+"cp": null,
+"direccion": "C/ CONCEJAL LORENZO LLANERAS, Nº9",
+"fuente": "cartociudad",
+"lat": 38.3493416,
+"localidad": "Alicante/Alacant",
+"lon": -0.5009898,
+"precision": "portal"
+},
+"ALC:110568": {
+"consulta": "CALLE AURELIANO DIAZ, 24 | Bigastro",
+"cp": null,
+"direccion": "C/ AURELIANO DIAZ, Nº24",
+"fuente": "cartociudad",
+"lat": 38.0626603,
+"localidad": "Bigastro",
+"lon": -0.900419,
+"precision": "calle"
+},
+"ALC:110570": {
+"consulta": "CALLE SAN BARTOLOME, 147 | Campello (el)",
+"cp": null,
+"direccion": "C/ SAN BARTOLOME, Nº147-URB. MISTRAL 7 BQ.A N.10",
+"fuente": "nominatim",
+"lat": 38.4268607,
+"localidad": "Campello (el)",
+"lon": -0.3908569,
+"precision": "calle"
+},
+"ALC:110572": {
+"consulta": "CARRETERA VALENCIA | Sant Joan d'Alacant",
+"cp": null,
+"direccion": "CTRA. VALENCIA, KM 89-CC CARREFOUR SAN JUAN-LOC-1C",
+"fuente": null,
+"lat": null,
+"localidad": "Sant Joan d'Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:110577": {
+"consulta": "CALLE ANCHA CASTELAR, 80 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ ANCHA CASTELAR, Nº80-C/ RASPEIG",
+"fuente": "cartociudad",
+"lat": 38.3981487,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5229711,
+"precision": "portal"
+},
+"ALC:110579": {
+"consulta": "CARRETERA MORAIRA-TEULADA, 56 | Moraira",
+"cp": null,
+"direccion": "CTRA. MORAIRA-TEULADA, 56-D",
+"fuente": null,
+"lat": null,
+"localidad": "Moraira",
+"lon": null,
+"precision": null
+},
+"ALC:110584": {
+"consulta": "AVENIDA DE LA MARINA, 36 | Benissa",
+"cp": null,
+"direccion": "AV. DE LA MARINA, Nº36 CAP BLANC L-1",
+"fuente": "cartociudad",
+"lat": 38.6763253,
+"localidad": "Benissa",
+"lon": 0.103763,
+"precision": "portal"
+},
+"ALC:110586": {
+"consulta": "CALLE CORTES VALENCIANAS, 38 | Rojales",
+"cp": null,
+"direccion": "C/ CORTES VALENCIANAS, Nº38",
+"fuente": "cartociudad",
+"lat": 38.0857698,
+"localidad": "Rojales",
+"lon": -0.7275606,
+"precision": "calle"
+},
+"ALC:110587": {
+"consulta": "URBANIZACION EL TOSAL, 2 | Calpe",
+"cp": null,
+"direccion": "URBANIZACION EL TOSAL 2 J",
+"fuente": "cartociudad",
+"lat": 38.6380015,
+"localidad": "Calpe/Calp",
+"lon": 0.037781,
+"precision": "portal"
+},
+"ALC:110603": {
+"consulta": "PARTIDA DE BOVETES | Denia",
+"cp": null,
+"direccion": "PARTIDA DE BOVETES, LOCAL 4",
+"fuente": "casco_centroid",
+"lat": 38.8389943,
+"localidad": "Denia",
+"lon": 0.0998179,
+"precision": "localidad"
+},
+"ALC:110604": {
+"consulta": "CALLE LES ERES, 71 | Ibi",
+"cp": null,
+"direccion": "C/ LES ERES, Nº71",
+"fuente": "cartociudad",
+"lat": 38.6266471,
+"localidad": "Ibi",
+"lon": -0.5707702,
+"precision": "portal"
+},
+"ALC:110605": {
+"consulta": "CALLE BENIDOLEIG, 18 | Benissa",
+"cp": null,
+"direccion": "C/ BENIDOLEIG, Nº18",
+"fuente": "cartociudad",
+"lat": 38.7123542,
+"localidad": "Benissa",
+"lon": 0.0461786,
+"precision": "portal"
+},
+"ALC:110606": {
+"consulta": "CALLE VALENCIA, 21 | Alcoy",
+"cp": null,
+"direccion": "C/ VALENCIA, Nº21 LOCAL I ED. LA MOLA",
+"fuente": "nominatim",
+"lat": 38.7137736,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4651006,
+"precision": "portal"
+},
+"ALC:110608": {
+"consulta": "CALLE TRAFALGAR, 2 | Mil Palmeras, Pilar de la Horadada",
+"cp": null,
+"direccion": "C/ TRAFALGAR, Nº2 URB. MIL PALMERAS",
+"fuente": "cartociudad",
+"lat": 37.8866455,
+"localidad": "Pilar de la Horadada",
+"lon": -0.7559383,
+"precision": "calle"
+},
+"ALC:110610": {
+"consulta": "AVENIDA DOCTOR RICO, 7 | Alicante",
+"cp": null,
+"direccion": "AV. DR. RICO, Nº7",
+"fuente": "cartociudad",
+"lat": 38.352123,
+"localidad": "Alicante/Alacant",
+"lon": -0.4977028,
+"precision": "portal"
+},
+"ALC:110611": {
+"consulta": "CALLE ARSENAL, 44 | Villajoyosa",
+"cp": null,
+"direccion": "C/ ARSENAL, Nº44",
+"fuente": "cartociudad",
+"lat": 38.5028065,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2324536,
+"precision": "portal"
+},
+"ALC:110612": {
+"consulta": "AVENIDA DE LA PURISIMA, 36 | Catral",
+"cp": null,
+"direccion": "AV. DE LA PURISIMA, Nº36",
+"fuente": "cartociudad",
+"lat": 38.1631969,
+"localidad": "Catral",
+"lon": -0.8023629,
+"precision": "calle"
+},
+"ALC:110613": {
+"consulta": "CALLE AZUL, 1 | Ciudad Quesada, Rojales",
+"cp": null,
+"direccion": "C/ AZUL, Nº1 URB.CIUDAD QUESADA",
+"fuente": "cartociudad",
+"lat": 38.0635456,
+"localidad": "Rojales",
+"lon": -0.727201,
+"precision": "portal"
+},
+"ALC:110623": {
+"consulta": "AVENIDA FERNANDO PEREZ OJEDA, 9 | Santa Pola",
+"cp": null,
+"direccion": "AV. FERNANDO PEREZ OJEDA, Nº9",
+"fuente": "cartociudad",
+"lat": 38.1920176,
+"localidad": "Santa Pola",
+"lon": -0.5602062,
+"precision": "portal"
+},
+"ALC:110628": {
+"consulta": "CALLE FINLANDIA, 1 | Santa Pola",
+"cp": null,
+"direccion": "C/ FINLANDIA, 1 LOCAL UNO-C GRAN ALACANT",
+"fuente": "cartociudad",
+"lat": 38.2328112,
+"localidad": "Santa Pola",
+"lon": -0.547613,
+"precision": "portal"
+},
+"ALC:110632": {
+"consulta": "CALLE SAN ROC, 10 | Millena",
+"cp": null,
+"direccion": "C/ SAN ROC, Nº10",
+"fuente": "casco_centroid",
+"lat": 38.7297307,
+"localidad": "Millena",
+"lon": -0.3640228,
+"precision": "localidad"
+},
+"ALC:110637": {
+"consulta": "AVENIDA COSTABLANCA, 110 | Alicante",
+"cp": null,
+"direccion": "AV. COSTABLANCA Nº110 LOCAL 1 (PLAYA SAN JUAN)",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:110640": {
+"consulta": "CALLE GOYA, 7 | Bigastro",
+"cp": null,
+"direccion": "C/ GOYA, Nº7",
+"fuente": "cartociudad",
+"lat": 38.0637514,
+"localidad": "Bigastro",
+"lon": -0.8957095,
+"precision": "calle"
+},
+"ALC:110653": {
+"consulta": "CALLE DOCTOR FLEMING, 43 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ DOCTOR FLEMING, Nº43",
+"fuente": "cartociudad",
+"lat": 38.400978,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5221813,
+"precision": "portal"
+},
+"ALC:110654": {
+"consulta": "CALLE SAN JUAN BOSCO, 1 | Campello (el)",
+"cp": null,
+"direccion": "C/SAN JUAN BOSCO, Nº1 ESQ. AV.GENERALITAT",
+"fuente": "nominatim",
+"lat": 38.430171,
+"localidad": "Campello (el)",
+"lon": -0.3955312,
+"precision": "calle"
+},
+"ALC:110656": {
+"consulta": "AVENIDA DE LA CONDOMINA, 45 | Alicante",
+"cp": null,
+"direccion": "AV. DE LA CONDOMINA ,Nº45 -LA ALBUFERETA",
+"fuente": "cartociudad",
+"lat": 38.3631371,
+"localidad": "Alicante/Alacant",
+"lon": -0.4367894,
+"precision": "portal"
+},
+"ALC:110657": {
+"consulta": "CALLE RAMON GALLUD, 196 | Torrevieja",
+"cp": null,
+"direccion": "C/ RAMON GALLUD, Nº196 ESQ C/VIRGEN DE LA PALOMA",
+"fuente": "cartociudad",
+"lat": 37.9783085,
+"localidad": "Torrevieja",
+"lon": -0.6710081,
+"precision": "calle"
+},
+"ALC:110674": {
+"consulta": "CALLE SAN ANTONIO, 109 | Sant Joan d'Alacant",
+"cp": null,
+"direccion": "C/ SAN ANTONIO, Nº109",
+"fuente": "cartociudad",
+"lat": 38.4050852,
+"localidad": "Sant Joan d'Alacant",
+"lon": -0.4313057,
+"precision": "calle"
+},
+"ALC:110690": {
+"consulta": "CALLE CORBETA, 10 | Calpe",
+"cp": null,
+"direccion": "C/ CORBETA, Nº10 ED. APOLO VII, L-4",
+"fuente": "cartociudad",
+"lat": 38.6446917,
+"localidad": "Calpe/Calp",
+"lon": 0.0495992,
+"precision": "portal"
+},
+"ALC:110691": {
+"consulta": "CALLE VILLA DE BARCELONA | Torrevieja",
+"cp": null,
+"direccion": "C/ VILLA DE BARCELONA ESQ. C/SAN LUIS",
+"fuente": null,
+"lat": null,
+"localidad": "Torrevieja",
+"lon": null,
+"precision": null
+},
+"ALC:110699": {
+"consulta": "CALLE CANALEJAS, 13 | Almoradí",
+"cp": null,
+"direccion": "C/ CANALEJAS, Nº13",
+"fuente": "cartociudad",
+"lat": 38.1109447,
+"localidad": "Almoradí",
+"lon": -0.7920968,
+"precision": "calle"
+},
+"ALC:110701": {
+"consulta": "CALLE ABAJO, 10 | Benifallim",
+"cp": null,
+"direccion": "C/ ABAJO, Nº10",
+"fuente": "cartociudad",
+"lat": 38.6633953,
+"localidad": "Benifallim",
+"lon": -0.3996469,
+"precision": "portal"
+},
+"ALC:110704": {
+"consulta": "CALLE MARIA CRISTINA, 54 | Novelda",
+"cp": null,
+"direccion": "C/ MARIA CRISTINA, Nº54",
+"fuente": "cartociudad",
+"lat": 38.3808719,
+"localidad": "Novelda",
+"lon": -0.7660658,
+"precision": "portal"
+},
+"ALC:110705": {
+"consulta": "COMP. MOROS FRONTERIZOS | Petrer",
+"cp": null,
+"direccion": "COMP. MOROS FRONTERIZOS ESQ. PZ. UNION FESTEJOS",
+"fuente": "casco_centroid",
+"lat": 38.4830254,
+"localidad": "Petrer",
+"lon": -0.7772282,
+"precision": "localidad"
+},
+"ALC:110707": {
+"consulta": "AVENIDA DE LA CONSTITUCION, 71 | Castalla",
+"cp": null,
+"direccion": "AV. DE LA CONSTITUCION, Nº71",
+"fuente": "cartociudad",
+"lat": 38.5915717,
+"localidad": "Castalla",
+"lon": -0.6700527,
+"precision": "portal"
+},
+"ALC:110709": {
+"consulta": "CALLE LEPANTO, 34 | Cox",
+"cp": null,
+"direccion": "C/ LEPANTO, Nº34",
+"fuente": "cartociudad",
+"lat": 38.1441019,
+"localidad": "Cox",
+"lon": -0.891061,
+"precision": "portal"
+},
+"ALC:110712": {
+"consulta": "CALLE MARE DE DEU DEL REMEI, 16 | Mutxamel",
+"cp": null,
+"direccion": "C/ MARE DE DEU DEL REMEI, Nº16",
+"fuente": "nominatim",
+"lat": 38.4152434,
+"localidad": "Mutxamel",
+"lon": -0.4426977,
+"precision": "calle"
+},
+"ALC:110713": {
+"consulta": "CALLE COMPOSITOR MANUEL CARRASCOSA, 2 | Villena",
+"cp": null,
+"direccion": "C/COMPOSITOR MANUEL CARRASCOSA, Nº2",
+"fuente": "nominatim",
+"lat": 38.6283406,
+"localidad": "Villena",
+"lon": -0.8636109,
+"precision": "calle"
+},
+"ALC:110716": {
+"consulta": "AVENIDA DE ASPE, 18 | Monforte del Cid",
+"cp": null,
+"direccion": "AV. DE ASPE, Nº18",
+"fuente": "cartociudad",
+"lat": 38.3796227,
+"localidad": "Monforte del Cid",
+"lon": -0.731688,
+"precision": "portal"
+},
+"ALC:110718": {
+"consulta": "CALLE SAGRADO CORAZON DE JESUS, 40 | Crevillent",
+"cp": null,
+"direccion": "C/SAGRADO CORAZON DE JESUS, Nº40 ESQ.C/SANTO TOMAS",
+"fuente": "casco_centroid",
+"lat": 38.2467165,
+"localidad": "Crevillent",
+"lon": -0.8075517,
+"precision": "localidad"
+},
+"ALC:110720": {
+"consulta": "CALLE CRISTOBAL AMOROS, 24 | Villena",
+"cp": null,
+"direccion": "C/ CRISTOBAL AMOROS, Nº24",
+"fuente": "cartociudad",
+"lat": 38.6328444,
+"localidad": "Villena",
+"lon": -0.8665603,
+"precision": "calle"
+},
+"ALC:110722": {
+"consulta": "CALLE PASCUAL MARTÍNEZ, 35 | Redován",
+"cp": null,
+"direccion": "C/ PASCUAL MARTÍNEZ, Nº35",
+"fuente": "nominatim",
+"lat": 38.1150275,
+"localidad": "Redován",
+"lon": -0.9097243,
+"precision": "portal"
+},
+"ALC:110730": {
+"consulta": "PLAZA JOANOT MARTORELL, 5 | Jávea",
+"cp": null,
+"direccion": "PLAZA JOANOT MARTORELL, Nº5 L-3",
+"fuente": "cartociudad",
+"lat": 38.7891106,
+"localidad": "Jávea/Xàbia",
+"lon": 0.165731,
+"precision": "portal"
+},
+"ALC:110731": {
+"consulta": "CALLE REYES CATOLICOS, 13 | Petrer",
+"cp": null,
+"direccion": "C/ REYES CATOLICOS, Nº13 ESQ. LA MANCHA Nº50",
+"fuente": "cartociudad",
+"lat": 38.4848202,
+"localidad": "Petrer",
+"lon": -0.7805837,
+"precision": "portal"
+},
+"ALC:110733": {
+"consulta": "AVENIDA PAIS VALENCIA, 38 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "AV. PAIS VALENCIA, Nº38",
+"fuente": "cartociudad",
+"lat": 38.5812136,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.1053063,
+"precision": "calle"
+},
+"ALC:110736": {
+"consulta": "CALLE UNAMUNO, 9 | Petrer",
+"cp": null,
+"direccion": "C/ UNAMUNO, Nº9",
+"fuente": "cartociudad",
+"lat": 38.481197,
+"localidad": "Petrer",
+"lon": -0.7749593,
+"precision": "portal"
+},
+"ALC:110737": {
+"consulta": "AVENIDA DE ALICANTE, 16 | Pego",
+"cp": null,
+"direccion": "AVDA. DE ALICANTE, Nº16 BAJO",
+"fuente": "cartociudad",
+"lat": 38.8424156,
+"localidad": "Pego",
+"lon": -0.1154526,
+"precision": "portal"
+},
+"ALC:110740": {
+"consulta": "AVENIDA DE LA FONTANA, 18 | Jávea",
+"cp": null,
+"direccion": "AV. DE LA FONTANA, Nº18, L-3 4A",
+"fuente": "cartociudad",
+"lat": 38.7744935,
+"localidad": "Jávea/Xàbia",
+"lon": 0.185308,
+"precision": "calle"
+},
+"ALC:110745": {
+"consulta": "CARRETERA DEL CABO DE LA NAO-AVENIDA PLA, 165 | Jávea",
+"cp": null,
+"direccion": "CTRA. DEL CABO DE LA NAO-AV. PLA ,Nº165",
+"fuente": "cartociudad",
+"lat": 38.7658238,
+"localidad": "Jávea/Xàbia",
+"lon": 0.188346,
+"precision": "calle"
+},
+"ALC:110748": {
+"consulta": "AVENIDA GENERALITAT, 4 | Campello (el)",
+"cp": null,
+"direccion": "AV. GENERALITAT, Nº4",
+"fuente": "cartociudad",
+"lat": 38.4268987,
+"localidad": "Campello (el)",
+"lon": -0.3979887,
+"precision": "portal"
+},
+"ALC:110754": {
+"consulta": "AVENIDA FABRAQUER, 38 | Campello (el)",
+"cp": null,
+"direccion": "AV. FABRAQUER, Nº38 L-9",
+"fuente": "cartociudad",
+"lat": 38.3980262,
+"localidad": "Campello (el)",
+"lon": -0.4133229,
+"precision": "portal"
+},
+"ALC:110755": {
+"consulta": "CALLE CRISTO DE LA PAZ, 39 | Sant Joan d'Alacant",
+"cp": null,
+"direccion": "C/ CRISTO DE LA PAZ, Nº39",
+"fuente": "cartociudad",
+"lat": 38.3982146,
+"localidad": "Sant Joan d'Alacant",
+"lon": -0.4322058,
+"precision": "calle"
+},
+"ALC:110758": {
+"consulta": "AVENIDA JAIME I EL CONQUISTADOR, 150 | Campello (el)",
+"cp": null,
+"direccion": "AV. JAIME I EL CONQUISTADOR, Nº150",
+"fuente": "cartociudad",
+"lat": 38.3894566,
+"localidad": "Campello (el)",
+"lon": -0.4083819,
+"precision": "calle"
+},
+"ALC:110760": {
+"consulta": "AVENIDA ESPECIAS-AVENIDA TARAY CC PINAR MAR L-3 | Pilar de la Horadada",
+"cp": null,
+"direccion": "AV. ESPECIAS-AV.TARAY CC PINAR MAR L-3 (CAMPOVERD)",
+"fuente": "casco_centroid",
+"lat": 37.8631643,
+"localidad": "Pilar de la Horadada",
+"lon": -0.789247,
+"precision": "localidad"
+},
+"ALC:110761": {
+"consulta": "CALLE MADRID, 16 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ MADRID, Nº16 ESQ. C/ COLON",
+"fuente": "cartociudad",
+"lat": 38.3954751,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5279706,
+"precision": "portal"
+},
+"ALC:110762": {
+"consulta": "PLAZA GABRIEL MIRO, 1 | Teulada",
+"cp": null,
+"direccion": "PLAZA GABRIEL MIRO, Nº1",
+"fuente": "cartociudad",
+"lat": 38.7267656,
+"localidad": "Teulada",
+"lon": 0.1088575,
+"precision": "portal"
+},
+"ALC:110775": {
+"consulta": "AVENIDA DOCTOR MARAÑÓN, 14 | Almoradí",
+"cp": null,
+"direccion": "AV. DOCTOR MARAÑÓN, Nº14",
+"fuente": "cartociudad",
+"lat": 38.107163,
+"localidad": "Almoradí",
+"lon": -0.7879687,
+"precision": "portal"
+},
+"ALC:110776": {
+"consulta": "AVENIDA DE LONDRES, 1 | San Fulgencio",
+"cp": null,
+"direccion": "AV. DE LONDRES, Nº1 ED.MARINA CENTRO L-13",
+"fuente": "nominatim",
+"lat": 38.1382065,
+"localidad": "San Fulgencio",
+"lon": -0.6752966,
+"precision": "portal"
+},
+"ALC:110777": {
+"consulta": "RONDA SUR, 3 | Crevillent",
+"cp": null,
+"direccion": "RONDA SUR, Nº3 ESQ. C/PIO XII",
+"fuente": "cartociudad",
+"lat": 38.2441295,
+"localidad": "Crevillent",
+"lon": -0.8078362,
+"precision": "portal"
+},
+"ALC:110778": {
+"consulta": "AVENIDA REGANTES, 49 | Ciudad Quesada, Rojales",
+"cp": null,
+"direccion": "AV. REGANTES, Nº49-URB. CIUDAD QUESADA",
+"fuente": "cartociudad",
+"lat": 38.0616505,
+"localidad": "Rojales",
+"lon": -0.7202766,
+"precision": "calle"
+},
+"ALC:110779": {
+"consulta": "CALLE MESON, 45 | Albatera",
+"cp": null,
+"direccion": "C/ MESON, 45",
+"fuente": "cartociudad",
+"lat": 38.1780944,
+"localidad": "Albatera",
+"lon": -0.8718314,
+"precision": "portal"
+},
+"ALC:110785": {
+"consulta": "CALLE ESPAÑA, 38 | Benejúzar",
+"cp": null,
+"direccion": "C/ESPAÑA 38 LOC 2,3,4 Y 5 FACH AV JUAN CARLOS I",
+"fuente": "cartociudad",
+"lat": 38.0777918,
+"localidad": "Benejúzar",
+"lon": -0.8412518,
+"precision": "portal"
+},
+"ALC:110787": {
+"consulta": "AVENIDA COMUNIDAD VALENCIANA, 6 | Altea",
+"cp": null,
+"direccion": "AV. COMUNIDAD VALENCIANA, Nº6",
+"fuente": "cartociudad",
+"lat": 38.6034665,
+"localidad": "Altea",
+"lon": -0.0483949,
+"precision": "portal"
+},
+"ALC:110788": {
+"consulta": "AVENIDA PADRE ISMAEL, 58 | Aspe",
+"cp": null,
+"direccion": "AV. PADRE ISMAEL, Nº58",
+"fuente": "cartociudad",
+"lat": 38.3485311,
+"localidad": "Aspe",
+"lon": -0.7635243,
+"precision": "portal"
+},
+"ALC:110790": {
+"consulta": "CV-70 | Nucia (la)",
+"cp": null,
+"direccion": "CV-70, CC EL PINAR DE GARAITA, 3-4, LOCAL 15-16",
+"fuente": "cartociudad",
+"lat": 38.5770326,
+"localidad": "Nucia (la)",
+"lon": -0.1300656,
+"precision": "calle"
+},
+"ALC:110793": {
+"consulta": "CALLE SOL, 15 | Orihuela",
+"cp": null,
+"direccion": "C/ SOL, Nº15",
+"fuente": "cartociudad",
+"lat": 38.0834034,
+"localidad": "Orihuela",
+"lon": -0.9508872,
+"precision": "portal"
+},
+"ALC:110795": {
+"consulta": "AVENIDA COLOMA, 1 | Nucia (la)",
+"cp": null,
+"direccion": "AV. COLOMA, Nº1-LOC.9 (ZONA COM. PLAZA DEL SOL)",
+"fuente": "cartociudad",
+"lat": 38.5842314,
+"localidad": "Nucia (la)",
+"lon": -0.1302172,
+"precision": "portal"
+},
+"ALC:110799": {
+"consulta": "CALLE CAMILO JOSE CELA, 13 | Rojales",
+"cp": null,
+"direccion": "C/ CAMILO JOSE CELA, Nº13",
+"fuente": "nominatim",
+"lat": 38.0880209,
+"localidad": "Rojales",
+"lon": -0.7208951,
+"precision": "calle"
+},
+"ALC:110803": {
+"consulta": "CALLE CRISTOBAL COLON, 14 | Almoradí",
+"cp": null,
+"direccion": "C/ CRISTOBAL COLON, Nº14",
+"fuente": "cartociudad",
+"lat": 38.1112944,
+"localidad": "Almoradí",
+"lon": -0.7882123,
+"precision": "calle"
+},
+"ALC:110804": {
+"consulta": "PARCELA T3 PGOU LA SERRETA, 2 | Nucia (la)",
+"cp": null,
+"direccion": "PARCELA T3 PGOU LA SERRETA, 2",
+"fuente": "casco_centroid",
+"lat": 38.6097034,
+"localidad": "Nucia (la)",
+"lon": -0.1279539,
+"precision": "localidad"
+},
+"ALC:110805": {
+"consulta": "CALLE MADRID, 1 | Guardamar del Segura",
+"cp": null,
+"direccion": "C/ MADRID, Nº 1 B",
+"fuente": "cartociudad",
+"lat": 38.0943717,
+"localidad": "Guardamar del Segura",
+"lon": -0.6567696,
+"precision": "portal"
+},
+"ALC:110808": {
+"consulta": "PASEO DE LA CONSTITUCION, 57 | Pinoso",
+"cp": null,
+"direccion": "PASEO DE LA CONSTITUCION, Nº57",
+"fuente": "cartociudad",
+"lat": 38.3993054,
+"localidad": "Pinoso",
+"lon": -1.0419012,
+"precision": "portal"
+},
+"ALC:110818": {
+"consulta": "AVENIDA SALAMANCA | Rojales",
+"cp": null,
+"direccion": "AV.SALAMANCA ESQ.AV.JORGE MTNEZ ASPAR C.COM.16-18",
+"fuente": "cartociudad",
+"lat": 38.0523834,
+"localidad": "Rojales",
+"lon": -0.719899,
+"precision": "calle"
+},
+"ALC:110820": {
+"consulta": "CALLE MANUEL FLORES, 4 | Catral",
+"cp": null,
+"direccion": "C/ MANUEL FLORES, Nº 4",
+"fuente": "cartociudad",
+"lat": 38.1597374,
+"localidad": "Catral",
+"lon": -0.8010445,
+"precision": "portal"
+},
+"ALC:120023": {
+"consulta": "CALLE GENERAL ESPARTERO, 78 | Alicante",
+"cp": null,
+"direccion": "C/ GENERAL ESPARTERO, Nº78",
+"fuente": "cartociudad",
+"lat": 38.3606909,
+"localidad": "Alicante/Alacant",
+"lon": -0.4827059,
+"precision": "portal"
+},
+"ALC:120030": {
+"consulta": "CALLE CASTELAR, 1 | Sax",
+"cp": null,
+"direccion": "C/ CASTELAR, Nº1",
+"fuente": "cartociudad",
+"lat": 38.5374876,
+"localidad": "Sax",
+"lon": -0.8179626,
+"precision": "portal"
+},
+"ALC:120031": {
+"consulta": "CALLE PONT DE MONCAU, 1 | Altea",
+"cp": null,
+"direccion": "C/ PONT DE MONCAU, Nº1",
+"fuente": "cartociudad",
+"lat": 38.5999654,
+"localidad": "Altea",
+"lon": -0.0482329,
+"precision": "portal"
+},
+"ALC:120038": {
+"consulta": "CALLE JOAQUIN MARIA LOPEZ, 1 | Villena",
+"cp": null,
+"direccion": "C/ JOAQUIN MARIA LOPEZ, Nº1",
+"fuente": "cartociudad",
+"lat": 38.6315507,
+"localidad": "Villena",
+"lon": -0.8653419,
+"precision": "portal"
+},
+"ALC:120054": {
+"consulta": "AVENIDA COSTA, 117 | Alicante",
+"cp": null,
+"direccion": "AVDA. COSTA BLANCA Nº117 LOCALES 8-9",
+"fuente": "cartociudad",
+"lat": 38.3695181,
+"localidad": "Alicante/Alacant",
+"lon": -0.4122603,
+"precision": "portal"
+},
+"ALC:120058": {
+"consulta": "AVENIDA JAUME I, 67 | Pedreguer",
+"cp": null,
+"direccion": "AV. JAUME I, Nº67",
+"fuente": "cartociudad",
+"lat": 38.7955741,
+"localidad": "Pedreguer",
+"lon": 0.0352799,
+"precision": "portal"
+},
+"ALC:120061": {
+"consulta": "TRAVESIA CUATRO CAMINOS, 12 | Castalla",
+"cp": null,
+"direccion": "TRAVESIA CUATRO CAMINOS, Nº12",
+"fuente": "casco_centroid",
+"lat": 38.5930096,
+"localidad": "Castalla",
+"lon": -0.668692,
+"precision": "localidad"
+},
+"ALC:120066": {
+"consulta": "PLAZA BEATA AGUEDA HERNANDEZ AMOROS, 3 | Villena",
+"cp": null,
+"direccion": "PLAZA BEATA AGUEDA HERNANDEZ AMOROS, Nº3",
+"fuente": "casco_centroid",
+"lat": 38.6372154,
+"localidad": "Villena",
+"lon": -0.8708935,
+"precision": "localidad"
+},
+"ALC:120075": {
+"consulta": "CALLE ORTEGA Y GASSET, 31 | Elda",
+"cp": null,
+"direccion": "C/ ORTEGA Y GASSET, Nº31",
+"fuente": "cartociudad",
+"lat": 38.4786872,
+"localidad": "Elda",
+"lon": -0.7941015,
+"precision": "portal"
+},
+"ALC:120102": {
+"consulta": "CALLE HERMANO FELICISIMO RUIZ, 13 | Alicante",
+"cp": null,
+"direccion": "C/ HERMANO FELICISIMO RUIZ, Nº13 LOC.3A",
+"fuente": "cartociudad",
+"lat": 38.3516058,
+"localidad": "Alicante/Alacant",
+"lon": -0.5081868,
+"precision": "portal"
+},
+"ALC:120106": {
+"consulta": "AVENIDA GENERAL MARVA, 10 | Alicante",
+"cp": null,
+"direccion": "AV. GENERAL MARVA, Nº10",
+"fuente": "cartociudad",
+"lat": 38.3471526,
+"localidad": "Alicante/Alacant",
+"lon": -0.4912415,
+"precision": "portal"
+},
+"ALC:120107": {
+"consulta": "CALLE HNOS. GONZALVEZ SELVA, 56 | Elche",
+"cp": null,
+"direccion": "C/ HNOS. GONZALVEZ SELVA, Nº56",
+"fuente": "cartociudad",
+"lat": 38.2708317,
+"localidad": "Elche/Elx",
+"lon": -0.7057667,
+"precision": "calle"
+},
+"ALC:120109": {
+"consulta": "CALLE CALDERON DE LA BARCA, 29 | Alicante",
+"cp": null,
+"direccion": "C/ CALDERON DE LA BARCA, Nº29",
+"fuente": "cartociudad",
+"lat": 38.350517,
+"localidad": "Alicante/Alacant",
+"lon": -0.4855966,
+"precision": "portal"
+},
+"ALC:120115": {
+"consulta": "CALLE MARQUES DEL CAMPO, 66 | Denia",
+"cp": null,
+"direccion": "C/ MARQUES DEL CAMPO, Nº66",
+"fuente": "cartociudad",
+"lat": 38.8413156,
+"localidad": "Denia",
+"lon": 0.1119191,
+"precision": "portal"
+},
+"ALC:120123": {
+"consulta": "PLAZA CALVO SOTELO, 10 | Alicante",
+"cp": null,
+"direccion": "PLAZA CALVO SOTELO, Nº10",
+"fuente": "cartociudad",
+"lat": 38.3433341,
+"localidad": "Alicante/Alacant",
+"lon": -0.4890041,
+"precision": "portal"
+},
+"ALC:120128": {
+"consulta": "AVENIDA LA GOLETA, 25 | Alicante",
+"cp": null,
+"direccion": "AV. LA GOLETA, Nº25 L-9",
+"fuente": "cartociudad",
+"lat": 38.3628183,
+"localidad": "Alicante/Alacant",
+"lon": -0.4209742,
+"precision": "portal"
+},
+"ALC:120135": {
+"consulta": "CALLE CARRETERA, 2 | Nucia (la)",
+"cp": null,
+"direccion": "C/ CARRETERA, Nº2",
+"fuente": "cartociudad",
+"lat": 38.6034909,
+"localidad": "Nucia (la)",
+"lon": -0.0854173,
+"precision": "portal"
+},
+"ALC:120138": {
+"consulta": "CALLE PEDRO MORENO SASTRE, 82 | Elche",
+"cp": null,
+"direccion": "C/ PEDRO MORENO SASTRE, Nº82",
+"fuente": "cartociudad",
+"lat": 38.2736057,
+"localidad": "Elche/Elx",
+"lon": -0.7139255,
+"precision": "portal"
+},
+"ALC:120143": {
+"consulta": "CALLE MAESTRO JOSE GARBERI, 5 | Alicante",
+"cp": null,
+"direccion": "C/ MAESTRO JOSE GARBERI, 5, BQ 5 L. 6, RES. ITACA",
+"fuente": "cartociudad",
+"lat": 38.3813765,
+"localidad": "Alicante/Alacant",
+"lon": -0.413201,
+"precision": "portal"
+},
+"ALC:120145": {
+"consulta": "CALLE DIECINUEVE DE ABRIL, 21 | San Miguel de Salinas",
+"cp": null,
+"direccion": "C/ DIECINUEVE DE ABRIL, Nº21",
+"fuente": "casco_centroid",
+"lat": 37.9792666,
+"localidad": "San Miguel de Salinas",
+"lon": -0.7892588,
+"precision": "localidad"
+},
+"ALC:120180": {
+"consulta": "CALLE MAESTRO JOSE GARBERI SERRANO, 15 | Alicante",
+"cp": null,
+"direccion": "C/ MAESTRO JOSE GARBERI SERRANO, 15 LOC. 4, 5 Y 6",
+"fuente": "cartociudad",
+"lat": 38.3857782,
+"localidad": "Alicante/Alacant",
+"lon": -0.4172095,
+"precision": "calle"
+},
+"ALC:120185": {
+"consulta": "CALLE FRAY JAIME TORRES, 37 | Elche",
+"cp": null,
+"direccion": "C/ FRAY JAIME TORRES, Nº37",
+"fuente": "cartociudad",
+"lat": 38.2582895,
+"localidad": "Elche/Elx",
+"lon": -0.7082588,
+"precision": "portal"
+},
+"ALC:120194": {
+"consulta": "AVENIDA SAN FRANCESC, 18 | Elche",
+"cp": null,
+"direccion": "AVDA. SAN FRANCESC, Nº18 (EL ALTET)",
+"fuente": "cartociudad",
+"lat": 38.2724193,
+"localidad": "Elche/Elx",
+"lon": -0.5415028,
+"precision": "portal"
+},
+"ALC:120205": {
+"consulta": "AVENIDA DE AGUILERA, 19 | Alicante",
+"cp": null,
+"direccion": "AV. DE AGUILERA, Nº19",
+"fuente": "cartociudad",
+"lat": 38.3430713,
+"localidad": "Alicante/Alacant",
+"lon": -0.4964958,
+"precision": "portal"
+},
+"ALC:120207": {
+"consulta": "AVENIDA CONSTITUCION, 98 | Villena",
+"cp": null,
+"direccion": "AV. CONSTITUCION, Nº98",
+"fuente": "cartociudad",
+"lat": 38.6359882,
+"localidad": "Villena",
+"lon": -0.8657537,
+"precision": "portal"
+},
+"ALC:120220": {
+"consulta": "CALLE ENTENZA, 45 | Alcoy",
+"cp": null,
+"direccion": "C/ ENTENZA, Nº45 BAJO",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:120227": {
+"consulta": "CALLE PERU, 14 | Alicante",
+"cp": null,
+"direccion": "C/ PERU, Nº14 (SAN GABRIEL)",
+"fuente": "cartociudad",
+"lat": 38.332854,
+"localidad": "Alicante/Alacant",
+"lon": -0.508704,
+"precision": "portal"
+},
+"ALC:120233": {
+"consulta": "AVENIDA CARDENAL FRANCISCO ALVAREZ, 1 | Alicante",
+"cp": null,
+"direccion": "AVDA. CARDENAL FRANCISCO ALVAREZ Nº1",
+"fuente": "cartociudad",
+"lat": 38.35725,
+"localidad": "Alicante/Alacant",
+"lon": -0.5027758,
+"precision": "portal"
+},
+"ALC:120239": {
+"consulta": "AVENIDA BENITO PEREZ GALDOS, 19 | Alicante",
+"cp": null,
+"direccion": "AV. BENITO PEREZ GALDOS, Nº19-21",
+"fuente": "cartociudad",
+"lat": 38.3484497,
+"localidad": "Alicante/Alacant",
+"lon": -0.4903976,
+"precision": "portal"
+},
+"ALC:120250": {
+"consulta": "CALLE COLON, 17 | Novelda",
+"cp": null,
+"direccion": "C/ COLON, 17 BAJO",
+"fuente": "cartociudad",
+"lat": 38.3838468,
+"localidad": "Novelda",
+"lon": -0.7657637,
+"precision": "portal"
+},
+"ALC:120263": {
+"consulta": "CALLE SAN BARTOLOME, 63 | Campello (el)",
+"cp": null,
+"direccion": "C/ SAN BARTOLOME, Nº63",
+"fuente": "casco_centroid",
+"lat": 38.4295414,
+"localidad": "Campello (el)",
+"lon": -0.397119,
+"precision": "localidad"
+},
+"ALC:120291": {
+"consulta": "CALLE AVIACION, 2 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ AVIACION, Nº2 ESQ. C/ MAESTRO CHAPI",
+"fuente": "cartociudad",
+"lat": 38.3951795,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5213812,
+"precision": "portal"
+},
+"ALC:120293": {
+"consulta": "CALLE JOSE GARCIA SELLES, 1 | Alicante",
+"cp": null,
+"direccion": "C/ JOSE GARCIA SELLES, Nº 1",
+"fuente": "cartociudad",
+"lat": 38.3670046,
+"localidad": "Alicante/Alacant",
+"lon": -0.4707202,
+"precision": "portal"
+},
+"ALC:120317": {
+"consulta": "CALLE ROSALIA DE CASTRO, 6 | Alicante",
+"cp": null,
+"direccion": "C/ ROSALIA DE CASTRO, Nº6",
+"fuente": "cartociudad",
+"lat": 38.366041,
+"localidad": "Alicante/Alacant",
+"lon": -0.4942065,
+"precision": "calle"
+},
+"ALC:120319": {
+"consulta": "CALLE CONVENTO, 18 | Castalla",
+"cp": null,
+"direccion": "C/ CONVENTO, Nº18",
+"fuente": "cartociudad",
+"lat": 38.5930079,
+"localidad": "Castalla",
+"lon": -0.6728492,
+"precision": "portal"
+},
+"ALC:120336": {
+"consulta": "AVENIDA CARDENAL FCO. ALVAREZ, 12 | Alicante",
+"cp": null,
+"direccion": "AV. CARDENAL FCO. ALVAREZ, Nº12 PAU 2-NOU SAN BLAS",
+"fuente": "cartociudad",
+"lat": 38.3594011,
+"localidad": "Alicante/Alacant",
+"lon": -0.5033051,
+"precision": "portal"
+},
+"ALC:120338": {
+"consulta": "CALLE PEDRO JUAN PERPIÑAN, 52 | Elche",
+"cp": null,
+"direccion": "C/ PEDRO JUAN PERPIÑAN, Nº52, IZQUIERDA",
+"fuente": "cartociudad",
+"lat": 38.2588994,
+"localidad": "Elche/Elx",
+"lon": -0.7056255,
+"precision": "calle"
+},
+"ALC:120347": {
+"consulta": "AVENIDA BENITO PEREZ GALDOS, 47 | Alicante",
+"cp": null,
+"direccion": "AV. BENITO PEREZ GALDOS, Nº47-49",
+"fuente": "cartociudad",
+"lat": 38.3470648,
+"localidad": "Alicante/Alacant",
+"lon": -0.4934778,
+"precision": "portal"
+},
+"ALC:120359": {
+"consulta": "AVENIDA HOLANDA | Alicante",
+"cp": null,
+"direccion": "AV. HOLANDA, S/N",
+"fuente": "cartociudad",
+"lat": 38.3682342,
+"localidad": "Alicante/Alacant",
+"lon": -0.4149875,
+"precision": "calle"
+},
+"ALC:120377": {
+"consulta": "CALLE CARDENAL CISNEROS, 5 | Villena",
+"cp": null,
+"direccion": "C/ CARDENAL CISNEROS, Nº5",
+"fuente": "cartociudad",
+"lat": 38.6406667,
+"localidad": "Villena",
+"lon": -0.8675048,
+"precision": "portal"
+},
+"ALC:120379": {
+"consulta": "CALLE SAN MATEO, 64 | Alicante",
+"cp": null,
+"direccion": "C/ SAN MATEO, Nº64",
+"fuente": "cartociudad",
+"lat": 38.3608304,
+"localidad": "Alicante/Alacant",
+"lon": -0.4762557,
+"precision": "portal"
+},
+"ALC:120380": {
+"consulta": "CALLE GABRIEL PAYA, 52 | Petrer",
+"cp": null,
+"direccion": "C/ GABRIEL PAYA, Nº52",
+"fuente": "cartociudad",
+"lat": 38.4848154,
+"localidad": "Petrer",
+"lon": -0.7738712,
+"precision": "calle"
+},
+"ALC:120385": {
+"consulta": "AVENIDA DE SANTANDER, 4 | Alicante",
+"cp": null,
+"direccion": "AV. DE SANTANDER, C.C.COSTABLANCA, Nº4",
+"fuente": "cartociudad",
+"lat": 38.3645853,
+"localidad": "Alicante/Alacant",
+"lon": -0.4140014,
+"precision": "portal"
+},
+"ALC:120393": {
+"consulta": "CALLE NAVAS, 22 | Alicante",
+"cp": null,
+"direccion": "C/ NAVAS, Nº22",
+"fuente": "cartociudad",
+"lat": 38.3448179,
+"localidad": "Alicante/Alacant",
+"lon": -0.486792,
+"precision": "portal"
+},
+"ALC:120396": {
+"consulta": "CALLE ANTONIO GARCIA CAYUELAS, 50 | Elche",
+"cp": null,
+"direccion": "C/ ANTONIO GARCIA CAYUELAS, Nº50",
+"fuente": "cartociudad",
+"lat": 38.2751488,
+"localidad": "Elche/Elx",
+"lon": -0.7121442,
+"precision": "portal"
+},
+"ALC:120397": {
+"consulta": "CALLE FCO. TOMAS Y VALIENTE, 42 | Elche",
+"cp": null,
+"direccion": "C/ FCO. TOMAS Y VALIENTE, Nº42",
+"fuente": null,
+"lat": null,
+"localidad": "Elche/Elx",
+"lon": null,
+"precision": null
+},
+"ALC:120399": {
+"consulta": "AVENIDA DE NOVELDA, 15 | Elche",
+"cp": null,
+"direccion": "AV. DE NOVELDA, Nº15",
+"fuente": "cartociudad",
+"lat": 38.2703151,
+"localidad": "Elche/Elx",
+"lon": -0.7087214,
+"precision": "portal"
+},
+"ALC:120405": {
+"consulta": "AVENIDA DE CASTELAR, 143 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "AV. DE CASTELAR, Nº143",
+"fuente": "cartociudad",
+"lat": 38.4010577,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5255975,
+"precision": "portal"
+},
+"ALC:120439": {
+"consulta": "CALLE ORIHUELA, 9 | Elche",
+"cp": null,
+"direccion": "C/ ORIHUELA Nº9 ESQ LOCAL 2",
+"fuente": "cartociudad",
+"lat": 38.2691868,
+"localidad": "Elche/Elx",
+"lon": -0.6779752,
+"precision": "portal"
+},
+"ALC:120453": {
+"consulta": "AVENIDA DE ALICANTE, 45 | Denia",
+"cp": null,
+"direccion": "AV. DE ALICANTE, Nº45",
+"fuente": "cartociudad",
+"lat": 38.8389045,
+"localidad": "Denia",
+"lon": 0.0995903,
+"precision": "portal"
+},
+"ALC:120461": {
+"consulta": "AVENIDA DE LAS OLIMPIADAS, 3 | Elda",
+"cp": null,
+"direccion": "AV. DE LAS OLIMPIADAS, Nº3",
+"fuente": "cartociudad",
+"lat": 38.471055,
+"localidad": "Elda",
+"lon": -0.7945818,
+"precision": "portal"
+},
+"ALC:120499": {
+"consulta": "CALLE RUIZ DE ALARCON, 5 | Alicante",
+"cp": null,
+"direccion": "C/ RUIZ DE ALARCON, Nº5",
+"fuente": "cartociudad",
+"lat": 38.3668469,
+"localidad": "Alicante/Alacant",
+"lon": -0.5061081,
+"precision": "portal"
+},
+"ALC:120513": {
+"consulta": "AVENIDA IFACH, 10 | Calpe",
+"cp": null,
+"direccion": "AV. IFACH, Nº10 LOCAL 1 BIS",
+"fuente": "cartociudad",
+"lat": 38.6447477,
+"localidad": "Calpe/Calp",
+"lon": 0.0456384,
+"precision": "calle"
+},
+"ALC:120532": {
+"consulta": "CALLE MADRID, 10 | Santa Pola",
+"cp": null,
+"direccion": "C/ MADRID, Nº10",
+"fuente": "cartociudad",
+"lat": 38.1960773,
+"localidad": "Santa Pola",
+"lon": -0.5583236,
+"precision": "portal"
+},
+"ALC:120539": {
+"consulta": "CALLE RELLEU, 20 | Villajoyosa",
+"cp": null,
+"direccion": "C/ RELLEU, Nº20-22",
+"fuente": "cartociudad",
+"lat": 38.5101241,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2347281,
+"precision": "portal"
+},
+"ALC:120546": {
+"consulta": "AVENIDA JUAN CARLOS I, 12 | Calpe",
+"cp": null,
+"direccion": "AV.JUAN CARLOS I, Nº12-14 ED. EL DORADO L-4",
+"fuente": "cartociudad",
+"lat": 38.6426584,
+"localidad": "Calpe/Calp",
+"lon": 0.0688334,
+"precision": "portal"
+},
+"ALC:120573": {
+"consulta": "CALLE DE LES ROQUETES, 3 | Gata de Gorgos",
+"cp": null,
+"direccion": "C/ DE LES ROQUETES, Nº3",
+"fuente": "cartociudad",
+"lat": 38.7738322,
+"localidad": "Gata de Gorgos",
+"lon": 0.0820602,
+"precision": "portal"
+},
+"ALC:120576": {
+"consulta": "CALLE METGE ANTONIO ANGUIZ, 2 | Ibi",
+"cp": null,
+"direccion": "C/ METGE ANTONIO ANGUIZ, Nº2 BAJO",
+"fuente": "nominatim",
+"lat": 38.6211696,
+"localidad": "Ibi",
+"lon": -0.578484,
+"precision": "calle"
+},
+"ALC:120580": {
+"consulta": "AVENIDA COSTABLANCA, 21 | Alicante",
+"cp": null,
+"direccion": "AV. COSTABLANCA, Nº21, local 32, C.C. Venecia",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:120586": {
+"consulta": "CALLE CORTES VALENCIANAS, 38 | Rojales",
+"cp": null,
+"direccion": "C/ CORTES VALENCIANAS, Nº38",
+"fuente": "cartociudad",
+"lat": 38.0857698,
+"localidad": "Rojales",
+"lon": -0.7275606,
+"precision": "calle"
+},
+"ALC:120593": {
+"consulta": "CALLE VICENTE ANDRES ESTELLES, 34 | Elche",
+"cp": null,
+"direccion": "C/ VICENTE ANDRES ESTELLES, 34-36",
+"fuente": "cartociudad",
+"lat": 38.2729811,
+"localidad": "Elche/Elx",
+"lon": -0.6810353,
+"precision": "portal"
+},
+"ALC:120599": {
+"consulta": "CARRETERA DEL MAR, URBANIZACION CUMBRES DEL SOL | Benitachell",
+"cp": null,
+"direccion": "CTRA. DEL MAR, S/N. URB.CUMBRES DEL SOL",
+"fuente": null,
+"lat": null,
+"localidad": "Benitachell/Poble Nou de Benit",
+"lon": null,
+"precision": null
+},
+"ALC:120615": {
+"consulta": "AVENIDA CARLOS SOLER, 81 | Mutxamel",
+"cp": null,
+"direccion": "AV. CARLOS SOLER, Nº81",
+"fuente": "cartociudad",
+"lat": 38.4172659,
+"localidad": "Mutxamel",
+"lon": -0.445806,
+"precision": "calle"
+},
+"ALC:120634": {
+"consulta": "CALLE DOCTOR JOSE L. DE LA VEGA, 2 | Alicante",
+"cp": null,
+"direccion": "C/ DR. JOSE L. DE LA VEGA, Nº2 LOC-4",
+"fuente": null,
+"lat": null,
+"localidad": "Alicante/Alacant",
+"lon": null,
+"precision": null
+},
+"ALC:120641": {
+"consulta": "CALLE BENIDORM, 12 | Calpe",
+"cp": null,
+"direccion": "C/ BENIDORM, Nº12 ED.PERLAMAR L-12-13",
+"fuente": "osm_farmacia",
+"lat": 38.6424024,
+"localidad": "Calpe/Calp",
+"lon": 0.0489386,
+"precision": "portal"
+},
+"ALC:120645": {
+"consulta": "CALLE FEDERICO GARCIA LORCA, 19 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "C/ FEDERICO GARCIA LORCA, Nº19",
+"fuente": "cartociudad",
+"lat": 38.5790658,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.1013882,
+"precision": "portal"
+},
+"ALC:120655": {
+"consulta": "CALLE VELETA, 2 | Elda",
+"cp": null,
+"direccion": "C/ VELETA, Nº2",
+"fuente": "cartociudad",
+"lat": 38.4914728,
+"localidad": "Elda",
+"lon": -0.8024946,
+"precision": "portal"
+},
+"ALC:120672": {
+"consulta": "AVENIDA GERMANIAS, 8 | Campello (el)",
+"cp": null,
+"direccion": "AV. GERMANIAS, Nº8",
+"fuente": "cartociudad",
+"lat": 38.4289458,
+"localidad": "Campello (el)",
+"lon": -0.3922072,
+"precision": "portal"
+},
+"ALC:120677": {
+"consulta": "CARRER MARE DE DEU DELS DESAMPARATS, 4 | Campello (el)",
+"cp": null,
+"direccion": "CARRER MARE DE DEU DELS DESAMPARATS, 4",
+"fuente": null,
+"lat": null,
+"localidad": "Campello (el)",
+"lon": null,
+"precision": null
+},
+"ALC:120696": {
+"consulta": "AVENIDA VTE. SAVALL PASCUAL, 1 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "AV. VTE. SAVALL PASCUAL, Nº1-3 L-1A",
+"fuente": null,
+"lat": null,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": null,
+"precision": null
+},
+"ALC:120711": {
+"consulta": "CALLE CAMILO JOSE CELA, 74 | Elda",
+"cp": null,
+"direccion": "C/ CAMILO JOSE CELA, Nº74",
+"fuente": "cartociudad",
+"lat": 38.4689081,
+"localidad": "Elda",
+"lon": -0.7967395,
+"precision": "portal"
+},
+"ALC:120720": {
+"consulta": "CALLE CRISTOBAL AMOROS, 24 | Villena",
+"cp": null,
+"direccion": "C/ CRISTOBAL AMOROS, Nº24",
+"fuente": "cartociudad",
+"lat": 38.6328444,
+"localidad": "Villena",
+"lon": -0.8665603,
+"precision": "calle"
+},
+"ALC:120725": {
+"consulta": "CALLE SANT BARTOMEU, 26 | Campello (el)",
+"cp": null,
+"direccion": "C/ SANT BARTOMEU, Nº26-A",
+"fuente": "cartociudad",
+"lat": 38.4228989,
+"localidad": "Campello (el)",
+"lon": -0.3914982,
+"precision": "portal"
+},
+"ALC:120733": {
+"consulta": "AVENIDA PAIS VALENCIA, 38 | Alfàs del Pi (l')",
+"cp": null,
+"direccion": "AV. PAIS VALENCIA, Nº38",
+"fuente": "cartociudad",
+"lat": 38.5812136,
+"localidad": "Alfàs del Pi (l')",
+"lon": -0.1053063,
+"precision": "calle"
+},
+"ALC:120734": {
+"consulta": "AVENIDA DE EUROPA, 6 | Calpe",
+"cp": null,
+"direccion": "AV. DE EUROPA, Nº6",
+"fuente": "cartociudad",
+"lat": 38.6429586,
+"localidad": "Calpe/Calp",
+"lon": 0.0573012,
+"precision": "portal"
+},
+"ALC:120738": {
+"consulta": "CALLE JAUME ROIG, 19 | Callosa d'En Sarrià",
+"cp": null,
+"direccion": "C/ JAUME ROIG, Nº19",
+"fuente": "nominatim",
+"lat": 38.6517349,
+"localidad": "Callosa d'En Sarrià",
+"lon": -0.1205245,
+"precision": "calle"
+},
+"ALC:120739": {
+"consulta": "AVENIDA GANDIA, 65 | Muro de Alcoy",
+"cp": null,
+"direccion": "AV. GANDIA, Nº65",
+"fuente": "cartociudad",
+"lat": 38.7812214,
+"localidad": "Muro de Alcoy",
+"lon": -0.4417787,
+"precision": "portal"
+},
+"ALC:120753": {
+"consulta": "CALLE MAYOR, 145 | Pilar de la Horadada",
+"cp": null,
+"direccion": "C/ MAYOR, Nº145",
+"fuente": "cartociudad",
+"lat": 37.8608818,
+"localidad": "Pilar de la Horadada",
+"lon": -0.7845212,
+"precision": "calle"
+},
+"ALC:120763": {
+"consulta": "CALLE CAMPELLO, 3 | Mutxamel",
+"cp": null,
+"direccion": "C/ CAMPELLO, Nº3",
+"fuente": "cartociudad",
+"lat": 38.4115127,
+"localidad": "Mutxamel",
+"lon": -0.4423049,
+"precision": "portal"
+},
+"ALC:120771": {
+"consulta": "CALLE JAVEA, 7 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "C/ JAVEA, Nº7",
+"fuente": "cartociudad",
+"lat": 38.4030662,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5267379,
+"precision": "portal"
+},
+"ALC:120785": {
+"consulta": "CALLE ESPAÑA, 38 | Benejúzar",
+"cp": null,
+"direccion": "C/ESPAÑA 38 LOC 2,3,4 Y 5 FACH AV JUAN CARLOS I",
+"fuente": "cartociudad",
+"lat": 38.0777918,
+"localidad": "Benejúzar",
+"lon": -0.8412518,
+"precision": "portal"
+},
+"ALC:120792": {
+"consulta": "AVENIDA L'ALMASSERA, 19 | San Vicente del Raspeig",
+"cp": null,
+"direccion": "AV. L'ALMASSERA, Nº19",
+"fuente": "cartociudad",
+"lat": 38.396682,
+"localidad": "San Vicente del Raspeig/Sant V",
+"lon": -0.5136664,
+"precision": "portal"
+},
+"ALC:130103": {
+"consulta": "CALLE CANALEJAS, 1 | Villajoyosa",
+"cp": null,
+"direccion": "C/ CANALEJAS, Nº1",
+"fuente": "cartociudad",
+"lat": 38.5062123,
+"localidad": "Villajoyosa/Vila Joiosa (la)",
+"lon": -0.2328659,
+"precision": "portal"
+},
+"ALC:130119": {
+"consulta": "AVENIDA PAIS VALENCIANO, 8 | Alcoy",
+"cp": null,
+"direccion": "AV. PAIS VALENCIANO, Nº8",
+"fuente": "cartociudad",
+"lat": 38.6973315,
+"localidad": "Alcoy/Alcoi",
+"lon": -0.4755883,
+"precision": "portal"
+},
+"ALC:130146": {
+"consulta": "CALLE MIGUEL HERNANDEZ | Denia",
+"cp": null,
+"direccion": "C/ MIGUEL HERNANDEZ ESQ. CAMI DEL LAVAOR",
+"fuente": "cartociudad",
+"lat": 38.8434985,
+"localidad": "Denia",
+"lon": 0.1027869,
+"precision": "calle"
+},
+"ALC:130178": {
+"consulta": "CALLE JORGE JUAN, 33 | Elche",
+"cp": null,
+"direccion": "C/ JORGE JUAN, Nº33",
+"fuente": "cartociudad",
+"lat": 38.2675919,
+"localidad": "Elche/Elx",
+"lon": -0.7054928,
+"precision": "calle"
+},
+"ALC:130211": {
+"consulta": "CALLE CUARTO, 19 | Rojales",
+"cp": null,
+"direccion": "C/ CUARTO, Nº19",
+"fuente": "cartociudad",
+"lat": 38.0864386,
+"localidad": "Rojales",
+"lon": -0.7254531,
+"precision": "portal"
+},
+"ALC:130221": {
+"consulta": "AVENIDA DE LAS ACACIAS, 29 | Elda",
+"cp": null,
+"direccion": "AV. DE LAS ACACIAS, Nº29",
+"fuente": "cartociudad",
+"lat": 38.4730997,
+"localidad": "Elda",
+"lon": -0.7882688,
+"precision": "portal"
+},
+"ALC:130288": {
+"consulta": "AVENIDA CONDOMINA, 36 | Alicante",
+"cp": null,
+"direccion": "AV. CONDOMINA, Nº36 (CABO DE HUERTAS)",
+"fuente": "cartociudad",
+"lat": 38.3634986,
+"localidad": "Alicante/Alacant",
+"lon": -0.4304298,
+"precision": "calle"
+},
+"ALC:130318": {
+"consulta": "CALLE GARCIA ANDREU, 44 | Alicante",
+"cp": null,
+"direccion": "C/ GARCIA ANDREU, Nº44 ESQ. C/ CATED. SOLER, Nº16",
+"fuente": "cartociudad",
+"lat": 38.3399311,
+"localidad": "Alicante/Alacant",
+"lon": -0.4965659,
+"precision": "portal"
+},
+"ALC:130355": {
+"consulta": "CALLE EL CAMI, 58 | Alcoy",
+"cp": null,
+"direccion": "C/ EL CAMI, 58",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:130367": {
+"consulta": "CALLE REY DON JAIME I, 9 | Crevillent",
+"cp": null,
+"direccion": "C/ REY DON JAIME I, Nº9",
+"fuente": "nominatim",
+"lat": 38.2462044,
+"localidad": "Crevillent",
+"lon": -0.8079141,
+"precision": "calle"
+},
+"ALC:130415": {
+"consulta": "CALLE FRANCISCO CARRATALA CERNUDA, 23 | Alicante",
+"cp": null,
+"direccion": "C/ FRANCISCO CARRATALA CERNUDA, Nº23",
+"fuente": "cartociudad",
+"lat": 38.3574397,
+"localidad": "Alicante/Alacant",
+"lon": -0.4883232,
+"precision": "portal"
+},
+"ALC:130440": {
+"consulta": "CALLE ANTONIO MACHADO, 69 | Elche",
+"cp": null,
+"direccion": "C/ ANTONIO MACHADO, Nº69",
+"fuente": "cartociudad",
+"lat": 38.2617434,
+"localidad": "Elche/Elx",
+"lon": -0.7110761,
+"precision": "calle"
+},
+"ALC:130442": {
+"consulta": "CALLE JOAN MARTORELL, 9 | Poblets (els)",
+"cp": null,
+"direccion": "C/ JOAN MARTORELL, Nº9",
+"fuente": null,
+"lat": null,
+"localidad": "Poblets (els)",
+"lon": null,
+"precision": null
+},
+"ALC:130444": {
+"consulta": "CALLE MUSICO ALFOSEA | Alicante",
+"cp": null,
+"direccion": "C/ MUSICO ALFOSEA S/N ESQ. C/ VALLE INCLAN",
+"fuente": "cartociudad",
+"lat": 38.373596,
+"localidad": "Alicante/Alacant",
+"lon": -0.489485,
+"precision": "calle"
+},
+"ALC:130581": {
+"consulta": "CARRETERA PORTIXOL, 60 | Jávea",
+"cp": null,
+"direccion": "CTRA. PORTIXOL, Nº60",
+"fuente": "cartociudad",
+"lat": 38.7565573,
+"localidad": "Jávea/Xàbia",
+"lon": 0.21221,
+"precision": "portal"
+},
+"ALC:130679": {
+"consulta": "PASEO OVIDI MONTLLOR, 24 | Alcoy",
+"cp": null,
+"direccion": "PASEO OVIDI MONTLLOR, Nº24",
+"fuente": null,
+"lat": null,
+"localidad": "Alcoy/Alcoi",
+"lon": null,
+"precision": null
+},
+"ALC:130706": {
+"consulta": "CALLE PRINCIPE DE ASTURIAS, 12 | Petrer",
+"cp": null,
+"direccion": "C/ PRINCIPE DE ASTURIAS, Nº12",
+"fuente": "cartociudad",
+"lat": 38.482569,
+"localidad": "Petrer",
+"lon": -0.7786897,
+"precision": "portal"
+},
+"ALC:130710": {
+"consulta": "CALLE ALICANTE, 28 | Sax",
+"cp": null,
+"direccion": "C/ ALICANTE, 28",
+"fuente": "cartociudad",
+"lat": 38.5347423,
+"localidad": "Sax",
+"lon": -0.8235779,
+"precision": "portal"
+},
+"ALC:130723": {
+"consulta": "CALLE CARRETERA, 82 | Nucia (la)",
+"cp": null,
+"direccion": "CALLE CARRETERA, 82",
+"fuente": "casco_centroid",
+"lat": 38.6097034,
+"localidad": "Nucia (la)",
+"lon": -0.1279539,
+"precision": "localidad"
+},
+"ALC:130729": {
+"consulta": "AVENIDA ROSA DE LOS VIENTOS, 4 | Calpe",
+"cp": null,
+"direccion": "AV. ROSA DE LOS VIENTOS, Nº4 L-14-15",
+"fuente": "cartociudad",
+"lat": 38.648718,
+"localidad": "Calpe/Calp",
+"lon": 0.0736958,
+"precision": "portal"
+},
+"ALC:140581": {
+"consulta": "CARRETERA PORTIXOL, 60 | Jávea",
+"cp": null,
+"direccion": "CTRA. PORTIXOL, Nº60",
+"fuente": "cartociudad",
+"lat": 38.7565573,
+"localidad": "Jávea/Xàbia",
+"lon": 0.21221,
+"precision": "portal"
+},
 "IB:01187610fe27": {
 "consulta": "CAMI DES SALINAR | Camp de Mar, Andratx",
 "cp": null,

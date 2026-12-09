@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from collections import defaultdict
 from pathlib import Path
@@ -178,6 +179,8 @@ def test_ninguna_pedania_en_centroide_del_casco():
             continue
         loc = (r["locality"] or "").strip()
         assert loc, f"{r['id']} sin localidad en la fuente y situada en el casco urbano"
+        # El artículo pospuesto de la Comunitat Valenciana ("Campello (el)") no es pedanía.
+        loc = re.sub(r"\s*\((?:el|la|los|las|els|les|l')\)$", "", loc, flags=re.IGNORECASE)
         assert "(" not in loc and "-" not in loc, f"{r['id']} ({loc}) es una pedanía"
 
 
@@ -207,3 +210,18 @@ def test_zonas_guardadas_en_baleares():
     for r in _rows():
         if r["region"] == "04":
             assert json.loads(r["zones"] or "[]"), r["id"]
+
+
+def test_contexto_acepta_municipios_bilingues():
+    """Comunitat Valenciana: CartoCiudad da "Alicante/Alacant" y el COF "Alicante/Alacant" o "Alicante"."""
+    from backend.geocode import GeoContext
+
+    ctx = GeoContext(["Alicante", "Alacant"])
+    assert ctx.has_muni("Alicante/Alacant")
+    assert ctx.has_muni("Alacant")
+    assert not ctx.has_muni("San Vicente del Raspeig/Sant Vicent del Raspeig")
+    assert not ctx.has_muni(None)
+    # Un nombre cortado en la fuente no debe dar falsos positivos.
+    ctx = GeoContext(["San Vicente del Raspeig", "Sant V"])
+    assert ctx.has_muni("Sant Vicent del Raspeig/San Vicente del Raspeig")
+    assert not ctx.has_muni("Sant Joan d'Alacant")

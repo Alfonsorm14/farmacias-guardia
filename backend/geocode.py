@@ -61,14 +61,17 @@ BBOXES: dict[str, dict[str, float]] = {
     "15": {"lat_min": 41.9, "lat_max": 43.35, "lon_min": -2.55, "lon_max": -0.7},
     "13": {"lat_min": 39.85, "lat_max": 41.2, "lon_min": -4.6, "lon_max": -3.0},
     "02": {"lat_min": 39.8, "lat_max": 42.95, "lon_min": -2.2, "lon_max": 0.8},
+    # Comunitat Valenciana (de momento, provincias de Alicante y Castellón).
+    "10": {"lat_min": 37.8, "lat_max": 40.8, "lon_min": -1.6, "lon_max": 0.7},
 }
-REGION_PROVINCES: dict[str, set[str]] = {"04": {"07"}, "14": {"30"}, "15": {"31"}, "13": {"28"}, "02": {"22", "44", "50"}}
+REGION_PROVINCES: dict[str, set[str]] = {"04": {"07"}, "14": {"30"}, "15": {"31"}, "13": {"28"}, "02": {"22", "44", "50"}, "10": {"03", "12"}}
 REGION_NAMES: dict[str, str] = {
     "04": "Illes Balears",
     "14": "Región de Murcia",
     "15": "Comunidad Foral de Navarra",
     "13": "Comunidad de Madrid",
     "02": "Aragón",
+    "10": "Comunitat Valenciana",
 }
 # Capa oficial de farmacias de Navarra (IDENA, CC BY 4.0) con coordenadas por código.
 IDENA_DBF = Path(__file__).resolve().parent.parent / "data" / "raw" / "navarra" / "idena" / "DOTACI_Sym_Farmacias.dbf"
@@ -847,6 +850,13 @@ class GeoContext:
     def muni_keys(self) -> set[str]:
         return {muni_key(m) for m in self.munis}
 
+    def has_muni(self, name: str | None) -> bool:
+        """¿El municipio devuelto es uno de los esperados? Acepta nombres bilingües
+        ("Alicante/Alacant", "Elx/Elche"): basta con que coincida una de sus formas."""
+        keys = self.muni_keys
+        variants = [name or ""] + [p.strip() for p in (name or "").split("/")]
+        return any(muni_key(v) in keys for v in variants if v)
+
 
 _HINT_SKIP = re.compile(
     r"^(?:junto|frente|enfrente|davant|al costat|entre|cantonada|esq|esquina|inicio|"
@@ -939,6 +949,13 @@ def resolve_context(geo: GeoClient, pharmacy: Pharmacy) -> GeoContext:
         if nuc is not None:
             return GeoContext([nuc.muni], nuc.name, False, [], "núcleo de la fuente")
         return GeoContext([], None, False, [], "localidad no localizada")
+    if pharmacy.region == "10":
+        # Comunitat Valenciana (COF): la fuente da el municipio, a veces bilingüe
+        # ("el Pinós/Pinoso") o cortado ("San Vicente del Raspeig/Sant V").
+        loc = (pharmacy.locality or "").strip()
+        munis = [p.strip() for p in loc.split("/") if len(p.strip()) > 2] if loc else []
+        postal = [pharmacy.postal_code] if pharmacy.postal_code else []
+        return GeoContext(munis, None, True, postal, "municipio de la fuente")
     if pharmacy.region == "14":
         pairs = get_candidate_municipalities(pharmacy)
         munis = []
@@ -1171,7 +1188,7 @@ def _validate_point(
     rev = geo.reverse(lat, lon)
     if rev is None:
         return "sin geocodificación inversa"
-    if ctx.munis and muni_key(rev.get("muni")) not in ctx.muni_keys:
+    if ctx.munis and not ctx.has_muni(rev.get("muni")):
         # Solo el núcleo principal (de un municipio esperado), no sus homónimos.
         shared = nucleus is not None and nucleus._own_distance_km(lat, lon) <= NUCLEUS_SHARED_KM
         if not shared:
@@ -1229,7 +1246,7 @@ def _cartociudad_street(
         for it in geo.candidates(q, limit=10, **flt):
             if it.get("provinceCode") not in provinces:
                 continue
-            other_muni = bool(ctx.munis) and muni_key(it.get("muni")) not in ctx.muni_keys
+            other_muni = bool(ctx.munis) and not ctx.has_muni(it.get("muni"))
             if other_muni and nucleus is None:
                 continue
             if it.get("type") not in ("portal", "callejero", "expendeduria"):
