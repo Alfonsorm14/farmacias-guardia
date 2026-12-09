@@ -2015,10 +2015,18 @@
   "lon": -1.1307,
   "fecha": "2027-02-01",
   "cobertura": true,
-  "mensaje": "Aún no hay turnos oficiales publicados para esta fecha",
-  "aviso": false,
-  "farmacias": [],
-  "turnos": []
+  "mensaje": null,
+  "aviso": true,
+  "farmacias": [
+   "ALC:100127",
+   "ALC:100217",
+   "ALC:110190"
+  ],
+  "turnos": [
+   "ALC:100127|2027-01-31T09:00:00+01:00|2027-02-01T09:00:00+01:00",
+   "ALC:100217|2027-02-01T09:00:00+01:00|2027-02-02T09:00:00+01:00",
+   "ALC:110190|2027-02-01T09:00:00+01:00|2027-02-02T09:00:00+01:00"
+  ]
  },
  {
   "lugar": "Murcia",
@@ -2924,10 +2932,20 @@
   "lon": -1.1146,
   "fecha": "2027-02-01",
   "cobertura": true,
-  "mensaje": "Aún no hay turnos oficiales publicados para esta fecha",
-  "aviso": false,
-  "farmacias": [],
-  "turnos": []
+  "mensaje": null,
+  "aviso": true,
+  "farmacias": [
+   "ALC:100005",
+   "ALC:100021",
+   "ALC:110316",
+   "ALC:110370"
+  ],
+  "turnos": [
+   "ALC:100005|2027-02-01T09:00:00+01:00|2027-02-02T09:00:00+01:00",
+   "ALC:100021|2027-01-31T09:00:00+01:00|2027-02-01T09:00:00+01:00",
+   "ALC:110316|2027-02-01T09:00:00+01:00|2027-02-02T09:00:00+01:00",
+   "ALC:110370|2027-01-31T09:00:00+01:00|2027-02-01T09:00:00+01:00"
+  ]
  },
  {
   "lugar": "Yecla",
