@@ -97,3 +97,30 @@ def test_hora_repetida_con_offset_son_dos_instantes():
     first = _parse_at('2026-10-25T02:30:00+02:00')
     second = _parse_at('2026-10-25T02:30:00+01:00')
     assert (second - first).total_seconds() == 3600
+
+
+def test_fuente_repartida_en_varios_ficheros_suma_los_turnos(tmp_path):
+    """alicante_2026.json + alicante_2027.json: se cargan los dos años, no solo el último."""
+    from backend.importer import import_all
+
+    engine = create_db_engine(f'sqlite:///{tmp_path / "multi.db"}')
+    init_db(engine)
+    factory = sessionmaker(bind=engine)
+    out = tmp_path / 'out'
+    out.mkdir()
+    total = 0
+    for year in (2026, 2027):
+        data = json.loads(Path(f'data/out/alicante_{year}.json').read_text())
+        total += len(data['shifts'])
+        (out / f'alicante_{year}.json').write_text(json.dumps(data))
+    import_all(out, session_factory=factory, reuse_coordinates=False)
+    with factory() as session:
+        n = session.scalar(select(func.count()).select_from(Shift).where(Shift.source_id == 'COF-ALICANTE'))
+        years = {s.start_utc.year for s in session.scalars(select(Shift).where(Shift.source_id == 'COF-ALICANTE'))}
+    assert n == total
+    assert {2026, 2027} <= years
+    # Reimportar no duplica: la primera fuente del lote vuelve a sustituir sus turnos.
+    import_all(out, session_factory=factory, reuse_coordinates=False)
+    with factory() as session:
+        assert session.scalar(select(func.count()).select_from(Shift).where(Shift.source_id == 'COF-ALICANTE')) == total
+    engine.dispose()

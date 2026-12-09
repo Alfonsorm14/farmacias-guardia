@@ -66,8 +66,13 @@ def import_source_data(
     file_path: Path | str,
     session_factory: sessionmaker[Session] | None = None,
     reuse_coordinates: bool = True,
+    replace_shifts: bool = True,
 ) -> dict[str, Any]:
-    """Importa un fichero JSON de ingesta (data/out/*.json) de forma idempotente en una sola transacción."""
+    """Importa un fichero JSON de ingesta (data/out/*.json) de forma idempotente en una sola transacción.
+
+    Con replace_shifts=False no borra los turnos ya cargados de la fuente: así una fuente
+    repartida en varios ficheros (alicante_2026.json y alicante_2027.json) se suma en vez
+    de quedarse solo con el último año."""
     path = Path(file_path)
     with path.open("r", encoding="utf-8") as f:
         data = json.load(f)
@@ -161,7 +166,8 @@ def import_source_data(
                 pharmacies_count += 1
 
             # 3. Borrar shifts del source_id e insertar nuevos
-            session.execute(delete(Shift).where(Shift.source_id == source_id))
+            if replace_shifts:
+                session.execute(delete(Shift).where(Shift.source_id == source_id))
 
             seen_shifts: set[tuple[str, str, datetime.datetime, str]] = set()
             shifts_to_insert: list[Shift] = []
@@ -229,10 +235,17 @@ def import_all(
         raise FileNotFoundError(f"Ruta no encontrada: {target_path}")
 
     summaries = []
+    replaced: set[str] = set()
     for file in files:
+        with file.open("r", encoding="utf-8") as fh:
+            source_id = json.load(fh).get("source", {}).get("source_id")
         summary = import_source_data(
-            file, session_factory=session_factory, reuse_coordinates=reuse_coordinates
+            file,
+            session_factory=session_factory,
+            reuse_coordinates=reuse_coordinates,
+            replace_shifts=source_id not in replaced,
         )
+        replaced.add(source_id)
         summaries.append(summary)
     return summaries
 
