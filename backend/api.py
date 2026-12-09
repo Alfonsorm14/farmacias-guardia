@@ -9,12 +9,14 @@ from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import func, select
+from sqlalchemy import and_, case, func, literal, or_, select
 from sqlalchemy.orm import Session
+from sqlalchemy.sql import ColumnElement
 
 from backend.ambito import MUNICIPAL_SOURCES, SOURCE_AREAS, Box, inside_municipal_area, is_municipal
 from backend.db import get_db
 from backend.models import Pharmacy, Shift, Source
+from ingesta.parsers.baleares import SOURCE_ID as BALEARES_SOURCE_ID
 
 MADRID_TZ = ZoneInfo("Europe/Madrid")
 EARTH_RADIUS_KM = 6371.0
@@ -185,6 +187,13 @@ MSG_ZONA_SIN_PUBLICAR = "Sin turnos oficiales publicados para tu zona en esta fe
 # Una zona con turnos a menos de esta distancia de la fecha se considera publicada (cuadrantes
 # semanales o de fin de semana sin turno todos los días).
 ZONE_GAP = datetime.timedelta(days=7)
+BALEARES_FALLBACK_START = datetime.datetime(2027, 1, 1, tzinfo=MADRID_TZ)
+BALEARES_FALLBACK_END = datetime.datetime(2027, 3, 1, tzinfo=MADRID_TZ)
+BALEARES_FALLBACK_OFFSET = datetime.timedelta(days=365)
+BALEARES_FALLBACK_NOTICE = (
+    "Todavía no se ha publicado el calendario de 2027 para esta fecha. "
+    "Se muestra el turno equivalente de 2026. Confírmalo con la farmacia."
+)
 
 
 def _parse_at(at: str | None) -> datetime.datetime:
@@ -307,35 +316,83 @@ def _shift_overlap(start: datetime.datetime, end: datetime.datetime) -> tuple:
     return (Shift.start_utc < end, Shift.end_utc > start)
 
 
+def _baleares_fallback_window(
+    db: Session, start: datetime.datetime, end: datetime.datetime, nearby_sources: set[str]
+) -> tuple | None:
+    """Filtra los turnos originales que pueden consultarse como respaldo en el día de Madrid."""
+    if BALEARES_SOURCE_ID not in nearby_sources or not BALEARES_FALLBACK_START <= start < BALEARES_FALLBACK_END:
+        return None
+    day = datetime.timedelta(days=1)
+    midnight = start.astimezone(MADRID_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
+    if end > midnight + day:
+        return None
+    # La fecha del cuadrante es la del inicio del turno. Si ya hay datos para ese día,
+    # se consultan los oficiales, incluso si ninguna farmacia entra en el radio.
+    latest = db.scalar(
+        select(func.max(Shift.start_utc)).where(
+            Shift.source_id == BALEARES_SOURCE_ID,
+            Shift.start_utc >= max(BALEARES_FALLBACK_START, midnight - day),
+            Shift.start_utc < midnight + day,
+        )
+    )
+    if latest is not None and _as_utc(latest) >= midnight:
+        return None
+    # Un turno nocturno del día anterior puede seguir activo. Se usa el histórico de
+    # ese día solo cuando su propio cuadrante tampoco se ha publicado.
+    first = midnight if latest is not None else max(BALEARES_FALLBACK_START, midnight - day)
+    return (
+        Shift.source_id == BALEARES_SOURCE_ID,
+        Shift.start_utc >= first - BALEARES_FALLBACK_OFFSET,
+        Shift.start_utc < midnight + day - BALEARES_FALLBACK_OFFSET,
+        Shift.end_utc > midnight - BALEARES_FALLBACK_OFFSET,
+    )
+
+
 def _count_unlocated(
-    db: Session, nearby: dict[str, tuple[Pharmacy, float]], start: datetime.datetime, end: datetime.datetime
-) -> int:
-    """Farmacias de guardia en [start, end) sin coordenadas cuyas zonas coinciden con las cercanas."""
-    nearby_zones: set[str] = set()
-    for p, _ in nearby.values():
-        nearby_zones |= _pharmacy_zones(p)
+    db: Session, nearby: dict[str, tuple[Pharmacy, float]],
+    matching: ColumnElement[bool], fallback: ColumnElement[bool] | None,
+) -> tuple[int, bool]:
+    """Cuenta las farmacias sin coordenadas de las zonas cercanas y detecta si hay respaldo."""
+    nearby_zones = {z for p, _ in nearby.values() for z in _pharmacy_zones(p)}
     if not nearby_zones:
-        return 0
-    return db.scalar(
-        select(func.count(func.distinct(Pharmacy.id)))
+        return 0, False
+    fallback_count = func.max(case((fallback, 1), else_=0)) if fallback is not None else literal(0)
+    count, has_fallback = db.execute(
+        select(func.count(func.distinct(Pharmacy.id)), fallback_count)
         .join(Shift, Shift.pharmacy_id == Pharmacy.id)
         .where((Pharmacy.lat.is_(None) | Pharmacy.lon.is_(None)),
-               Shift.zone.in_(nearby_zones), *_shift_overlap(start, end))
-    ) or 0
+               Shift.zone.in_(nearby_zones), matching)
+    ).one()
+    return count, bool(has_fallback)
 
 
-def _next_change(db: Session, nearby: dict[str, tuple[Pharmacy, float]], at: datetime.datetime) -> str | None:
+def _next_change(
+    db: Session, nearby: dict[str, tuple[Pharmacy, float]], at: datetime.datetime,
+    nearby_sources: set[str], fallback_window: tuple | None,
+) -> str | None:
     """Primer inicio o fin futuro que puede cambiar la lista o el conteo local."""
     zones = {z for p, _ in nearby.values() for z in _pharmacy_zones(p)}
     local = (Shift.pharmacy_id.in_(list(nearby)) | (
         (Pharmacy.lat.is_(None) | Pharmacy.lon.is_(None)) & Shift.zone.in_(zones)
     ))
     boundaries = []
+    local_day = at.astimezone(MADRID_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
+    next_midnight = local_day + datetime.timedelta(days=1)
+    if BALEARES_SOURCE_ID in nearby_sources and BALEARES_FALLBACK_START <= next_midnight <= BALEARES_FALLBACK_END:
+        boundaries.append(next_midnight)
     for column in (Shift.start_utc, Shift.end_utc):
         value = db.scalar(select(func.min(column)).join(Pharmacy, Shift.pharmacy_id == Pharmacy.id)
                           .where(local, column > at, *_eligible_shifts(True)))
         if value is not None:
             boundaries.append(_as_utc(value))
+        if fallback_window is not None:
+            historical = db.scalar(
+                select(func.min(column)).join(Pharmacy, Shift.pharmacy_id == Pharmacy.id).where(
+                    local, column > at - BALEARES_FALLBACK_OFFSET, *fallback_window, *_eligible_shifts(True)
+                )
+            )
+            if historical is not None:
+                boundaries.append(_as_utc(historical) + BALEARES_FALLBACK_OFFSET)
     return to_madrid_iso(min(boundaries)) if boundaries else None
 
 
@@ -387,7 +444,8 @@ def _zone_notice(
     return f"La fuente oficial no ha publicado los turnos de tu zona ({zonas}) para esta fecha."
 
 
-def _item(pharmacy: Pharmacy, shift: Shift, source: Source, dist: float) -> dict[str, Any]:
+def _item(pharmacy: Pharmacy, shift: Shift, source: Source, dist: float, fallback: bool) -> dict[str, Any]:
+    offset = BALEARES_FALLBACK_OFFSET if fallback else datetime.timedelta()
     return {
         "farmacia": {
             "id": pharmacy.id,
@@ -404,11 +462,12 @@ def _item(pharmacy: Pharmacy, shift: Shift, source: Source, dist: float) -> dict
         },
         "turno": {
             "tipo": shift.kind,
-            "inicio": to_madrid_iso(shift.start_utc),
-            "fin": to_madrid_iso(shift.end_utc),
+            "inicio": to_madrid_iso(shift.start_utc + offset),
+            "fin": to_madrid_iso(shift.end_utc + offset),
             "zona": shift.zone,
             "etiqueta_original": shift.raw_label,
             "horario_confirmado": bool(shift.times_exact),
+            **({"respaldo_anio": 2026} if fallback else {}),
         },
         "distancia_km": round(dist, 2),
         "fuente": {
@@ -451,7 +510,8 @@ def _query_guardias(
             "guardias": [],
         }
 
-    periods = _published_period(db, {p.source_id for p, _ in nearby.values()})
+    nearby_sources = {p.source_id for p, _ in nearby.values()}
+    periods = _published_period(db, nearby_sources)
     # "Publicados hasta": inicio del último turno (una nocturna del 31/12 acaba el 1/1).
     published_until = max((p[2] for p in periods.values()), default=None)
     probe = start if instant else end - datetime.timedelta(microseconds=1)
@@ -459,28 +519,39 @@ def _query_guardias(
     # Antes del primer turno que tenemos: no es "aún no publicado", es que no lo tenemos.
     before_data = bool(periods) and all(probe < first for first, _, _ in periods.values())
 
-    unlocated = _count_unlocated(db, nearby, start, end)
+    official = and_(*_shift_overlap(start, end))
+    fallback_window = _baleares_fallback_window(db, start, end, nearby_sources)
+    fallback = None
+    if fallback_window is not None:
+        historical_start = start - BALEARES_FALLBACK_OFFSET
+        historical_end = end - BALEARES_FALLBACK_OFFSET
+        fallback = and_(*fallback_window, *_shift_overlap(historical_start, historical_end))
+    matching = or_(official, fallback) if fallback is not None else official
+    unlocated, unlocated_fallback = _count_unlocated(db, nearby, matching, fallback)
     aviso = _zone_notice(db, nearby, start, end, instant) if covered else None
 
-    overlap = _shift_overlap(start, end)
     rows = db.execute(
-        select(Shift, Source)
+        select(Shift, Source, fallback.label("fallback") if fallback is not None else literal(False))
         .join(Source, Shift.source_id == Source.source_id)
-        .where(Shift.pharmacy_id.in_(list(nearby)), *overlap)
+        .where(Shift.pharmacy_id.in_(list(nearby)), matching)
     ).all()
 
     # Una farmacia citada en varios cuadrantes a la misma hora se muestra una vez: en el modo
     # instante se agrupa por farmacia; en el modo día, por (farmacia, tipo, inicio).
-    groups: dict[tuple, list[tuple[Shift, Source]]] = {}
-    for shift, source in rows:
-        key = (shift.pharmacy_id,) if instant else (shift.pharmacy_id, shift.kind, shift.start_utc)
-        groups.setdefault(key, []).append((shift, source))
+    groups: dict[tuple, list[tuple[Shift, Source, bool]]] = {}
+    for shift, source, is_fallback in rows:
+        projected = shift.start_utc + BALEARES_FALLBACK_OFFSET if is_fallback else shift.start_utc
+        key = (shift.pharmacy_id,) if instant else (shift.pharmacy_id, shift.kind, projected)
+        groups.setdefault(key, []).append((shift, source, is_fallback))
 
     items = []
     for key, shift_tuples in groups.items():
         pharmacy, dist = nearby[key[0]]
-        best_shift, source = select_best_shift_for_pharmacy(pharmacy, shift_tuples)
-        items.append(_item(pharmacy, best_shift, source, dist))
+        is_fallback = all(row[2] for row in shift_tuples)
+        best_shift, source = select_best_shift_for_pharmacy(
+            pharmacy, [(s, src) for s, src, projected in shift_tuples if projected == is_fallback]
+        )
+        items.append(_item(pharmacy, best_shift, source, dist, is_fallback))
 
     if instant:
         items.sort(key=lambda x: (x["distancia_km"], x["turno"]["inicio"]))
@@ -497,14 +568,17 @@ def _query_guardias(
             mensaje = MSG_ANTERIOR if before_data else MSG_SIN_PUBLICAR
     if aviso:
         aviso += " Se muestran guardias de zonas cercanas." if items else " No hay guardias de zonas cercanas."
+    items = items[:limit]
+    if unlocated_fallback or any("respaldo_anio" in item["turno"] for item in items):
+        aviso = BALEARES_FALLBACK_NOTICE
     return {
         "cobertura": True,
         "mensaje": mensaje,
         "aviso": aviso,
         "farmacias_sin_coordenadas": unlocated,
-        "proximo_cambio": _next_change(db, nearby, start) if instant else None,
+        "proximo_cambio": _next_change(db, nearby, start, nearby_sources, fallback_window) if instant else None,
         "datos_hasta": to_madrid_iso(published_until) if published_until else None,
-        "guardias": items[:limit],
+        "guardias": items,
     }
 
 

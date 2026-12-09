@@ -45,7 +45,8 @@ String textoGuardia(Guardia g) {
   final f = g.farmacia;
   final t = g.turno;
   return [
-    'Farmacia de guardia: ${f.titular}',
+    if (t.respaldoAnio != null) avisoRespaldoBaleares,
+    t.respaldoAnio == null ? 'Farmacia de guardia: ${f.titular}' : 'Farmacia: ${f.titular}',
     [f.direccion, if (f.localidad != null) f.localidad!].join(', '),
     if (f.telefonoParaLlamar != null) 'Tel. ${f.telefonoParaLlamar}',
     '${etiquetaTipo(t.tipo)}: ${formatoHorario(t)}${t.horarioConfirmado ? '' : ' (horario orientativo)'}',
@@ -99,11 +100,16 @@ class GuardiaCard extends StatelessWidget {
                 Chip(
                   visualDensity: VisualDensity.compact,
                   avatar: Icon(
-                    activa ? Icons.check_circle : Icons.schedule,
+                    activa && t.respaldoAnio == null ? Icons.check_circle : Icons.schedule,
                     size: 18,
                   ),
                   label: Text('${etiquetaTipo(t.tipo)} · ${formatoHorario(t)}'),
                 ),
+                if (t.respaldoAnio != null)
+                  Chip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text('Respaldo ${t.respaldoAnio}'),
+                  ),
                 if (!t.horarioConfirmado && t.tipo != TipoTurno.diurna)
                   const Chip(
                     visualDensity: VisualDensity.compact,
