@@ -16019,6 +16019,26 @@
 "lon": -2.0793929,
 "precision": "portal"
 },
+"NA:F00018": {
+"consulta": "IDENA F00018",
+"cp": null,
+"direccion": "C/ Toluca, 19",
+"fuente": "idena",
+"lat": 42.3411471,
+"localidad": "Caparroso",
+"lon": -1.6492547,
+"precision": "portal"
+},
+"NA:F00019": {
+"consulta": "IDENA F00019",
+"cp": null,
+"direccion": "Pl de San Cosme y San Damián, 5",
+"fuente": "idena",
+"lat": 42.3779106,
+"localidad": "Andosilla",
+"lon": -1.9446012,
+"precision": "portal"
+},
 "NA:F00021": {
 "consulta": "IDENA F00021",
 "cp": null,
@@ -16489,6 +16509,16 @@
 "lon": -1.6446413,
 "precision": "portal"
 },
+"NA:F00176": {
+"consulta": "IDENA F00176",
+"cp": null,
+"direccion": "Avda Barañáin, 6 . Junto Col. S. Cernin. San Juan",
+"fuente": "idena",
+"lat": 42.8134759,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6566702,
+"precision": "portal"
+},
 "NA:F00185": {
 "consulta": "IDENA F00185",
 "cp": null,
@@ -16609,6 +16639,16 @@
 "lon": -1.5033954,
 "precision": "portal"
 },
+"NA:F00256": {
+"consulta": "IDENA F00256",
+"cp": null,
+"direccion": "C/ Fernando Urkia, 7",
+"fuente": "idena",
+"lat": 42.9153914,
+"localidad": "Arbizu",
+"lon": -2.0391616,
+"precision": "portal"
+},
 "NA:F00262": {
 "consulta": "IDENA F00262",
 "cp": null,
@@ -16727,6 +16767,16 @@
 "lat": 42.942337,
 "localidad": "Erro",
 "lon": -1.4499284,
+"precision": "portal"
+},
+"NA:F00291": {
+"consulta": "IDENA F00291",
+"cp": null,
+"direccion": "Ctra. Urbasa, 4",
+"fuente": "idena",
+"lat": 42.7105069,
+"localidad": "Larrión",
+"lon": -2.0723927,
 "precision": "portal"
 },
 "NA:F00294": {
@@ -17039,6 +17089,16 @@
 "lon": -2.0268546,
 "precision": "portal"
 },
+"NA:F00394": {
+"consulta": "IDENA F00394",
+"cp": null,
+"direccion": "Pl El Claustro, 2",
+"fuente": "idena",
+"lat": 42.6520092,
+"localidad": "Lumbier",
+"lon": -1.3079334,
+"precision": "portal"
+},
 "NA:F00396": {
 "consulta": "IDENA F00396",
 "cp": null,
@@ -17189,6 +17249,16 @@
 "lon": -1.2807153,
 "precision": "portal"
 },
+"NA:F00446": {
+"consulta": "IDENA F00446",
+"cp": null,
+"direccion": "Avda de la Paz, 4",
+"fuente": "idena",
+"lat": 42.3391738,
+"localidad": "Peralta / Azkoien",
+"lon": -1.8005867,
+"precision": "portal"
+},
 "NA:F00447": {
 "consulta": "IDENA F00447",
 "cp": null,
@@ -17297,6 +17367,16 @@
 "lat": 42.8952609,
 "localidad": "Altsasu / Alsasua",
 "lon": -2.1661775,
+"precision": "portal"
+},
+"NA:F00479": {
+"consulta": "IDENA F00479",
+"cp": null,
+"direccion": "C/ San Ignacio, 1",
+"fuente": "idena",
+"lat": 41.9799247,
+"localidad": "Buñuel",
+"lon": -1.4454776,
 "precision": "portal"
 },
 "NA:F00480": {
@@ -17669,6 +17749,16 @@
 "lon": -2.396984,
 "precision": "portal"
 },
+"NA:F00601": {
+"consulta": "IDENA F00601",
+"cp": null,
+"direccion": "Polig Fuente del Rey, 11 . Junto a Eroski",
+"fuente": "idena",
+"lat": 42.5334428,
+"localidad": "Tafalla",
+"lon": -1.6696903,
+"precision": "portal"
+},
 "NA:F00602": {
 "consulta": "IDENA F00602",
 "cp": null,
@@ -17829,6 +17919,16 @@
 "lon": -1.604075,
 "precision": "portal"
 },
+"NA:F00695": {
+"consulta": "IDENA F00695",
+"cp": null,
+"direccion": "C/ Carretera de Lodosa, 17",
+"fuente": "idena",
+"lat": 42.3828792,
+"localidad": "Sartaguda",
+"lon": -2.0580135,
+"precision": "portal"
+},
 "NA:F00715": {
 "consulta": "IDENA F00715",
 "cp": null,
@@ -17967,6 +18067,16 @@
 "lat": 42.8142928,
 "localidad": "Pamplona / Iruña",
 "lon": -1.6386867,
+"precision": "portal"
+},
+"NA:F00828": {
+"consulta": "CALLE Jose Alonso, 2 | Pamplona/Iruña, Pamplona/Iruña",
+"cp": null,
+"direccion": "C/ Jose Alonso, 2",
+"fuente": "cartociudad",
+"lat": 42.8151163,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6487597,
 "precision": "portal"
 },
 "NA:F00831": {
