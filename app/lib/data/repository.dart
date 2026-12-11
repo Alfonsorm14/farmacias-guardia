@@ -192,6 +192,7 @@ class ApiRepository implements GuardiasRepository {
           fin: DateTime.parse(t['fin'] as String).toUtc(),
           zona: t['zona'] as String,
           horarioConfirmado: t['horario_confirmado'] as bool? ?? true,
+          respaldoAnio: t['respaldo_anio'] as int?,
         ),
         distanciaKm: (g['distancia_km'] as num).toDouble(),
       );

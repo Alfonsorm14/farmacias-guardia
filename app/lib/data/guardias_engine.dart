@@ -3,7 +3,7 @@
 /// Reproduce las reglas de la API (/v1/guardias y /v1/guardias/dia):
 /// - "Sin datos oficiales para esta zona" si no hay farmacias con turnos en el radio.
 /// - "Sin datos oficiales para esta fecha" si las hay pero ninguna con turno.
-/// - Solo se publican turnos que la fuente asigna explícitamente (no se extrapola).
+/// - En enero y febrero de 2027, Baleares puede mostrar turnos de 2026 como respaldo señalizado.
 library;
 
 import 'dart:math' as math;
@@ -27,8 +27,9 @@ class TurnoIndexado {
   final int finMin;
   final TipoTurno tipo;
   final bool exacto;
+  final int? respaldoAnio;
 
-  const TurnoIndexado(this.farmacia, this.zona, this.inicioMin, this.finMin, this.tipo, this.exacto);
+  const TurnoIndexado(this.farmacia, this.zona, this.inicioMin, this.finMin, this.tipo, this.exacto, {this.respaldoAnio});
 }
 
 class GuardiasEngine {
@@ -49,6 +50,7 @@ class GuardiasEngine {
 
   /// Inicios de los turnos de cada zona, ordenados (minutos UTC).
   late final Map<int, List<int>> _iniciosPorZona;
+  final _fechasOficialesBaleares2027 = <int>{};
 
   /// Caja (latMin, lonMin, latMax, lonMax) de las fuentes de un solo municipio: solo respaldo si la
   /// instantánea no trae el polígono del término municipal.
@@ -59,6 +61,17 @@ class GuardiasEngine {
   /// Una zona con turnos a menos de 7 días de la fecha se considera publicada (cuadrantes de fines
   /// de semana o semanales). Igual que ZONE_GAP en backend/api.py.
   static const int _huecoZonaMin = 7 * 24 * 60;
+  static const _fuenteBaleares = 'IB-CAIB-2026';
+  static const _diaMin = Duration.minutesPerDay;
+  static const _desplazamientoRespaldoMin = 365 * _diaMin;
+  static final _inicioRespaldoMin = _minutos(inicioDiaMadrid(2027, 1, 1));
+  static final _finRespaldoMin = _minutos(inicioDiaMadrid(2027, 3, 1));
+
+  static int _minutos(DateTime d) => d.millisecondsSinceEpoch ~/ 60000;
+
+  // La ventana de enero-febrero tiene días de 24 horas en los dos años.
+  static int _inicioDiaRespaldo(int minuto) =>
+      minuto - (minuto - _inicioRespaldoMin) % _diaMin;
 
   GuardiasEngine({
     required this.farmacias,
@@ -82,6 +95,9 @@ class GuardiasEngine {
       (_turnosPorFarmacia[t.farmacia] ??= []).add(i);
       (_zonasPorFarmacia[t.farmacia] ??= {}).add(t.zona);
       final fid = farmacias[t.farmacia].fuente?.id ?? '';
+      if (fid == _fuenteBaleares && t.inicioMin >= _inicioRespaldoMin && t.inicioMin < _finRespaldoMin) {
+        _fechasOficialesBaleares2027.add(_inicioDiaRespaldo(t.inicioMin));
+      }
       final p = _periodoPorFuente[fid];
       _periodoPorFuente[fid] = p == null
           ? (t.inicioMin, t.finMin, t.inicioMin)
@@ -218,6 +234,7 @@ class GuardiasEngine {
         fin: DateTime.fromMillisecondsSinceEpoch(t.finMin * 60000, isUtc: true),
         zona: zonas[t.zona],
         horarioConfirmado: t.exacto,
+        respaldoAnio: t.respaldoAnio,
       );
 
   /// Guardias cuyo turno se solapa con [desde, hasta). Si desde == hasta, activas en ese instante.
@@ -240,8 +257,26 @@ class GuardiasEngine {
         guardias: [],
       );
     }
-    final ini = desde.toUtc().millisecondsSinceEpoch ~/ 60000;
-    final fin = (hasta ?? desde).toUtc().millisecondsSinceEpoch ~/ 60000;
+    final ini = _minutos(desde);
+    final fin = _minutos(hasta ?? desde);
+    final dia = _inicioDiaRespaldo(ini);
+    final hayBaleares = cercanas.keys.any((i) => farmacias[i].fuente?.id == _fuenteBaleares);
+    final admiteRespaldo = hayBaleares && dia >= _inicioRespaldoMin && dia < _finRespaldoMin &&
+        fin <= dia + _diaMin && !_fechasOficialesBaleares2027.contains(dia);
+    final primerDiaRespaldo = _fechasOficialesBaleares2027.contains(dia - _diaMin)
+        ? dia
+        : math.max(_inicioRespaldoMin, dia - _diaMin);
+    TurnoIndexado proyectar(TurnoIndexado t) {
+      if (!admiteRespaldo || farmacias[t.farmacia].fuente?.id != _fuenteBaleares ||
+          t.inicioMin < primerDiaRespaldo - _desplazamientoRespaldoMin ||
+          t.inicioMin >= dia + _diaMin - _desplazamientoRespaldoMin ||
+          t.finMin <= dia - _desplazamientoRespaldoMin) {
+        return t;
+      }
+      return TurnoIndexado(t.farmacia, t.zona, t.inicioMin + _desplazamientoRespaldoMin,
+          t.finMin + _desplazamientoRespaldoMin, t.tipo, t.exacto, respaldoAnio: 2026);
+    }
+
     bool solapa(TurnoIndexado t) => fin == ini ? (t.inicioMin <= ini && ini < t.finMin) : (t.inicioMin < fin && t.finMin > ini);
 
     final guardias = <Guardia>[];
@@ -255,11 +290,15 @@ class GuardiasEngine {
       // turno por farmacia; en un día, uno por (tipo, inicio). Se elige el cuadrante de su localidad.
       final grupos = <String, TurnoIndexado>{};
       for (final ti in _turnosPorFarmacia[idx]!) {
-        final t = turnos[ti];
+        final t = proyectar(turnos[ti]);
         if (!solapa(t) || !elegible(t)) continue;
         final clave = instante ? '' : '${t.tipo.index}|${t.inicioMin}';
         final previo = grupos[clave];
-        if (previo == null || _puntuacion(idx, t) < _puntuacion(idx, previo)) grupos[clave] = t;
+        if (previo == null ||
+            (t.respaldoAnio == null && previo.respaldoAnio != null) ||
+            (t.respaldoAnio == previo.respaldoAnio && _puntuacion(idx, t) < _puntuacion(idx, previo))) {
+          grupos[clave] = t;
+        }
       }
       for (final t in grupos.values) {
         guardias.add(Guardia(farmacia: farmacias[idx], turno: _turno(t), distanciaKm: d));
@@ -267,18 +306,26 @@ class GuardiasEngine {
     });
 
     final sinCoordenadas = <Farmacia>[];
+    var respaldoSinCoordenadas = false;
     for (var i = 0; i < farmacias.length; i++) {
       if (farmacias[i].tieneCoordenadas) continue;
       final ts = _turnosPorFarmacia[i];
       if (ts == null) continue;
-      if (ts.any((ti) => elegible(turnos[ti]) && solapa(turnos[ti]) && zonasCercanas.contains(turnos[ti].zona))) {
-        sinCoordenadas.add(farmacias[i]);
-      }
+      final activos = ts.map((ti) => proyectar(turnos[ti]))
+          .where((t) => elegible(t) && solapa(t) && zonasCercanas.contains(t.zona));
+      if (activos.isEmpty) continue;
+      sinCoordenadas.add(farmacias[i]);
+      respaldoSinCoordenadas = respaldoSinCoordenadas || activos.any((t) => t.respaldoAnio != null);
     }
 
     int? siguiente;
     if (instante) {
-      for (final t in turnos) {
+      final medianoche = dia + _diaMin;
+      if (hayBaleares && medianoche >= _inicioRespaldoMin && medianoche <= _finRespaldoMin) {
+        siguiente = medianoche;
+      }
+      for (final original in turnos) {
+        final t = proyectar(original);
         if (!elegible(t)) continue;
         final local = cercanas.containsKey(t.farmacia) ||
             (!farmacias[t.farmacia].tieneCoordenadas && zonasCercanas.contains(t.zona));
@@ -354,7 +401,9 @@ class GuardiasEngine {
       sinCoordenadas: sinCoordenadas,
       proximoCambio: siguiente == null ? null : DateTime.fromMillisecondsSinceEpoch(siguiente * 60000, isUtc: true),
       datosHasta: datosHasta,
-      aviso: aviso,
+      aviso: respaldoSinCoordenadas || guardias.any((g) => g.turno.respaldoAnio != null)
+          ? avisoRespaldoBaleares
+          : aviso,
     );
   }
 

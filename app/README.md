@@ -21,8 +21,10 @@ Si el GPS falla, la app vuelve al último lugar elegido a mano (guardado solo en
 Si la zona de la farmacia más cercana no tiene turnos publicados para la fecha (p. ej. agrupaciones de
 Murcia con solo el cuadrante de enero), la app lo avisa: lo que muestra son guardias de zonas vecinas.
 
-Reglas que respeta (docs/SPEC.md): solo turnos asignados explícitamente por la fuente; si no hay,
-"Sin datos oficiales para esta fecha". Las farmacias con ubicación aproximada (centro del núcleo)
+Si falta el cuadrante de Baleares para una fecha de enero o febrero de 2027, la app muestra el
+turno de la misma fecha de 2026 con un aviso para confirmarlo con la farmacia. Los PDF oficiales se
+procesan al añadirlos a `data/raw/baleares/2027/` y sustituyen el respaldo de cada fecha publicada.
+Las farmacias con ubicación aproximada (centro del núcleo)
 llevan la etiqueta "Ubicación aproximada"; las que no se han podido situar aparecen aparte.
 
 ## Desarrollo

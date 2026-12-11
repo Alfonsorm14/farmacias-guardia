@@ -1,4 +1,4 @@
-"""Parser de la fuente de Baleares (CAIB) para la campaña 2026.
+"""Parser de los cuadrantes anuales de Baleares (CAIB).
 
 Fuente: PDFs anuales, uno por zona, extraídos con `pdftotext -layout`
 (una página = un día de una zona).
@@ -18,9 +18,11 @@ from ingesta.common import TZ, normalize, pdf_bbox_pages, pdf_to_text
 from ingesta.model import DutyShift, ParseResult, Pharmacy, SourceInfo
 
 REGION = "04"
+# Identificador histórico: es la misma fuente para todas las campañas.
 SOURCE_ID = "IB-CAIB-2026"
 PUBLISHER = "Govern de les Illes Balears — Servei d'Ordenació Farmacèutica"
-URL = "https://www.caib.es/sites/ordenaciofarmaceutica/es/guardias_ano_2026/"
+PUBLISHER_URL = "https://www.caib.es/sites/ordenaciofarmaceutica/es/"
+URL = PUBLISHER_URL + "guardias_ano_2026/"
 LICENSE = "CC BY-SA (aviso legal caib.es)"
 
 _HEADER_PREFIX = "Servei Farmac"
@@ -451,12 +453,12 @@ def _parse_file(path: str, source: SourceInfo) -> ParseResult:
     return ParseResult(source, pharmacies, shifts, warnings)
 
 
-def parse_dir(path: str, retrieved_at: datetime | None = None) -> ParseResult:
+def parse_dir(path: str, retrieved_at: datetime | None = None, *, year: int = 2026) -> ParseResult:
     """Procesa todos los PDF de un directorio y devuelve el resultado combinado."""
     source = SourceInfo(
         source_id=SOURCE_ID,
         publisher=PUBLISHER,
-        url=URL,
+        url=URL if year == 2026 else PUBLISHER_URL,
         license=LICENSE,
         retrieved_at=retrieved_at or datetime.now(TZ),
     )
