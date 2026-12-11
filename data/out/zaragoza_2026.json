@@ -1191,6 +1191,19 @@
       ]
     },
     {
+      "id": "ZGZ:8821",
+      "region": "02",
+      "holder": "Laga Cuartero Laga Alcaine",
+      "address": "Vía Univérsitas, 19-",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976550655",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Delicias-Esquina a C/ Duquesa Villahermosa"
+      ]
+    },
+    {
       "id": "ZGZ:8822",
       "region": "02",
       "holder": "Lahoz Estrada, Laura María",
@@ -1801,6 +1814,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Avda. Cataluña"
+      ]
+    },
+    {
+      "id": "ZGZ:8906",
+      "region": "02",
+      "holder": "Osta Melero, Ana",
+      "address": "C/ Hernan Cortés, 34",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976225576",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Gran Vía"
       ]
     },
     {
@@ -5267,6 +5293,69 @@
       "end": "2026-12-11T09:15:00+01:00",
       "kind": "24h",
       "raw_label": "T-24 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8883",
+      "zone": "ZARAGOZA - Sector Arrabal-Junto Puente Piedra",
+      "start": "2026-12-11T09:15:00+01:00",
+      "end": "2026-12-12T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-25 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8972",
+      "zone": "ZARAGOZA - Sector Avda. Cataluña",
+      "start": "2026-12-11T09:15:00+01:00",
+      "end": "2026-12-12T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-25 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8801",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina C/ Biarritz-Urb. La Bombarda",
+      "start": "2026-12-11T09:15:00+01:00",
+      "end": "2026-12-12T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-25 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8821",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina a C/ Duquesa Villahermosa",
+      "start": "2026-12-11T09:15:00+01:00",
+      "end": "2026-12-12T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-25 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8860",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-11T09:15:00+01:00",
+      "end": "2026-12-12T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-25 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8906",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-11T09:15:00+01:00",
+      "end": "2026-12-12T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-25 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8945",
+      "zone": "ZARAGOZA - Sector San José-Junto a Sabeco Avda. San José",
+      "start": "2026-12-11T09:15:00+01:00",
+      "end": "2026-12-12T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-25 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     }
   ],

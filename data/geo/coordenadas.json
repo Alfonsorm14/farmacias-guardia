@@ -19009,6 +19009,16 @@
 "lon": -0.8952323,
 "precision": "portal"
 },
+"ZGZ:8821": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Vía Univérsitas, 19-",
+"fuente": "ayto_zaragoza",
+"lat": 41.6481115,
+"localidad": "Zaragoza",
+"lon": -0.9087204,
+"precision": "portal"
+},
 "ZGZ:8822": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19477,6 +19487,16 @@
 "lat": 41.6622991,
 "localidad": "Zaragoza",
 "lon": -0.8643451,
+"precision": "portal"
+},
+"ZGZ:8906": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Hernan Cortés, 34",
+"fuente": "ayto_zaragoza",
+"lat": 41.6475416,
+"localidad": "Zaragoza",
+"lon": -0.8909793,
 "precision": "portal"
 },
 "ZGZ:8907": {
