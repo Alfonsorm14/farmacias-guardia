@@ -19539,6 +19539,16 @@
 "lon": -0.8679528,
 "precision": "portal"
 },
+"ZGZ:8854": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Berlín, 9",
+"fuente": "ayto_zaragoza",
+"lat": 41.6622546,
+"localidad": "Zaragoza",
+"lon": -0.9032946,
+"precision": "portal"
+},
 "ZGZ:8855": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19597,6 +19607,16 @@
 "lat": 41.6383927,
 "localidad": "Zaragoza",
 "lon": -0.8783539,
+"precision": "portal"
+},
+"ZGZ:8862": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Castelar, 63-65",
+"fuente": "ayto_zaragoza",
+"lat": 41.6396235,
+"localidad": "Zaragoza",
+"lon": -0.8703906,
 "precision": "portal"
 },
 "ZGZ:8866": {
@@ -19677,6 +19697,16 @@
 "lat": 41.6605482,
 "localidad": "Zaragoza",
 "lon": -0.8742474,
+"precision": "portal"
+},
+"ZGZ:8879": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Pza. Azteca, S/N (Parque Hispanidad)",
+"fuente": "ayto_zaragoza",
+"lat": 41.6442127,
+"localidad": "Zaragoza",
+"lon": -0.9172184,
 "precision": "portal"
 },
 "ZGZ:8880": {
@@ -20079,6 +20109,16 @@
 "lon": -0.8703968,
 "precision": "portal"
 },
+"ZGZ:8943": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ La Amistad, 13",
+"fuente": "ayto_zaragoza",
+"lat": 41.6470643,
+"localidad": "Zaragoza",
+"lon": -0.85862,
+"precision": "portal"
+},
 "ZGZ:8944": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -20199,6 +20239,16 @@
 "lon": -0.8235544,
 "precision": "portal"
 },
+"ZGZ:8966": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Santa Ana, 26 (Bº Monzalbarba)",
+"fuente": "ayto_zaragoza",
+"lat": 41.7021563,
+"localidad": "Zaragoza",
+"lon": -0.969265,
+"precision": "portal"
+},
 "ZGZ:8967": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -20207,6 +20257,16 @@
 "lat": 41.666861,
 "localidad": "Zaragoza",
 "lon": -0.8314729,
+"precision": "portal"
+},
+"ZGZ:8968": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Doctor Palomar, 10 (Bº San Juan de Mozarrifar)",
+"fuente": "ayto_zaragoza",
+"lat": 41.7170452,
+"localidad": "Zaragoza",
+"lon": -0.8419696,
 "precision": "portal"
 },
 "ZGZ:8970": {

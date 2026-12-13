@@ -1880,6 +1880,19 @@
       ]
     },
     {
+      "id": "ZGZ:8854",
+      "region": "02",
+      "holder": "Molina Castro Molina Golbano",
+      "address": "C/ Berlín, 9",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976435312",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Almozara"
+      ]
+    },
+    {
       "id": "ZGZ:8855",
       "region": "02",
       "holder": "Molina Gaudo, Rosario",
@@ -1953,6 +1966,19 @@
       "locality": "Zaragoza",
       "postal_code": null,
       "phone": "976411036",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector San José"
+      ]
+    },
+    {
+      "id": "ZGZ:8862",
+      "region": "02",
+      "holder": "Mazon Sanchez, Ignacio",
+      "address": "C/ Castelar, 63-65",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976414686",
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector San José"
@@ -2060,6 +2086,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Arrabal-Entrada Plaza San Gregorio"
+      ]
+    },
+    {
+      "id": "ZGZ:8879",
+      "region": "02",
+      "holder": "Pérez Álvarez Pérez - Ezquerra Pérez",
+      "address": "Pza. Azteca, S/N (Parque Hispanidad)",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976318689",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Delicias-Entrada por antiguas piscinas Stadium Delicias"
       ]
     },
     {
@@ -2584,6 +2623,19 @@
       ]
     },
     {
+      "id": "ZGZ:8943",
+      "region": "02",
+      "holder": "Sanchez Robles, Carmen",
+      "address": "C/ La Amistad, 13",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976598406",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Las Fuentes- Esquina C/ Fray Luis Urbano"
+      ]
+    },
+    {
       "id": "ZGZ:8944",
       "region": "02",
       "holder": "Velasco Montes, Susana",
@@ -2740,6 +2792,19 @@
       ]
     },
     {
+      "id": "ZGZ:8966",
+      "region": "02",
+      "holder": "Clavería Esponera, Mercedes",
+      "address": "C/ Santa Ana, 26 (Bº Monzalbarba)",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976771937",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Delicias"
+      ]
+    },
+    {
       "id": "ZGZ:8967",
       "region": "02",
       "holder": "Polo Campos, Alejandra",
@@ -2750,6 +2815,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Avda. Cataluña"
+      ]
+    },
+    {
+      "id": "ZGZ:8968",
+      "region": "02",
+      "holder": "Azcoiti Purroy, María",
+      "address": "C/ Doctor Palomar, 10 (Bº San Juan de Mozarrifar)",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976150456",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Actur"
       ]
     },
     {
@@ -6634,6 +6712,132 @@
       "kind": "24h",
       "raw_label": "T-26 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8968",
+      "zone": "ZARAGOZA - Sector Actur",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-13T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "28-B Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8854",
+      "zone": "ZARAGOZA - Sector Almozara",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-14T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-27 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8684",
+      "zone": "ZARAGOZA - Sector Arrabal- Zalfonada, junto a Parque Central Bomberos",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-14T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-27 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8890",
+      "zone": "ZARAGOZA - Sector Centro",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-13T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "28-B Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8918",
+      "zone": "ZARAGOZA - Sector Centro-Esquina C/ Asalto, al lado del Parque Bruil",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-14T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-27 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8730",
+      "zone": "ZARAGOZA - Sector Centro-Esquina Cinco de Marzo",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-13T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "28-B Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8966",
+      "zone": "ZARAGOZA - Sector Delicias",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-14T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-27 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8879",
+      "zone": "ZARAGOZA - Sector Delicias-Entrada por antiguas piscinas Stadium Delicias",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-14T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-27 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8801",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina C/ Biarritz-Urb. La Bombarda",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-14T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-27 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8859",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina a C/ Bolivia",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-13T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "28-B Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8812",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-13T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "28-B Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8860",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-14T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-27 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8943",
+      "zone": "ZARAGOZA - Sector Las Fuentes- Esquina C/ Fray Luis Urbano",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-13T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "28-B Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8862",
+      "zone": "ZARAGOZA - Sector San José",
+      "start": "2026-12-13T09:15:00+01:00",
+      "end": "2026-12-13T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "28-B Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
     }
   ],
   "warnings": [
@@ -6889,66 +7093,6 @@
     "farmacias_guardia_20261212.json: HORARIO_NO_RECONOCIDO ZGZ:8900: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
     "farmacias_guardia_20261212.json: HORARIO_NO_RECONOCIDO ZGZ:8764: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
     "farmacias_guardia_20261212.json: HORARIO_NO_RECONOCIDO ZGZ:29392: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261212.json: HORARIO_NO_RECONOCIDO ZGZ:8833: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8666: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8676: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8684: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8682: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8795: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8767: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8860: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8868: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8869: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:20447: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:20446: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:20530: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8686: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8691: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8695: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8696: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8700: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8701: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8702: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8716: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8717: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8722: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8724: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8735: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8736: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8740: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8752: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8754: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8779: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8783: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8792: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8794: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8796: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8803: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8813: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8819: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8830: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8855: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8858: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8874: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8887: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8967: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8902: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8903: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8919: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8930: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8938: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8944: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8946: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8950: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8953: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8956: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8768: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:20738: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:28139: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8742: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8900: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8764: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:29392: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
-    "farmacias_guardia_20261213.json: HORARIO_NO_RECONOCIDO ZGZ:8833: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:"
+    "farmacias_guardia_20261212.json: HORARIO_NO_RECONOCIDO ZGZ:8833: Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:"
   ]
 }

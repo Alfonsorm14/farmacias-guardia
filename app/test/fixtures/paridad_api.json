@@ -5029,7 +5029,7 @@
   "fecha": "2026-10-25",
   "cobertura": true,
   "mensaje": null,
-  "aviso": false,
+  "aviso": true,
   "farmacias": [
    "ZGZ:28138",
    "ZGZ:8674",
@@ -5137,7 +5137,7 @@
   "instante": "2026-10-25T02:30:00+01:00",
   "cobertura": true,
   "mensaje": null,
-  "aviso": false,
+  "aviso": true,
   "farmacias": [
    "ZGZ:8694",
    "ZGZ:8769",
