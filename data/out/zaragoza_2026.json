@@ -6838,6 +6838,69 @@
       "kind": "diurna",
       "raw_label": "28-B Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
       "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8968",
+      "zone": "ZARAGOZA - Sector Actur",
+      "start": "2026-12-14T09:15:00+01:00",
+      "end": "2026-12-15T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-28 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8804",
+      "zone": "ZARAGOZA - Sector Centro-C/ Alfonso I-Frente Plaza Sas",
+      "start": "2026-12-14T09:15:00+01:00",
+      "end": "2026-12-15T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-28 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8801",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina C/ Biarritz-Urb. La Bombarda",
+      "start": "2026-12-14T09:15:00+01:00",
+      "end": "2026-12-15T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-28 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8860",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-14T09:15:00+01:00",
+      "end": "2026-12-15T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-28 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8943",
+      "zone": "ZARAGOZA - Sector Las Fuentes- Esquina C/ Fray Luis Urbano",
+      "start": "2026-12-14T09:15:00+01:00",
+      "end": "2026-12-15T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-28 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8845",
+      "zone": "ZARAGOZA - Sector Romareda-Frente Romareda, entre Hosp. Miguel Servet y 3er Cinturón",
+      "start": "2026-12-14T09:15:00+01:00",
+      "end": "2026-12-15T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-28 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8862",
+      "zone": "ZARAGOZA - Sector San José",
+      "start": "2026-12-14T09:15:00+01:00",
+      "end": "2026-12-15T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-28 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
     }
   ],
   "warnings": [
