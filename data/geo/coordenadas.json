@@ -18399,6 +18399,16 @@
 "lon": -0.8770683,
 "precision": "portal"
 },
+"ZGZ:8687": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Doctor Iranzo, 82",
+"fuente": "ayto_zaragoza",
+"lat": 41.6491694,
+"localidad": "Zaragoza",
+"lon": -0.8634781,
+"precision": "portal"
+},
 "ZGZ:8688": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -18697,6 +18707,16 @@
 "lat": 41.6588676,
 "localidad": "Zaragoza",
 "lon": -0.8657421,
+"precision": "portal"
+},
+"ZGZ:8729": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ San Vicente de Paúl, 43",
+"fuente": "ayto_zaragoza",
+"lat": 41.6545,
+"localidad": "Zaragoza",
+"lon": -0.8740761,
 "precision": "portal"
 },
 "ZGZ:8730": {
@@ -19917,6 +19937,16 @@
 "lat": 41.6575544,
 "localidad": "Zaragoza",
 "lon": -0.8933685,
+"precision": "portal"
+},
+"ZGZ:8911": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Salamanca, 15",
+"fuente": "ayto_zaragoza",
+"lat": 41.6488063,
+"localidad": "Zaragoza",
+"lon": -0.896024,
 "precision": "portal"
 },
 "ZGZ:8912": {
