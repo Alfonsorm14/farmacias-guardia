@@ -16159,6 +16159,16 @@
 "lon": -2.0651171,
 "precision": "portal"
 },
+"NA:F00042": {
+"consulta": "IDENA F00042",
+"cp": null,
+"direccion": "Pl Donantes de Sangre, 1",
+"fuente": "idena",
+"lat": 42.2770786,
+"localidad": "Villafranca",
+"lon": -1.7451553,
+"precision": "portal"
+},
 "NA:F00048": {
 "consulta": "IDENA F00048",
 "cp": null,
@@ -16252,7 +16262,7 @@
 "NA:F00076": {
 "consulta": "IDENA F00076",
 "cp": null,
-"direccion": "Pl Coso, 4",
+"direccion": "Pl del Coso, 4",
 "fuente": "idena",
 "lat": 42.568834,
 "localidad": "Los Arcos",
@@ -16267,6 +16277,16 @@
 "lat": 42.030251,
 "localidad": "Murchante",
 "lon": -1.6557611,
+"precision": "portal"
+},
+"NA:F00079": {
+"consulta": "IDENA F00079",
+"cp": null,
+"direccion": "Pº Fray Vicente Bernedo, 24",
+"fuente": "idena",
+"lat": 42.67083,
+"localidad": "Puente la Reina / Gares",
+"lon": -1.8165006,
 "precision": "portal"
 },
 "NA:F00082": {
@@ -16609,6 +16629,16 @@
 "lon": -2.1893826,
 "precision": "portal"
 },
+"NA:F00247": {
+"consulta": "IDENA F00247",
+"cp": null,
+"direccion": "C/ Bentalde, 2",
+"fuente": "idena",
+"lat": 42.8904951,
+"localidad": "Urdiain",
+"lon": -2.1355511,
+"precision": "portal"
+},
 "NA:F00249": {
 "consulta": "IDENA F00249",
 "cp": null,
@@ -16829,6 +16859,16 @@
 "lon": -1.8054341,
 "precision": "portal"
 },
+"NA:F00302": {
+"consulta": "IDENA F00302",
+"cp": null,
+"direccion": "C/ Real, 12",
+"fuente": "idena",
+"lat": 42.5602712,
+"localidad": "Bargota",
+"lon": -2.3118306,
+"precision": "portal"
+},
 "NA:F00303": {
 "consulta": "IDENA F00303",
 "cp": null,
@@ -16899,6 +16939,16 @@
 "lon": -1.9946771,
 "precision": "portal"
 },
+"NA:F00337": {
+"consulta": "IDENA F00337",
+"cp": null,
+"direccion": "C/ Parque de los Olmos, 8",
+"fuente": "idena",
+"lat": 42.7834862,
+"localidad": "Zizur Mayor / Zizur Nagusia",
+"lon": -1.6883107,
+"precision": "portal"
+},
 "NA:F00347": {
 "consulta": "IDENA F00347",
 "cp": null,
@@ -16947,6 +16997,16 @@
 "lat": 42.8941501,
 "localidad": "Altsasu / Alsasua",
 "lon": -2.1719366,
+"precision": "portal"
+},
+"NA:F00369": {
+"consulta": "IDENA F00369",
+"cp": null,
+"direccion": "C/ Victoria, 25",
+"fuente": "idena",
+"lat": 42.001864,
+"localidad": "Cascante",
+"lon": -1.6799167,
 "precision": "portal"
 },
 "NA:F00370": {
@@ -17479,6 +17539,16 @@
 "lon": -2.0374175,
 "precision": "portal"
 },
+"NA:F00506": {
+"consulta": "IDENA F00506",
+"cp": null,
+"direccion": "C/ Bittiria, 6",
+"fuente": "idena",
+"lat": 43.2469017,
+"localidad": "Lesaka",
+"lon": -1.705385,
+"precision": "portal"
+},
 "NA:F00516": {
 "consulta": "IDENA F00516",
 "cp": null,
@@ -17517,6 +17587,16 @@
 "lat": 42.6689592,
 "localidad": "Estella-Lizarra",
 "lon": -2.0304215,
+"precision": "portal"
+},
+"NA:F00525": {
+"consulta": "IDENA F00525",
+"cp": null,
+"direccion": "Avda de la Ribera, 30",
+"fuente": "idena",
+"lat": 42.4219819,
+"localidad": "Lodosa",
+"lon": -2.0778248,
 "precision": "portal"
 },
 "NA:F00530": {
@@ -17577,6 +17657,16 @@
 "lat": 42.0524352,
 "localidad": "Tudela",
 "lon": -1.5979413,
+"precision": "portal"
+},
+"NA:F00541": {
+"consulta": "IDENA F00541",
+"cp": null,
+"direccion": "Ctra. Estella, 77",
+"fuente": "idena",
+"lat": 42.337525,
+"localidad": "San Adrián",
+"lon": -1.9355172,
 "precision": "portal"
 },
 "NA:F00542": {
@@ -17739,6 +17829,16 @@
 "lon": -2.1984344,
 "precision": "portal"
 },
+"NA:F00581": {
+"consulta": "IDENA F00581",
+"cp": null,
+"direccion": "C/ La Cruz, 24",
+"fuente": "idena",
+"lat": 42.5889723,
+"localidad": "Artajona",
+"lon": -1.7613542,
+"precision": "portal"
+},
 "NA:F00585": {
 "consulta": "IDENA F00585",
 "cp": null,
@@ -17767,6 +17867,16 @@
 "lat": 41.9991076,
 "localidad": "Ribaforada",
 "lon": -1.5134105,
+"precision": "portal"
+},
+"NA:F00614": {
+"consulta": "IDENA F00614",
+"cp": null,
+"direccion": "C/ Tajadas, 24 A",
+"fuente": "idena",
+"lat": 42.115765,
+"localidad": "Corella",
+"lon": -1.7865918,
 "precision": "portal"
 },
 "NA:F00617": {
@@ -18059,6 +18169,16 @@
 "lon": -1.6025213,
 "precision": "portal"
 },
+"NA:F00819": {
+"consulta": "PLAZA San Andres, 1 | Igúzquiza, Igúzquiza",
+"cp": null,
+"direccion": "Pl San Andres, 1",
+"fuente": "cartociudad",
+"lat": 42.6460466,
+"localidad": "Igúzquiza",
+"lon": -2.0847758,
+"precision": "portal"
+},
 "NA:F00822": {
 "consulta": "CALLE Leyre, 5 | Pamplona/Iruña, Pamplona/Iruña",
 "cp": null,
@@ -18068,6 +18188,16 @@
 "localidad": "Pamplona / Iruña",
 "lon": -1.6386867,
 "precision": "portal"
+},
+"NA:F00826": {
+"consulta": "Pº Ugaldeta, 22 | Pamplona/Iruña, Pamplona/Iruña",
+"cp": null,
+"direccion": "Pº Ugaldeta, 22 Calle Pablo Antoñana",
+"fuente": "nucleus_centroid",
+"lat": 42.8139715,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6510163,
+"precision": "localidad"
 },
 "NA:F00828": {
 "consulta": "CALLE Jose Alonso, 2 | Pamplona/Iruña, Pamplona/Iruña",
@@ -18157,6 +18287,16 @@
 "lat": 41.6699115,
 "localidad": "Zaragoza",
 "lon": -0.8872219,
+"precision": "portal"
+},
+"ZGZ:20450": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Antonio Saura, 10",
+"fuente": "ayto_zaragoza",
+"lat": 41.6744223,
+"localidad": "Zaragoza",
+"lon": -0.8883186,
 "precision": "portal"
 },
 "ZGZ:20451": {
@@ -19637,6 +19777,16 @@
 "lat": 41.6396235,
 "localidad": "Zaragoza",
 "lon": -0.8703906,
+"precision": "portal"
+},
+"ZGZ:8865": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Balbino Orensanz, 17",
+"fuente": "ayto_zaragoza",
+"lat": 41.658231,
+"localidad": "Zaragoza",
+"lon": -0.8585988,
 "precision": "portal"
 },
 "ZGZ:8866": {

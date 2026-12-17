@@ -4,7 +4,7 @@
     "publisher": "Ayuntamiento de Zaragoza — Servicio de datos de farmacias de guardia",
     "url": "https://www.zaragoza.es/sede/servicio/farmacia/",
     "license": "Condiciones generales de reutilización del Ayuntamiento de Zaragoza (citar la fuente)",
-    "retrieved_at": "2026-12-16T00:00:00+01:00"
+    "retrieved_at": "2026-12-17T00:00:00+01:00"
   },
   "pharmacies": [
     {
@@ -83,6 +83,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Actur"
+      ]
+    },
+    {
+      "id": "ZGZ:20450",
+      "region": "02",
+      "holder": "Romay Martínez, José Antonio",
+      "address": "C/ Antonio Saura, 10",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976513838",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Actur-otro acceso por J.García Condoy,16"
       ]
     },
     {
@@ -2008,6 +2021,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector San José"
+      ]
+    },
+    {
+      "id": "ZGZ:8865",
+      "region": "02",
+      "holder": "Navarro Cubells, Francisco",
+      "address": "C/ Balbino Orensanz, 17",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976391672",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Avda. Cataluña- Parque de Oriente"
       ]
     },
     {
@@ -7002,6 +7028,69 @@
       "end": "2026-12-17T09:15:00+01:00",
       "kind": "24h",
       "raw_label": "T-30 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:20450",
+      "zone": "ZARAGOZA - Sector Actur-otro acceso por J.García Condoy,16",
+      "start": "2026-12-17T09:15:00+01:00",
+      "end": "2026-12-18T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-31 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8865",
+      "zone": "ZARAGOZA - Sector Avda. Cataluña- Parque de Oriente",
+      "start": "2026-12-17T09:15:00+01:00",
+      "end": "2026-12-18T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-31 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8856",
+      "zone": "ZARAGOZA - Sector Centro-Frente Iglesia San Pablo",
+      "start": "2026-12-17T09:15:00+01:00",
+      "end": "2026-12-18T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-31 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8853",
+      "zone": "ZARAGOZA - Sector Centro-Junto Residencial Parque Bruil",
+      "start": "2026-12-17T09:15:00+01:00",
+      "end": "2026-12-18T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-31 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8893",
+      "zone": "ZARAGOZA - Sector Delicias-Entre Duquesa Villahermosa y Gómez Laguna",
+      "start": "2026-12-17T09:15:00+01:00",
+      "end": "2026-12-18T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-31 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8860",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-17T09:15:00+01:00",
+      "end": "2026-12-18T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-31 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8708",
+      "zone": "ZARAGOZA - Sector San José-Frente a Centro Especialidades San José",
+      "start": "2026-12-17T09:15:00+01:00",
+      "end": "2026-12-18T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-31 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     }
   ],
