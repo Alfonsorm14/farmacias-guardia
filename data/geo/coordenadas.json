@@ -19439,6 +19439,16 @@
 "lon": -0.8832283,
 "precision": "portal"
 },
+"ZGZ:8817": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Pza. Nuestra Señora de las Nieves, 7",
+"fuente": "ayto_zaragoza",
+"lat": 41.6262956,
+"localidad": "Zaragoza",
+"lon": -0.9117457,
+"precision": "portal"
+},
 "ZGZ:8818": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
