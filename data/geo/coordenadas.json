@@ -18229,6 +18229,16 @@
 "lon": -0.9221594,
 "precision": "portal"
 },
+"ZGZ:20443": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Desayuno con Diamantes, 23",
+"fuente": "ayto_zaragoza",
+"lat": 41.6203796,
+"localidad": "Zaragoza",
+"lon": -0.9314425,
+"precision": "portal"
+},
 "ZGZ:20444": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -18319,6 +18329,16 @@
 "lon": -0.8705287,
 "precision": "portal"
 },
+"ZGZ:20737": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Calle Pablo Ruiz Picasso, 6",
+"fuente": "ayto_zaragoza",
+"lat": 41.6734852,
+"localidad": "Zaragoza",
+"lon": -0.8846867,
+"precision": "portal"
+},
 "ZGZ:20738": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -18327,6 +18347,16 @@
 "lat": 41.6403291,
 "localidad": "Zaragoza",
 "lon": -0.9081059,
+"precision": "portal"
+},
+"ZGZ:27747": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Osa Mayor 14",
+"fuente": "ayto_zaragoza",
+"lat": 41.6384527,
+"localidad": "Zaragoza",
+"lon": -0.9327854,
 "precision": "portal"
 },
 "ZGZ:28138": {
@@ -18509,6 +18539,16 @@
 "lon": -0.8760813,
 "precision": "portal"
 },
+"ZGZ:8683": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Santa Joaquina de Vedruna, 34",
+"fuente": "ayto_zaragoza",
+"lat": 41.6446231,
+"localidad": "Zaragoza",
+"lon": -0.880764,
+"precision": "portal"
+},
 "ZGZ:8684": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -18689,6 +18729,26 @@
 "lon": -0.8836099,
 "precision": "portal"
 },
+"ZGZ:8706": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Roger de Flor, 1-",
+"fuente": "ayto_zaragoza",
+"lat": 41.6502032,
+"localidad": "Zaragoza",
+"lon": -0.9171436,
+"precision": "portal"
+},
+"ZGZ:8707": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Reina Fabiola, 2",
+"fuente": "ayto_zaragoza",
+"lat": 41.6461019,
+"localidad": "Zaragoza",
+"lon": -0.8727747,
+"precision": "portal"
+},
 "ZGZ:8708": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -18727,6 +18787,16 @@
 "lat": 41.6450611,
 "localidad": "Zaragoza",
 "lon": -0.8594761,
+"precision": "portal"
+},
+"ZGZ:8712": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Calle La Luz, 7",
+"fuente": "ayto_zaragoza",
+"lat": 41.6384749,
+"localidad": "Zaragoza",
+"lon": -0.889533,
 "precision": "portal"
 },
 "ZGZ:8713": {
@@ -18989,6 +19059,16 @@
 "lon": -0.9012285,
 "precision": "portal"
 },
+"ZGZ:8748": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. de la Almozara, 49",
+"fuente": "ayto_zaragoza",
+"lat": 41.6626367,
+"localidad": "Zaragoza",
+"lon": -0.8977586,
+"precision": "portal"
+},
 "ZGZ:8749": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19067,6 +19147,16 @@
 "lat": 41.6416458,
 "localidad": "Zaragoza",
 "lon": -0.8939526,
+"precision": "portal"
+},
+"ZGZ:8759": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Pº Fernando El Católico, 40",
+"fuente": "ayto_zaragoza",
+"lat": 41.6402397,
+"localidad": "Zaragoza",
+"lon": -0.8958621,
 "precision": "portal"
 },
 "ZGZ:8760": {
@@ -19169,6 +19259,26 @@
 "lon": -0.8843494,
 "precision": "portal"
 },
+"ZGZ:8777": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Monasterio de Siresa, 17",
+"fuente": "ayto_zaragoza",
+"lat": 41.6474042,
+"localidad": "Zaragoza",
+"lon": -0.8636159,
+"precision": "portal"
+},
+"ZGZ:8778": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Mosén José Bosqued, 4-",
+"fuente": "ayto_zaragoza",
+"lat": 41.6488677,
+"localidad": "Zaragoza",
+"lon": -0.9209975,
+"precision": "portal"
+},
 "ZGZ:8779": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19259,6 +19369,16 @@
 "lon": -0.8826587,
 "precision": "portal"
 },
+"ZGZ:8793": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Baltasar Gracián, 8",
+"fuente": "ayto_zaragoza",
+"lat": 41.6436667,
+"localidad": "Zaragoza",
+"lon": -0.8936017,
+"precision": "portal"
+},
 "ZGZ:8794": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19339,6 +19459,16 @@
 "lon": -0.9204479,
 "precision": "portal"
 },
+"ZGZ:8802": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. Puente del Pilar 31, local 6",
+"fuente": "ayto_zaragoza",
+"lat": 41.6595536,
+"localidad": "Zaragoza",
+"lon": -0.8684098,
+"precision": "portal"
+},
 "ZGZ:8803": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19377,6 +19507,26 @@
 "lat": 41.6521605,
 "localidad": "Zaragoza",
 "lon": -0.9333098,
+"precision": "portal"
+},
+"ZGZ:8807": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avenida Alcalde Sainz de Varanda nº 26",
+"fuente": "ayto_zaragoza",
+"lat": 41.6379884,
+"localidad": "Zaragoza",
+"lon": -0.9126318,
+"precision": "portal"
+},
+"ZGZ:8809": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Principado de Morea, 4-",
+"fuente": "ayto_zaragoza",
+"lat": 41.6373505,
+"localidad": "Zaragoza",
+"lon": -0.8663276,
 "precision": "portal"
 },
 "ZGZ:8810": {
@@ -19427,6 +19577,16 @@
 "lat": 41.6542758,
 "localidad": "Zaragoza",
 "lon": -0.8979829,
+"precision": "portal"
+},
+"ZGZ:8815": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. de Madrid, 101",
+"fuente": "ayto_zaragoza",
+"lat": 41.6543929,
+"localidad": "Zaragoza",
+"lon": -0.9004027,
 "precision": "portal"
 },
 "ZGZ:8816": {
@@ -19549,6 +19709,16 @@
 "lon": -0.8649076,
 "precision": "portal"
 },
+"ZGZ:8828": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. Puerta de Sancho, 16",
+"fuente": "ayto_zaragoza",
+"lat": 41.6604367,
+"localidad": "Zaragoza",
+"lon": -0.9020082,
+"precision": "portal"
+},
 "ZGZ:8830": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19589,6 +19759,16 @@
 "lon": -0.9176232,
 "precision": "portal"
 },
+"ZGZ:8834": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Asalto, 53",
+"fuente": "ayto_zaragoza",
+"lat": 41.6491875,
+"localidad": "Zaragoza",
+"lon": -0.8729059,
+"precision": "portal"
+},
 "ZGZ:8835": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19607,6 +19787,16 @@
 "lat": 41.6443039,
 "localidad": "Zaragoza",
 "lon": -0.8913511,
+"precision": "portal"
+},
+"ZGZ:8837": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Hernán Cortés, 17-19",
+"fuente": "ayto_zaragoza",
+"lat": 41.6483678,
+"localidad": "Zaragoza",
+"lon": -0.8895407,
 "precision": "portal"
 },
 "ZGZ:8838": {
@@ -19647,6 +19837,16 @@
 "lat": 41.6531548,
 "localidad": "Zaragoza",
 "lon": -0.8752463,
+"precision": "portal"
+},
+"ZGZ:8843": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Ramón Salanova, 2",
+"fuente": "ayto_zaragoza",
+"lat": 41.6459868,
+"localidad": "Zaragoza",
+"lon": -0.9127817,
 "precision": "portal"
 },
 "ZGZ:8845": {
@@ -19699,6 +19899,16 @@
 "lon": -0.8895646,
 "precision": "portal"
 },
+"ZGZ:8851": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Embarcadero, 32",
+"fuente": "ayto_zaragoza",
+"lat": 41.6303353,
+"localidad": "Zaragoza",
+"lon": -0.9091467,
+"precision": "portal"
+},
 "ZGZ:8853": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19737,6 +19947,16 @@
 "lat": 41.6558512,
 "localidad": "Zaragoza",
 "lon": -0.8862656,
+"precision": "portal"
+},
+"ZGZ:8857": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Isla de Ibiza, 1",
+"fuente": "ayto_zaragoza",
+"lat": 41.6638473,
+"localidad": "Zaragoza",
+"lon": -0.8563561,
 "precision": "portal"
 },
 "ZGZ:8858": {
@@ -19787,6 +20007,16 @@
 "lat": 41.6396235,
 "localidad": "Zaragoza",
 "lon": -0.8703906,
+"precision": "portal"
+},
+"ZGZ:8863": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Juan II de Aragón, 5",
+"fuente": "ayto_zaragoza",
+"lat": 41.6347862,
+"localidad": "Zaragoza",
+"lon": -0.9038923,
 "precision": "portal"
 },
 "ZGZ:8865": {
@@ -19869,6 +20099,16 @@
 "lon": -0.8790885,
 "precision": "portal"
 },
+"ZGZ:8876": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Margarita Xirgu, 10",
+"fuente": "ayto_zaragoza",
+"lat": 41.6783275,
+"localidad": "Zaragoza",
+"lon": -0.8917784,
+"precision": "portal"
+},
 "ZGZ:8878": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19919,6 +20159,16 @@
 "lon": -0.8745682,
 "precision": "portal"
 },
+"ZGZ:8884": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Biarritz, 3",
+"fuente": "ayto_zaragoza",
+"lat": 41.6579828,
+"localidad": "Zaragoza",
+"lon": -0.9198052,
+"precision": "portal"
+},
 "ZGZ:8885": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19937,6 +20187,26 @@
 "lat": 41.6531382,
 "localidad": "Zaragoza",
 "lon": -0.8786049,
+"precision": "portal"
+},
+"ZGZ:8888": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Tarragona, 35",
+"fuente": "ayto_zaragoza",
+"lat": 41.6484545,
+"localidad": "Zaragoza",
+"lon": -0.8977999,
+"precision": "portal"
+},
+"ZGZ:8889": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Santa Gema, 53",
+"fuente": "ayto_zaragoza",
+"lat": 41.632507,
+"localidad": "Zaragoza",
+"lon": -0.878457,
 "precision": "portal"
 },
 "ZGZ:8890": {
@@ -20037,6 +20307,16 @@
 "lat": 41.6615195,
 "localidad": "Zaragoza",
 "lon": -0.906177,
+"precision": "portal"
+},
+"ZGZ:8901": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Coso, 125",
+"fuente": "ayto_zaragoza",
+"lat": 41.6514274,
+"localidad": "Zaragoza",
+"lon": -0.8744249,
 "precision": "portal"
 },
 "ZGZ:8902": {
@@ -20159,6 +20439,16 @@
 "lon": -0.8803305,
 "precision": "portal"
 },
+"ZGZ:8920": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Miguel de Cervantes, 3",
+"fuente": "ayto_zaragoza",
+"lat": 41.643972,
+"localidad": "Zaragoza",
+"lon": -0.8869966,
+"precision": "portal"
+},
 "ZGZ:8921": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -20179,6 +20469,16 @@
 "lon": -0.8810695,
 "precision": "portal"
 },
+"ZGZ:8923": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Granada, 25",
+"fuente": "ayto_zaragoza",
+"lat": 41.6295955,
+"localidad": "Zaragoza",
+"lon": -0.888758,
+"precision": "portal"
+},
 "ZGZ:8924": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -20197,6 +20497,16 @@
 "lat": 41.6464651,
 "localidad": "Zaragoza",
 "lon": -0.8832791,
+"precision": "portal"
+},
+"ZGZ:8926": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. San Juan de la Peña, 121",
+"fuente": "ayto_zaragoza",
+"lat": 41.6697773,
+"localidad": "Zaragoza",
+"lon": -0.8716083,
 "precision": "portal"
 },
 "ZGZ:8928": {
@@ -20267,6 +20577,16 @@
 "lat": 41.6614634,
 "localidad": "Zaragoza",
 "lon": -0.8591508,
+"precision": "portal"
+},
+"ZGZ:8939": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. Alcalde Gómez Laguna, 28",
+"fuente": "ayto_zaragoza",
+"lat": 41.6412105,
+"localidad": "Zaragoza",
+"lon": -0.9125178,
 "precision": "portal"
 },
 "ZGZ:8940": {
