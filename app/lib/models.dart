@@ -3,6 +3,10 @@ library;
 
 enum TipoTurno { diurna, nocturna, veinticuatroHoras, localizada, refuerzo }
 
+const avisoRespaldoBaleares =
+    'Todavía no se ha publicado el calendario de 2027 para esta fecha. '
+    'Se muestra el turno equivalente de 2026. Confírmalo con la farmacia.';
+
 TipoTurno tipoTurnoDesdeCodigo(String codigo) {
   switch (codigo) {
     case 'd':
@@ -136,6 +140,7 @@ class Turno {
   final DateTime fin; // UTC
   final String zona;
   final bool horarioConfirmado;
+  final int? respaldoAnio;
 
   const Turno({
     required this.tipo,
@@ -143,6 +148,7 @@ class Turno {
     required this.fin,
     required this.zona,
     required this.horarioConfirmado,
+    this.respaldoAnio,
   });
 
   bool activoEn(DateTime instante) =>

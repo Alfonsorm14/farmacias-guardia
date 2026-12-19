@@ -123,6 +123,7 @@ def main() -> int:
         except (OSError, ValueError, KeyError) as exc:
             print(f"Madrid CSV: descarga fallida ({exc}); se usa lo ya guardado.")
     _run("scripts/run_alicante.py")
+    _run("scripts/run_baleares.py", "--year", "2027", "--if-present")
     _run("scripts/run_navarra.py")
     _run("scripts/run_madrid.py")
     _run("scripts/run_zaragoza.py")
