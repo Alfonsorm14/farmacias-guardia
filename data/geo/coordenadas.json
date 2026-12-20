@@ -18629,6 +18629,16 @@
 "lon": -0.9067202,
 "precision": "portal"
 },
+"ZGZ:8692": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Urbanización Parque de Roma, Bloque G",
+"fuente": "ayto_zaragoza",
+"lat": 41.6499823,
+"localidad": "Zaragoza",
+"lon": -0.8947208,
+"precision": "portal"
+},
 "ZGZ:8693": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
