@@ -4,7 +4,7 @@
     "publisher": "Ayuntamiento de Zaragoza — Servicio de datos de farmacias de guardia",
     "url": "https://www.zaragoza.es/sede/servicio/farmacia/",
     "license": "Condiciones generales de reutilización del Ayuntamiento de Zaragoza (citar la fuente)",
-    "retrieved_at": "2026-12-20T00:00:00+01:00"
+    "retrieved_at": "2026-12-21T00:00:00+01:00"
   },
   "pharmacies": [
     {
@@ -1191,6 +1191,19 @@
       ]
     },
     {
+      "id": "ZGZ:8756",
+      "region": "02",
+      "holder": "Sánchez Vázquez. Oscar",
+      "address": "Avda. Cesáreo Alierta, 113",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "876662010",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector San José"
+      ]
+    },
+    {
       "id": "ZGZ:8757",
       "region": "02",
       "holder": "Espuelas Millan, Jesus Maria",
@@ -2349,6 +2362,19 @@
       ]
     },
     {
+      "id": "ZGZ:8864",
+      "region": "02",
+      "holder": "Muñoz Alcalde, Pilar",
+      "address": "C/ El Castelar, 26",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976377896",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Torrero"
+      ]
+    },
+    {
       "id": "ZGZ:8865",
       "region": "02",
       "holder": "Navarro Cubells, Francisco",
@@ -3244,6 +3270,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Gran Vía-Junto Plaza Emperador Carlos"
+      ]
+    },
+    {
+      "id": "ZGZ:8955",
+      "region": "02",
+      "holder": "Yanguas Jiménez, Jesús",
+      "address": "Pza. Santo Domingo, 13",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976431591",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Centro"
       ]
     },
     {
@@ -8388,6 +8427,69 @@
       "end": "2026-12-21T09:15:00+01:00",
       "kind": "24h",
       "raw_label": "T-34 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8857",
+      "zone": "ZARAGOZA - Sector Avda. Cataluña-Junto 3er cinturón, frente Grande Covián, entrada por Avda. Cataluña",
+      "start": "2026-12-21T09:15:00+01:00",
+      "end": "2026-12-22T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-35 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8955",
+      "zone": "ZARAGOZA - Sector Centro",
+      "start": "2026-12-21T09:15:00+01:00",
+      "end": "2026-12-22T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-35 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8838",
+      "zone": "ZARAGOZA - Sector Centro-Camino de las Torres-Entrada por Pº Sagasta",
+      "start": "2026-12-21T09:15:00+01:00",
+      "end": "2026-12-22T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-35 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8801",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina C/ Biarritz-Urb. La Bombarda",
+      "start": "2026-12-21T09:15:00+01:00",
+      "end": "2026-12-22T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-35 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8860",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-21T09:15:00+01:00",
+      "end": "2026-12-22T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-35 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8756",
+      "zone": "ZARAGOZA - Sector San José",
+      "start": "2026-12-21T09:15:00+01:00",
+      "end": "2026-12-22T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-35 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8864",
+      "zone": "ZARAGOZA - Sector Torrero",
+      "start": "2026-12-21T09:15:00+01:00",
+      "end": "2026-12-22T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-35 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     }
   ],

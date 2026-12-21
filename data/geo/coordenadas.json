@@ -19139,6 +19139,16 @@
 "lon": -0.8890814,
 "precision": "portal"
 },
+"ZGZ:8756": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. Cesáreo Alierta, 113",
+"fuente": "ayto_zaragoza",
+"lat": 41.6378405,
+"localidad": "Zaragoza",
+"lon": -0.8680757,
+"precision": "portal"
+},
 "ZGZ:8757": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -20029,6 +20039,16 @@
 "lon": -0.9038923,
 "precision": "portal"
 },
+"ZGZ:8864": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ El Castelar, 26",
+"fuente": "ayto_zaragoza",
+"lat": 41.6287276,
+"localidad": "Zaragoza",
+"lon": -0.8820595,
+"precision": "portal"
+},
 "ZGZ:8865": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -20717,6 +20737,16 @@
 "lat": 41.6378619,
 "localidad": "Zaragoza",
 "lon": -0.897468,
+"precision": "portal"
+},
+"ZGZ:8955": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Pza. Santo Domingo, 13",
+"fuente": "ayto_zaragoza",
+"lat": 41.6576681,
+"localidad": "Zaragoza",
+"lon": -0.8893401,
 "precision": "portal"
 },
 "ZGZ:8956": {
