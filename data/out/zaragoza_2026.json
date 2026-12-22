@@ -4,7 +4,7 @@
     "publisher": "Ayuntamiento de Zaragoza — Servicio de datos de farmacias de guardia",
     "url": "https://www.zaragoza.es/sede/servicio/farmacia/",
     "license": "Condiciones generales de reutilización del Ayuntamiento de Zaragoza (citar la fuente)",
-    "retrieved_at": "2026-12-21T00:00:00+01:00"
+    "retrieved_at": "2026-12-22T00:00:00+01:00"
   },
   "pharmacies": [
     {
@@ -1094,6 +1094,19 @@
       "locality": "Zaragoza",
       "postal_code": null,
       "phone": "976330237",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Delicias"
+      ]
+    },
+    {
+      "id": "ZGZ:8746",
+      "region": "02",
+      "holder": "De La Figuera De Yturralde, Cristina",
+      "address": "Avda. de Madrid, 151",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976331193",
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Delicias"
@@ -2841,6 +2854,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Centro-Junto a Plaza Europa"
+      ]
+    },
+    {
+      "id": "ZGZ:8910",
+      "region": "02",
+      "holder": "Fernández Sanchis, Daniel",
+      "address": "C/ Francisco Martínez Soria, 18",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976743466",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Actur-Junto C. Salud Actur Sur"
       ]
     },
     {
@@ -8490,6 +8516,69 @@
       "end": "2026-12-22T09:15:00+01:00",
       "kind": "24h",
       "raw_label": "T-35 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8910",
+      "zone": "ZARAGOZA - Sector Actur-Junto C. Salud Actur Sur",
+      "start": "2026-12-22T09:15:00+01:00",
+      "end": "2026-12-23T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-36 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8947",
+      "zone": "ZARAGOZA - Sector Arrabal",
+      "start": "2026-12-22T09:15:00+01:00",
+      "end": "2026-12-23T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-36 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8746",
+      "zone": "ZARAGOZA - Sector Delicias",
+      "start": "2026-12-22T09:15:00+01:00",
+      "end": "2026-12-23T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-36 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8860",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-22T09:15:00+01:00",
+      "end": "2026-12-23T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-36 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8953",
+      "zone": "ZARAGOZA - Sector Gran Vía-Junto Plaza Emperador Carlos",
+      "start": "2026-12-22T09:15:00+01:00",
+      "end": "2026-12-23T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-36 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8757",
+      "zone": "ZARAGOZA - Sector Las Fuentes- Fray Luis Urbano-Accesorio, 2",
+      "start": "2026-12-22T09:15:00+01:00",
+      "end": "2026-12-23T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-36 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8707",
+      "zone": "ZARAGOZA - Sector San José- Esquina a Miguel Servet, 52",
+      "start": "2026-12-22T09:15:00+01:00",
+      "end": "2026-12-23T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-36 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     }
   ],

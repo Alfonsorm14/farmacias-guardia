@@ -19069,6 +19069,16 @@
 "lon": -0.9012285,
 "precision": "portal"
 },
+"ZGZ:8746": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. de Madrid, 151",
+"fuente": "ayto_zaragoza",
+"lat": 41.6532232,
+"localidad": "Zaragoza",
+"lon": -0.9049859,
+"precision": "portal"
+},
 "ZGZ:8748": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -20407,6 +20417,16 @@
 "lat": 41.6575544,
 "localidad": "Zaragoza",
 "lon": -0.8933685,
+"precision": "portal"
+},
+"ZGZ:8910": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Francisco Martínez Soria, 18",
+"fuente": "ayto_zaragoza",
+"lat": 41.6626003,
+"localidad": "Zaragoza",
+"lon": -0.8862021,
 "precision": "portal"
 },
 "ZGZ:8911": {
