@@ -20419,6 +20419,16 @@
 "lon": -0.8933685,
 "precision": "portal"
 },
+"ZGZ:8909": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Vía Universitas, 2",
+"fuente": "ayto_zaragoza",
+"lat": 41.6437708,
+"localidad": "Zaragoza",
+"lon": -0.9059983,
+"precision": "portal"
+},
 "ZGZ:8910": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -20597,6 +20607,16 @@
 "lat": 41.6403583,
 "localidad": "Zaragoza",
 "lon": -0.8942586,
+"precision": "portal"
+},
+"ZGZ:8932": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "Avda. Cesáreo Alierta, 55",
+"fuente": "ayto_zaragoza",
+"lat": 41.6409617,
+"localidad": "Zaragoza",
+"lon": -0.8740685,
 "precision": "portal"
 },
 "ZGZ:8933": {

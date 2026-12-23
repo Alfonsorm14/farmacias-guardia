@@ -4,7 +4,7 @@
     "publisher": "Ayuntamiento de Zaragoza — Servicio de datos de farmacias de guardia",
     "url": "https://www.zaragoza.es/sede/servicio/farmacia/",
     "license": "Condiciones generales de reutilización del Ayuntamiento de Zaragoza (citar la fuente)",
-    "retrieved_at": "2026-12-22T00:00:00+01:00"
+    "retrieved_at": "2026-12-23T00:00:00+01:00"
   },
   "pharmacies": [
     {
@@ -2857,6 +2857,19 @@
       ]
     },
     {
+      "id": "ZGZ:8909",
+      "region": "02",
+      "holder": "Sanchez Villanueva, Monica",
+      "address": "Vía Universitas, 2",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976350759",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Delicias-Entrada por C/ San Juan Bosco - Frente Escuela de Enfermería"
+      ]
+    },
+    {
       "id": "ZGZ:8910",
       "region": "02",
       "holder": "Fernández Sanchis, Daniel",
@@ -3088,6 +3101,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Gran Vía-Esquina C/ Lasalle"
+      ]
+    },
+    {
+      "id": "ZGZ:8932",
+      "region": "02",
+      "holder": "Torrijo Rodríguez, Concepción",
+      "address": "Avda. Cesáreo Alierta, 55",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976427855",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector San José-Esq. Avda. San José"
       ]
     },
     {
@@ -8579,6 +8605,69 @@
       "end": "2026-12-23T09:15:00+01:00",
       "kind": "24h",
       "raw_label": "T-36 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8905",
+      "zone": "ZARAGOZA - Sector Avda. Cataluña",
+      "start": "2026-12-23T09:15:00+01:00",
+      "end": "2026-12-24T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-37 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8909",
+      "zone": "ZARAGOZA - Sector Delicias-Entrada por C/ San Juan Bosco - Frente Escuela de Enfermería",
+      "start": "2026-12-23T09:15:00+01:00",
+      "end": "2026-12-24T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-37 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8801",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina C/ Biarritz-Urb. La Bombarda",
+      "start": "2026-12-23T09:15:00+01:00",
+      "end": "2026-12-24T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-37 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8860",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-23T09:15:00+01:00",
+      "end": "2026-12-24T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-37 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8845",
+      "zone": "ZARAGOZA - Sector Romareda-Frente Romareda, entre Hosp. Miguel Servet y 3er Cinturón",
+      "start": "2026-12-23T09:15:00+01:00",
+      "end": "2026-12-24T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-37 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8932",
+      "zone": "ZARAGOZA - Sector San José-Esq. Avda. San José",
+      "start": "2026-12-23T09:15:00+01:00",
+      "end": "2026-12-24T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-37 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8810",
+      "zone": "ZARAGOZA - Sector Torrero",
+      "start": "2026-12-23T09:15:00+01:00",
+      "end": "2026-12-24T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-37 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     }
   ],
