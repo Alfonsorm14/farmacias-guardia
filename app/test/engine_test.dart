@@ -3,15 +3,28 @@ import 'dart:io';
 
 import 'package:farmacias_guardia/data/guardias_engine.dart';
 import 'package:farmacias_guardia/models.dart';
+import 'package:farmacias_guardia/tiempo.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'fixtures/baleares.dart';
 
 /// Pruebas del motor sobre la instantánea real (assets/snapshot.json).
 void main() {
   late GuardiasEngine motor;
+  late GuardiasEngine motorConRespaldo;
+
+  ResultadoGuardias dia(GuardiasEngine engine, int year, int month, int day) =>
+      engine.consultar(
+        lat: 39.5696,
+        lon: 2.6502,
+        desde: inicioDiaMadrid(year, month, day),
+        hasta: inicioDiaMadrid(year, month, day + 1),
+      );
 
   setUpAll(() {
     final texto = File('assets/snapshot.json').readAsStringSync();
     motor = GuardiasEngine.desdeJson(jsonDecode(texto) as Map<String, dynamic>);
+    motorConRespaldo = sinCuadranteBaleares2027(motor);
   });
 
   test('carga la instantánea completa', () {
@@ -81,6 +94,46 @@ void main() {
   test('Palma: zona con cuadrante anual, sin aviso', () {
     final r = motor.consultar(lat: 39.5696, lon: 2.6502, desde: DateTime.utc(2026, 10, 20, 22));
     expect(r.aviso, isNull);
+  });
+
+  test('Palma, 15 de enero de 2027: muestra los turnos del mismo día de 2026 con aviso', () {
+    final actual = dia(motorConRespaldo, 2027, 1, 15);
+    final anterior = dia(motorConRespaldo, 2026, 1, 15);
+    expect(anterior.guardias, isNotEmpty);
+    expect(actual.aviso, avisoRespaldoBaleares);
+    expect(actual.datosHasta, anterior.datosHasta);
+    expect(actual.guardias.map((g) => g.farmacia.id), anterior.guardias.map((g) => g.farmacia.id));
+    for (final (i, guardia) in actual.guardias.indexed) {
+      expect(guardia.turno.respaldoAnio, 2026);
+      expect(guardia.turno.inicio, anterior.guardias[i].turno.inicio.add(const Duration(days: 365)));
+      expect(guardia.turno.fin, anterior.guardias[i].turno.fin.add(const Duration(days: 365)));
+    }
+  });
+
+  test('Palma, 15 de enero de 2027: un turno oficial retira el respaldo de todo el día', () {
+    final farmacia = motor.farmacias.indexWhere((f) => f.id == 'IB:0efd04c9a719');
+    final zona = motor.zonas.indexOf('PALMA');
+    final minuto = DateTime.utc(2027, 1, 15, 8).millisecondsSinceEpoch ~/ 60000;
+    final oficial = TurnoIndexado(farmacia, zona, minuto, minuto + 13 * 60, TipoTurno.diurna, true);
+    final actualizado = GuardiasEngine(
+      farmacias: motor.farmacias,
+      zonas: motor.zonas,
+      turnos: [...motorConRespaldo.turnos, oficial],
+      generado: motor.generado,
+    );
+    final actual = dia(actualizado, 2027, 1, 15);
+    expect(actual.guardias.single.farmacia.id, 'IB:0efd04c9a719');
+    expect(actual.guardias.single.turno.respaldoAnio, isNull);
+    expect(actual.aviso, isNull);
+    expect(dia(actualizado, 2027, 1, 16).aviso, avisoRespaldoBaleares);
+  });
+
+  test('Palma, 1 de marzo de 2027: sin respaldo, ni de la noche anterior', () {
+    final febrero = dia(motorConRespaldo, 2027, 2, 28);
+    expect(febrero.guardias.any((g) => enMadrid(g.turno.fin).month == 3), isTrue);
+    final marzo = dia(motorConRespaldo, 2027, 3, 1);
+    expect(marzo.guardias, isEmpty);
+    expect(marzo.aviso, isNull);
   });
 
   test('fuentes: atribución, ámbito municipal y fecha de descarga', () {
@@ -170,7 +223,7 @@ void main() {
 
   test('cobertura: ámbitos, hasta cuándo hay turnos y zonas parciales', () {
     final ahora = DateTime.utc(2026, 10, 20, 10);
-    final c = {for (final x in motor.cobertura(ahora)) x.ambito: x};
+    final c = {for (final x in motorConRespaldo.cobertura(ahora)) x.ambito: x};
     expect(c.keys, containsAll(['Illes Balears', 'Región de Murcia', 'Navarra', 'Madrid (ciudad)']));
     final baleares = c['Illes Balears']!;
     expect(baleares.vigenteEn(ahora), isTrue);
@@ -191,7 +244,7 @@ void main() {
       expect(lista.skip(primeraNoVigente).every((x) => !x.vigenteEn(ahora)), isTrue);
     }
     // En 2027 ya no hay nada de Baleares publicado.
-    final despues = {for (final x in motor.cobertura(DateTime.utc(2027, 3, 1))) x.ambito: x};
+    final despues = {for (final x in motorConRespaldo.cobertura(DateTime.utc(2027, 3, 1))) x.ambito: x};
     expect(despues['Illes Balears']!.vigenteEn(DateTime.utc(2027, 3, 1)), isFalse);
   });
 }

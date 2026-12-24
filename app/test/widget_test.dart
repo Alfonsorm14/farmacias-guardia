@@ -6,6 +6,7 @@ import 'package:farmacias_guardia/data/guardias_engine.dart';
 import 'package:farmacias_guardia/data/repository.dart';
 import 'package:farmacias_guardia/data/preferencias.dart';
 import 'package:farmacias_guardia/location.dart';
+import 'package:farmacias_guardia/models.dart';
 import 'package:farmacias_guardia/ui/acerca_de.dart';
 import 'package:farmacias_guardia/ui/bienvenida.dart';
 import 'package:farmacias_guardia/ui/cobertura.dart';
@@ -14,8 +15,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fixtures/baleares.dart';
 
 Widget _app(GuardiasRepository repo, Ubicacion u, DateTime ahora) => MaterialApp(
       locale: const Locale('es', 'ES'),
@@ -30,11 +35,14 @@ Widget _app(GuardiasRepository repo, Ubicacion u, DateTime ahora) => MaterialApp
 
 void main() {
   late SnapshotRepository repo;
+  late SnapshotRepository repoConRespaldo;
 
   setUpAll(() async {
     await initializeDateFormatting('es_ES');
     final texto = File('assets/snapshot.json').readAsStringSync();
-    repo = SnapshotRepository(GuardiasEngine.desdeJson(jsonDecode(texto) as Map<String, dynamic>));
+    final motor = GuardiasEngine.desdeJson(jsonDecode(texto) as Map<String, dynamic>);
+    repo = SnapshotRepository(motor);
+    repoConRespaldo = SnapshotRepository(sinCuadranteBaleares2027(motor));
   });
 
   testWidgets('Palma de noche muestra las farmacias de guardia', (tester) async {
@@ -42,6 +50,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('REAL VICENS'), findsWidgets);
     expect(find.text('Cómo llegar'), findsWidgets);
+  });
+
+  testWidgets('Baleares muestra el aviso y la etiqueta del turno de respaldo', (tester) async {
+    await tester.pumpWidget(_app(repoConRespaldo, lugaresConDatos.first, DateTime.utc(2027, 1, 15, 22)));
+    await tester.pumpAndSettle();
+    expect(find.text(avisoRespaldoBaleares), findsOneWidget);
+    expect(find.text('Respaldo 2026'), findsWidgets);
+  });
+
+  test('el repositorio en línea conserva la marca de respaldo de la API', () async {
+    final cliente = MockClient((request) async => http.Response.bytes(
+          utf8.encode(jsonEncode({
+            'aviso': avisoRespaldoBaleares,
+            'cobertura': true,
+            'guardias': [
+              {
+                'farmacia': {'id': 'IB:prueba', 'titular': 'Prueba', 'direccion': 'Calle de prueba'},
+                'turno': {
+                  'tipo': 'diurna',
+                  'inicio': '2027-01-15T09:00:00+01:00',
+                  'fin': '2027-01-15T22:00:00+01:00',
+                  'zona': 'PALMA',
+                  'respaldo_anio': 2026,
+                },
+                'distancia_km': 1.0,
+              },
+            ],
+          })),
+          200,
+        ));
+    final actual = await ApiRepository('https://api.example', cliente)
+        .dia(39.5696, 2.6502, DateTime(2027, 1, 15));
+    expect(actual.guardias.single.turno.respaldoAnio, 2026);
+    expect(actual.aviso, avisoRespaldoBaleares);
   });
 
   testWidgets('compartir: usa el selector del sistema si está disponible', (tester) async {
