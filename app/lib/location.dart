@@ -46,7 +46,7 @@ Future<Ubicacion> ubicacionGps() async {
     permiso = await Geolocator.requestPermission();
   }
   if (permiso == LocationPermission.denied || permiso == LocationPermission.deniedForever) {
-    throw const ErrorUbicacion('Sin permiso de ubicación. Puedes elegir un lugar a mano.');
+    throw const ErrorUbicacion('Sin permiso de ubicación. Puedes elegir tu provincia a mano.');
   }
   final pos = await Geolocator.getCurrentPosition(
     locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 20)),

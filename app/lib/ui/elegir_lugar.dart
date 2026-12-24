@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 
 import '../data/buscador.dart';
 import '../location.dart';
+import 'provincias.dart';
 
 /// Resultado especial: el usuario pide volver al GPS.
 const Ubicacion usarGps = Ubicacion(0, 0, '__gps__');
 
+/// Devuelve una [Ubicacion], [usarGps] o la provincia elegida.
 class ElegirLugarPage extends StatefulWidget {
   final BuscadorLugares? buscador;
 
@@ -57,12 +59,23 @@ class _ElegirLugarPageState extends State<ElegirLugarPage> {
     }
   }
 
+  Future<void> _elegirProvincia() async {
+    final p = await Navigator.push<Object>(context, MaterialPageRoute(builder: (_) => const ElegirProvinciaPage()));
+    if (p != null && mounted) Navigator.pop(context, p);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Elegir lugar')),
       body: ListView(
         children: [
+          ListTile(
+            leading: const Icon(Icons.map_outlined),
+            title: const Text('Elegir provincia'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _elegirProvincia,
+          ),
           Padding(
             padding: const EdgeInsets.all(12),
             child: TextField(
