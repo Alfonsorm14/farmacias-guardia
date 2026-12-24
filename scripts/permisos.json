@@ -1,0 +1,113 @@
+{
+  "IB-CAIB-2026": {
+    "autorizada": true,
+    "documento": "https://www.caib.es/sites/ordenaciofarmaceutica/f/546006",
+    "fecha": "2026-12-24",
+    "condiciones": "CC BY-SA (aviso legal caib.es)",
+    "publicar": true,
+    "carpeta": "baleares"
+  },
+  "MU-BORM-2026": {
+    "autorizada": true,
+    "documento": "https://www.borm.es/services/anuncio/ano/2025/numero/6468/pdf?id=840645",
+    "fecha": "2026-12-24",
+    "condiciones": "Acto administrativo publicado en diario oficial (art. 13 TRLPI)",
+    "publicar": true,
+    "carpeta": "murcia"
+  },
+  "NA-DATOSABIERTOS": {
+    "autorizada": true,
+    "documento": "https://datosabiertos.navarra.es/dataset/farmacias-de-guardia",
+    "fecha": "2026-12-24",
+    "condiciones": "CC BY 4.0",
+    "publicar": true,
+    "carpeta": "navarra"
+  },
+  "MAD-AYTO-DATOSABIERTOS": {
+    "autorizada": true,
+    "documento": "https://datos.madrid.es/dataset/214440-0-farmacias-guardia",
+    "fecha": "2026-12-24",
+    "condiciones": "CC BY 4.0",
+    "publicar": true,
+    "carpeta": "madrid"
+  },
+  "ZGZ-AYTO": {
+    "autorizada": true,
+    "documento": "https://www.zaragoza.es/sede/servicio/farmacia/",
+    "fecha": "2026-12-24",
+    "condiciones": "Condiciones generales de reutilización del Ayuntamiento de Zaragoza (citar la fuente)",
+    "publicar": true,
+    "carpeta": "zaragoza"
+  },
+  "COF-ALICANTE": {
+    "autorizada": false,
+    "documento": "SS2026-3779",
+    "fecha": "2026-12-24",
+    "condiciones": "Permiso solicitado el 23/12/2026, sin respuesta. Publicada por decisión de Alfonso",
+    "publicar": true,
+    "carpeta": "alicante"
+  },
+  "Asturias": {
+    "autorizada": false,
+    "documento": null,
+    "fecha": "2026-12-24",
+    "condiciones": "Pendiente de autorización",
+    "publicar": false
+  },
+  "Las Palmas": {
+    "autorizada": false,
+    "documento": null,
+    "fecha": "2026-12-24",
+    "condiciones": "Pendiente de autorización",
+    "publicar": false
+  },
+  "La Rioja": {
+    "autorizada": false,
+    "documento": null,
+    "fecha": "2026-12-24",
+    "condiciones": "Pendiente de autorización",
+    "publicar": false
+  },
+  "Bizkaia": {
+    "autorizada": false,
+    "documento": null,
+    "fecha": "2026-12-24",
+    "condiciones": "Pendiente de autorización",
+    "publicar": false
+  },
+  "Gipuzkoa": {
+    "autorizada": false,
+    "documento": null,
+    "fecha": "2026-12-24",
+    "condiciones": "Pendiente de autorización",
+    "publicar": false
+  },
+  "Álava": {
+    "autorizada": false,
+    "documento": null,
+    "fecha": "2026-12-24",
+    "condiciones": "Pendiente de autorización",
+    "publicar": false
+  },
+  "Colegios de Aragón": {
+    "autorizada": false,
+    "documento": null,
+    "fecha": "2026-12-24",
+    "condiciones": "Pendiente de autorización",
+    "publicar": false
+  },
+  "COF-CASTELLON": {
+    "autorizada": false,
+    "documento": null,
+    "fecha": "2026-12-24",
+    "condiciones": "Pendiente de autorización",
+    "publicar": false
+  },
+  "Ceuta": {
+    "autorizada": true,
+    "documento": "Decreto de 30/11/2026, expte. 2026/70707",
+    "fecha": "2026-12-24",
+    "condiciones": "Publicación desactivada hasta incorporar el conector de Ceuta",
+    "publicar": false
+  }
+}

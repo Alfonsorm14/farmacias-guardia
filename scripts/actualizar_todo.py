@@ -19,6 +19,7 @@ Uso (Windows, desde la carpeta del proyecto):
 from __future__ import annotations
 
 import argparse
+import csv
 import os
 import subprocess
 import sys
@@ -39,11 +40,11 @@ def _run(*args: str) -> None:
     subprocess.run([PY, *args], cwd=BASE_DIR, check=True)
 
 
-def _descargar_madrid() -> None:
+def _descargar_madrid(url: str = MADRID_URL, expected_year: int | None = None) -> None:
     """Guarda el PDF vigente como madrid_AAAA-MM.pdf según el mes que declara su cabecera."""
     from ingesta.common import pdf_to_text
 
-    req = urllib.request.Request(MADRID_URL, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = resp.read()
     tmp = os.path.join(BASE_DIR, "data", "raw", "madrid", "_descarga.pdf")
@@ -58,8 +59,14 @@ def _descargar_madrid() -> None:
     match = re.search(r"PERIODO\s+([A-Z]+)\s+(\d{4})", text)
     if not match or match.group(1) not in meses:
         os.remove(tmp)
-        print("Madrid: no se reconoce el periodo del PDF; no se guarda.")
-        return
+        raise ValueError("Madrid: no se reconoce el periodo del PDF. No se guarda.")
+    if expected_year is not None and int(match.group(2)) != expected_year:
+        os.remove(tmp)
+        raise ValueError(f"Madrid PDF: el contenido no corresponde a {expected_year}")
+    if int(match.group(2)) < date.today().year or (
+        date.today().month == 12 and int(match.group(2)) == date.today().year
+    ):
+        print(f"Madrid PDF: el recurso vigente sigue en {match.group(2)}. Se conserva el histórico.")
     destino = os.path.join(
         BASE_DIR, "data", "raw", "madrid", f"madrid_{match.group(2)}-{meses.index(match.group(1)) + 1:02d}.pdf"
     )
@@ -78,28 +85,53 @@ def _descargar_madrid_csv() -> None:
 
     req = urllib.request.Request(CKAN_MADRID, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=60) as resp:
-        recursos = json.load(resp)["result"]["resources"]
+        catalog = json.load(resp)
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("result"), dict):
+        raise ValueError("Madrid: respuesta del catálogo no reconocida")
+    recursos = catalog["result"]["resources"]
     hoy = date.today()
-    for anio in (hoy.year, hoy.year - 1) if hoy.month == 1 else (hoy.year,):
-        candidatos = [
-            r for r in recursos
-            if (r.get("format") or "").upper() == "CSV" and str(anio) in (r.get("description") or "")
-        ]
-        if not candidatos:
-            continue
-        req = urllib.request.Request(candidatos[0]["url"], headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            data = resp.read()
-        cabecera = data.decode("utf-8-sig", errors="replace").splitlines()[0].split(";")
-        if cabecera != CSV_COLUMNS:
-            print(f"Madrid CSV {anio}: columnas inesperadas {cabecera}; no se guarda.")
-            continue
-        destino = os.path.join(BASE_DIR, "data", "raw", "madrid", f"madrid_{anio}.csv")
-        tmp = destino + ".tmp"
-        with open(tmp, "wb") as fh:
-            fh.write(data)
-        os.replace(tmp, destino)
-        print(f"Madrid CSV: {destino}")
+    from scripts.madrid_periodos import years, validate_csv, resources
+    if not isinstance(recursos, list) or not all(
+        isinstance(item, dict) and isinstance(item.get("format") or "", str)
+        and isinstance(item.get("url", ""), str) for item in recursos
+    ):
+        raise ValueError("Madrid: catálogo no reconocido")
+    for anio in years(hoy):
+        if anio >= hoy.year:
+            seen = set()
+            for item in recursos:
+                try:
+                    for pdf in resources([item], "PDF", anio):
+                        url = pdf["url"]
+                        if url != MADRID_URL and url not in seen:
+                            seen.add(url)
+                            _descargar_madrid(url, anio)
+                except (OSError, ValueError, KeyError) as exc:
+                    _warn_madrid(f"PDF {anio}", exc)
+        # Comprobar juntos todos los candidatos del año antes de sustituir el CSV.
+        try:
+            candidatos = resources(recursos, "CSV", anio)
+            if not candidatos:
+                print(f"Madrid CSV {anio}: sin recurso anunciado, se conserva lo existente.")
+                continue
+            if len(candidatos) != 1:
+                raise ValueError(f"Madrid {anio}: varios CSV candidatos")
+            req = urllib.request.Request(candidatos[0]["url"], headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                data = resp.read()
+            validate_csv(data, CSV_COLUMNS, anio)
+            destino = os.path.join(BASE_DIR, "data", "raw", "madrid", f"madrid_{anio}.csv")
+            tmp = destino + ".tmp"
+            with open(tmp, "wb") as fh:
+                fh.write(data)
+            os.replace(tmp, destino)
+            print(f"Madrid CSV: {destino}")
+        except (OSError, ValueError, KeyError, csv.Error) as exc:
+            _warn_madrid(f"CSV {anio}", exc)
+
+
+def _warn_madrid(resource: str, exc: Exception) -> None:
+    print(f"::warning::Madrid {resource} ({exc}). Se conserva lo ya guardado.")
 
 
 def main() -> int:
@@ -116,12 +148,12 @@ def main() -> int:
                 print(f"{script}: descarga fallida; se usa lo ya guardado.")
         try:
             _descargar_madrid()
-        except OSError as exc:
-            print(f"Madrid: descarga fallida ({exc}); se usa lo ya guardado.")
+        except (OSError, ValueError, KeyError) as exc:
+            _warn_madrid("PDF vigente", exc)
         try:
             _descargar_madrid_csv()
         except (OSError, ValueError, KeyError) as exc:
-            print(f"Madrid CSV: descarga fallida ({exc}); se usa lo ya guardado.")
+            _warn_madrid("catálogo", exc)
     _run("scripts/run_alicante.py")
     _run("scripts/run_baleares.py", "--year", "2027", "--if-present")
     _run("scripts/run_navarra.py")
