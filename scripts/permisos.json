@@ -104,10 +104,10 @@
     "publicar": false
   },
   "Ceuta": {
-    "autorizada": false,
-    "documento": null,
+    "autorizada": true,
+    "documento": "Decreto de 30/11/2026, expte. 2026/70707",
     "fecha": "2026-12-24",
-    "condiciones": "Pendiente de autorización",
+    "condiciones": "Publicación desactivada hasta incorporar el conector de Ceuta",
     "publicar": false
   }
 }

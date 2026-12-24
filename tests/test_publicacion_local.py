@@ -71,6 +71,8 @@ class Publicacion(unittest.TestCase):
         self.assertFalse(registry["COF-ALICANTE"]["autorizada"])
         self.assertTrue(registry["COF-ALICANTE"]["publicar"])
         self.assertFalse(registry["COF-CASTELLON"]["publicar"])
+        self.assertTrue(registry["Ceuta"]["autorizada"])
+        self.assertEqual(registry["Ceuta"]["documento"], "Decreto de 30/11/2026, expte. 2026/70707")
         self.assertFalse(registry["Ceuta"]["publicar"])
         selected = paths(ROOT, registry)
         for folder in ("navarra", "alicante"):
