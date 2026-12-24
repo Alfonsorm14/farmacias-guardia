@@ -8,3 +8,4 @@ pytest>=8.0.0
 tzdata>=2026.1
 # Justificación openpyxl: el parser de Alicante (ingesta/parsers/alicante.py) lee los Excel del COF.
 openpyxl>=3.1.0
+-r ../ingesta/requirements.txt
