@@ -28,6 +28,7 @@ const List<Ubicacion> lugaresConDatos = [
   Ubicacion(42.6712, -2.0322, 'Estella-Lizarra'),
   Ubicacion(40.4168, -3.7038, 'Madrid (Puerta del Sol)'),
   Ubicacion(40.4637, -3.6909, 'Madrid (Chamartín)'),
+  Ubicacion(38.3452, -0.4810, 'Alicante / Alacant'),
 ];
 
 class ErrorUbicacion implements Exception {
@@ -46,7 +47,7 @@ Future<Ubicacion> ubicacionGps() async {
     permiso = await Geolocator.requestPermission();
   }
   if (permiso == LocationPermission.denied || permiso == LocationPermission.deniedForever) {
-    throw const ErrorUbicacion('Sin permiso de ubicación. Puedes elegir un lugar a mano.');
+    throw const ErrorUbicacion('Sin permiso de ubicación. Puedes elegir tu provincia a mano.');
   }
   final pos = await Geolocator.getCurrentPosition(
     locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 20)),

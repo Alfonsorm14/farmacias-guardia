@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../data/provincias.dart';
 import '../data/repository.dart';
 import '../models.dart';
 import '../tiempo.dart';
+import 'provincias.dart';
 
 String _fecha(DateTime d) {
   final m = enMadrid(d);
@@ -66,14 +68,22 @@ class CoberturaPage extends StatefulWidget {
 
 class _CoberturaPageState extends State<CoberturaPage> {
   late final DateTime _ahora = (widget.reloj ?? DateTime.now)();
-  late final Future<List<Cobertura>> _cobertura = widget.repositorio.cobertura(_ahora);
+  late final Future<(List<Cobertura>, Provincias)> _datos = () async {
+    final cobertura = await widget.repositorio.cobertura(_ahora);
+    return (cobertura, await Provincias.cargar());
+  }();
+
+  Widget _titulo(String t) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        child: Semantics(header: true, child: Text(t, style: Theme.of(context).textTheme.titleMedium)),
+      );
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('¿Dónde funciona?')),
-      body: FutureBuilder<List<Cobertura>>(
-        future: _cobertura,
+      body: FutureBuilder<(List<Cobertura>, Provincias)>(
+        future: _datos,
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
@@ -81,16 +91,31 @@ class _CoberturaPageState extends State<CoberturaPage> {
           if (snap.hasError) {
             return const Center(child: Text('No se han podido cargar los datos'));
           }
+          final (cobertura, provincias) = snap.data!;
           return ListView(
             children: [
               const Padding(
                 padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: Text(
-                  'La app muestra los turnos de guardia que publican las administraciones. Estas son las zonas '
-                  'con datos oficiales cargados. Iremos añadiendo más a medida que se publiquen.',
+                  'En toda España. En unas provincias verás los turnos dentro de la app; en las demás, el enlace '
+                  'a la web de guardias de su colegio de farmacéuticos.',
                 ),
               ),
-              ListaCobertura(cobertura: snap.data!, ahora: _ahora),
+              for (final grupo in gruposProvincias.entries) ...[
+                _titulo(grupo.value),
+                for (final p in provincias.todas)
+                  if (p.modo == grupo.key)
+                    ListTile(
+                      title: Text(p.nombre),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => ProvinciaPage(provincia: p, provincias: provincias)),
+                      ),
+                    ),
+              ],
+              _titulo('Estado de los turnos cargados'),
+              ListaCobertura(cobertura: cobertura, ahora: _ahora),
             ],
           );
         },

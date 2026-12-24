@@ -40,11 +40,12 @@ class _BienvenidaPageState extends State<BienvenidaPage> {
             const SizedBox(height: 8),
             const Text(
               'Las farmacias de guardia más cercanas, ahora o el día que elijas, con los turnos oficiales que '
-              'publican las administraciones. Si no hay turnos publicados para tu zona, la app te lo dice.',
+              'publican las administraciones. Donde no los haya, te lleva a la web de guardias del colegio de '
+              'farmacéuticos de tu provincia.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
-            Text('Dónde funciona', style: estilos.titleMedium),
+            Text('Turnos en la app', style: estilos.titleMedium),
             FutureBuilder<List<Cobertura>>(
               future: _cobertura,
               builder: (context, snap) => snap.hasData
@@ -57,7 +58,7 @@ class _BienvenidaPageState extends State<BienvenidaPage> {
             const Text(
               'Para buscar las farmacias más cercanas te pediremos permiso para usar tu ubicación mientras '
               'usas la app. Se usa en el teléfono y la app no la envía a ningún servidor propio. Si lo '
-              'prefieres, puedes elegir un lugar a mano.',
+              'prefieres, puedes elegir una provincia o un lugar a mano.',
             ),
             const SizedBox(height: 12),
             Text(
