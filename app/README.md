@@ -2,8 +2,8 @@
 
 Muestra la farmacia de guardia más cercana con datos oficiales: ahora, hoy, mañana y pasado,
 o cualquier fecha del calendario, con mapa (Mapa Base del IGN), botón de llamar y "Cómo llegar". Por ahora cubre las Illes Balears,
-la Región de Murcia, Navarra y las ciudades de Madrid y Zaragoza; fuera de ellas avisa de
-"Sin datos oficiales para esta zona". Permite buscar cualquier población (geocodificador CartoCiudad).
+la provincia de Alicante, la Región de Murcia (en parte), Navarra y las ciudades de Madrid y Zaragoza; en las demás
+provincias enlaza a la web de guardias de su colegio de farmacéuticos. Permite buscar cualquier población (geocodificador CartoCiudad).
 
 ## Datos
 - **Sin servidor (por defecto):** usa `assets/snapshot.json`, generado desde `data/guardias.db`:

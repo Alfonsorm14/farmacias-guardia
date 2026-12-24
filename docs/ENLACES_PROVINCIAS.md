@@ -7,7 +7,7 @@ Catálogo: `app/assets/provincias.json`. Comprobadas con un script el 24/12/2026
 |---|---|---|---|---|---|
 | 01 | Araba/Álava | enlace | https://cofalava.org/farmacias-de-guardia/?idmenu=1014 | 200 |  |
 | 02 | Albacete | enlace | https://farmaciasdeguardia.cofcam.es/ | 200 | buscador del Consejo de Colegios de Castilla-La Mancha |
-| 03 | Alicante/Alacant | enlace | https://cofalicante.com/farmacias-de-guardia/ | 200 |  |
+| 03 | Alicante/Alacant | datos | https://cofalicante.com/farmacias-de-guardia/ | 200 |  |
 | 04 | Almería | enlace | https://www.cofalmeria.com/buscador-de-farmacias/?activo_guardias=on | 200 |  |
 | 05 | Ávila | enlace | https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=05 | 200 | buscador del Consejo General (enlace general) |
 | 06 | Badajoz | enlace | https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=06 | 200 | buscador del Consejo General (enlace general) |

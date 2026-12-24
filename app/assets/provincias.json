@@ -1,7 +1,7 @@
 [
   {"ine":"01","nombre":"Araba/Álava","colegio":"Colegio de Farmacéuticos de Araba/Álava","telefono":"945230721","web":"https://cofalava.org/farmacias-de-guardia/?idmenu=1014","modo":"enlace","fecha_comprobacion":"2026-12-24"},
   {"ine":"02","nombre":"Albacete","colegio":"Colegio de Farmacéuticos de Albacete","telefono":"967219711","web":"https://farmaciasdeguardia.cofcam.es/","modo":"enlace","fecha_comprobacion":"2026-12-24"},
-  {"ine":"03","nombre":"Alicante/Alacant","colegio":"Colegio de Farmacéuticos de Alicante/Alacant","telefono":"965123123","web":"https://cofalicante.com/farmacias-de-guardia/","modo":"enlace","fecha_comprobacion":"2026-12-24"},
+  {"ine":"03","nombre":"Alicante/Alacant","colegio":"Colegio de Farmacéuticos de Alicante/Alacant","telefono":"965123123","web":"https://cofalicante.com/farmacias-de-guardia/","modo":"datos","fecha_comprobacion":"2026-12-24"},
   {"ine":"04","nombre":"Almería","colegio":"Colegio de Farmacéuticos de Almería","telefono":"950227166","web":"https://www.cofalmeria.com/buscador-de-farmacias/?activo_guardias=on","modo":"enlace","fecha_comprobacion":"2026-12-24"},
   {"ine":"05","nombre":"Ávila","colegio":"Colegio de Farmacéuticos de Ávila","telefono":"920211738","web":"https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=05","modo":"enlace","fecha_comprobacion":"2026-12-24"},
   {"ine":"06","nombre":"Badajoz","colegio":"Colegio de Farmacéuticos de Badajoz","telefono":"924221840","web":"https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=06","modo":"enlace","fecha_comprobacion":"2026-12-24"},

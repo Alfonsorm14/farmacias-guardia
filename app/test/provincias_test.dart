@@ -79,9 +79,9 @@ void main() {
 
     test('modos del encargo', () {
       Set<String> con(ModoProvincia m) => {for (final p in provincias.todas) if (p.modo == m) p.ine};
-      expect(con(ModoProvincia.datos), {'07', '31'});
+      expect(con(ModoProvincia.datos), {'03', '07', '31'});
       expect(con(ModoProvincia.parcial), {'28', '30', '50'});
-      expect(con(ModoProvincia.enlace), hasLength(47));
+      expect(con(ModoProvincia.enlace), hasLength(46));
     });
 
     test('el aviso legal de Gipuzkoa pide enlazar a la portada', () {
