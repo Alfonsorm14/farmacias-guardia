@@ -10,6 +10,8 @@ import pytest
 
 from scripts.export_snapshot import export
 
+REGISTRY = {"TEST": {"publicar": True, "autorizada": False}}
+
 
 @pytest.fixture
 def database(tmp_path):
@@ -33,7 +35,7 @@ def database(tmp_path):
 
 def test_exporta_referencias_e_indices_consistentes(database, tmp_path):
     target = tmp_path / 'snapshot.json'
-    assert export(str(database), str(target)) == {'farmacias':1, 'turnos':1, 'zonas':1}
+    assert export(str(database), str(target), registry=REGISTRY) == {'farmacias':1, 'turnos':1, 'zonas':1}
     data = json.loads(target.read_text())
     pindex, zindex, start, end, kind, exact = data['shifts'][0]
     assert data['pharmacies'][pindex][0] == 'TEST:1'
@@ -63,7 +65,7 @@ def test_validacion_no_toca_snapshot_anterior(database, tmp_path, mutation):
     target.write_bytes(previous)
     with patch('scripts.export_snapshot.tempfile.NamedTemporaryFile') as temporary:
         with pytest.raises(ValueError):
-            export(str(database), str(target))
+            export(str(database), str(target), registry=REGISTRY)
         temporary.assert_not_called()
     assert target.read_bytes() == previous
     assert sorted(p.name for p in tmp_path.iterdir()) == ['snapshot.json', 'source.db']
@@ -79,7 +81,7 @@ def test_fallo_de_escritura_preserva_snapshot_y_limpia_temporal(database, tmp_pa
     name = {'json':'json.dump', 'fsync':'os.fsync', 'replace':'os.replace'}[stage]
     with patch('scripts.export_snapshot.'+name, side_effect=partial if stage == 'json' else OSError('fallo simulado')):
         with pytest.raises(OSError):
-            export(str(database), str(target))
+            export(str(database), str(target), registry=REGISTRY)
     assert target.read_bytes() == b'copia anterior'
     assert sorted(p.name for p in tmp_path.iterdir()) == ['snapshot.json', 'source.db']
 
@@ -100,6 +102,6 @@ def test_base_inexistente_no_crea_archivo_ni_toca_destino(tmp_path):
     target.write_bytes(b'copia anterior')
     database = tmp_path / 'missing.db'
     with pytest.raises(sqlite3.OperationalError):
-        export(str(database), str(target))
+        export(str(database), str(target), registry=REGISTRY)
     assert not database.exists()
     assert target.read_bytes() == b'copia anterior'

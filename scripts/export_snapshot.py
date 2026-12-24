@@ -100,7 +100,7 @@ def _write_atomic(data: dict, out_path: str) -> None:
             temporary.unlink(missing_ok=True)
 
 
-def export(db_path: str, out_path: str) -> dict[str, int]:
+def export(db_path: str, out_path: str, *, registry: dict | None = None) -> dict[str, int]:
     # Solo lectura: una ruta errónea no debe crear una base vacía. La transacción mantiene
     # una vista coherente de las tres tablas aunque otro proceso actualice la base.
     uri = Path(db_path).resolve().as_uri() + "?mode=ro"
@@ -115,6 +115,14 @@ def export(db_path: str, out_path: str) -> dict[str, int]:
             "SELECT id, pharmacy_id, source_id, zone, start_utc, end_utc, kind, times_exact FROM shifts "
             "ORDER BY start_utc, pharmacy_id"
         ).fetchall()
+    _validate_rows(sources, pharmacies, shifts)
+    if registry is None:
+        registry = json.loads((Path(BASE_DIR) / 'scripts' / 'permisos.json').read_text(encoding='utf-8'))
+    allowed = {key for key, entry in registry.items()
+               if entry.get('publicar') is True}
+    sources = [r for r in sources if r['source_id'] in allowed]
+    pharmacies = [r for r in pharmacies if r['source_id'] in allowed]
+    shifts = [r for r in shifts if r['source_id'] in allowed]
     _validate_rows(sources, pharmacies, shifts)
     source_index = {row["source_id"]: i for i, row in enumerate(sources)}
     pharmacy_index = {row["id"]: i for i, row in enumerate(pharmacies)}
