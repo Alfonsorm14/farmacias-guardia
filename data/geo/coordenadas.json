@@ -18879,6 +18879,16 @@
 "lon": -0.9008726,
 "precision": "portal"
 },
+"ZGZ:8720": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Miguel Servet, 10",
+"fuente": "ayto_zaragoza",
+"lat": 41.6482129,
+"localidad": "Zaragoza",
+"lon": -0.8755995,
+"precision": "portal"
+},
 "ZGZ:8721": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
@@ -19207,6 +19217,16 @@
 "lat": 41.6310081,
 "localidad": "Zaragoza",
 "lon": -0.8902798,
+"precision": "portal"
+},
+"ZGZ:8762": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Villa de Plenas,1 local 2",
+"fuente": "ayto_zaragoza",
+"lat": 41.6731618,
+"localidad": "Zaragoza",
+"lon": -0.876808,
 "precision": "portal"
 },
 "ZGZ:8763": {
@@ -19937,6 +19957,16 @@
 "lat": 41.6303353,
 "localidad": "Zaragoza",
 "lon": -0.9091467,
+"precision": "portal"
+},
+"ZGZ:8852": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ San Jorge, 9",
+"fuente": "ayto_zaragoza",
+"lat": 41.6527052,
+"localidad": "Zaragoza",
+"lon": -0.8773913,
 "precision": "portal"
 },
 "ZGZ:8853": {

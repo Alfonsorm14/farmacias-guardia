@@ -4,7 +4,7 @@
     "publisher": "Ayuntamiento de Zaragoza — Servicio de datos de farmacias de guardia",
     "url": "https://www.zaragoza.es/sede/servicio/farmacia/",
     "license": "Condiciones generales de reutilización del Ayuntamiento de Zaragoza (citar la fuente)",
-    "retrieved_at": "2026-12-23T00:00:00+01:00"
+    "retrieved_at": "2026-12-24T00:00:00+01:00"
   },
   "pharmacies": [
     {
@@ -853,6 +853,19 @@
       ]
     },
     {
+      "id": "ZGZ:8720",
+      "region": "02",
+      "holder": "Cabrerizo Abad, Sonia",
+      "address": "C/ Miguel Servet, 10",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976414607",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector San José"
+      ]
+    },
+    {
       "id": "ZGZ:8721",
       "region": "02",
       "holder": "Romero Gil, Miguel",
@@ -1279,6 +1292,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Torrero-Esq. San Marcial"
+      ]
+    },
+    {
+      "id": "ZGZ:8762",
+      "region": "02",
+      "holder": "Ezquerra Pérez, Luis",
+      "address": "C/ Villa de Plenas,1 local 2",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976529465",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Arrabal-Entrada por Salvador Allende, 50"
       ]
     },
     {
@@ -2228,6 +2254,19 @@
       "duty_phone": null,
       "zones": [
         "ZARAGOZA - Sector Casablanca"
+      ]
+    },
+    {
+      "id": "ZGZ:8852",
+      "region": "02",
+      "holder": "Mestre Feliu, Susana",
+      "address": "C/ San Jorge, 9",
+      "locality": "Zaragoza",
+      "postal_code": null,
+      "phone": "976292184",
+      "duty_phone": null,
+      "zones": [
+        "ZARAGOZA - Sector Centro-Entrada por D. Jaime I"
       ]
     },
     {
@@ -8668,6 +8707,141 @@
       "end": "2026-12-24T09:15:00+01:00",
       "kind": "24h",
       "raw_label": "T-37 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8762",
+      "zone": "ZARAGOZA - Sector Arrabal-Entrada por Salvador Allende, 50",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-25T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-38 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8905",
+      "zone": "ZARAGOZA - Sector Avda. Cataluña",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-24T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "37-A Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8702",
+      "zone": "ZARAGOZA - Sector Centro",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-25T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-38 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8703",
+      "zone": "ZARAGOZA - Sector Centro",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-24T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "37-A Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8852",
+      "zone": "ZARAGOZA - Sector Centro-Entrada por D. Jaime I",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-25T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-38 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8920",
+      "zone": "ZARAGOZA - Sector Centro-Pº Sagasta",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-24T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "37-A Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8799",
+      "zone": "ZARAGOZA - Sector Delicias-Entrada por Avda. Navarra, 32",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-24T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "37-A Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8909",
+      "zone": "ZARAGOZA - Sector Delicias-Entrada por C/ San Juan Bosco - Frente Escuela de Enfermería",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-24T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "37-A Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8801",
+      "zone": "ZARAGOZA - Sector Delicias-Esquina C/ Biarritz-Urb. La Bombarda",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-25T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-38 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8666",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-25T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-38 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8860",
+      "zone": "ZARAGOZA - Sector Gran Vía",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-25T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-38 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8720",
+      "zone": "ZARAGOZA - Sector San José",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-25T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-38 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8932",
+      "zone": "ZARAGOZA - Sector San José-Esq. Avda. San José",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-24T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "37-A Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8810",
+      "zone": "ZARAGOZA - Sector Torrero",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-24T13:45:00+01:00",
+      "kind": "diurna",
+      "raw_label": "37-A Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:29392",
+      "zone": "ZARAGOZA - Sector Valdespartera-Rosales del Canal",
+      "start": "2026-12-24T09:15:00+01:00",
+      "end": "2026-12-25T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-38 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     }
   ],
