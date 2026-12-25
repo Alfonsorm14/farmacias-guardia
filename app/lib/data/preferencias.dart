@@ -13,7 +13,10 @@ Future<void> guardarUltimoLugar(Ubicacion u) async {
   if (u.esGps) return;
   try {
     final p = await SharedPreferences.getInstance();
-    await p.setStringList(_clave, [u.lat.toString(), u.lon.toString(), u.etiqueta]);
+    await p.setStringList(_clave, [
+      u.lat.toString(), u.lon.toString(), u.etiqueta,
+      if (u.nombresLocalidad.isNotEmpty) ...[u.provinciaIne ?? '', ...u.nombresLocalidad],
+    ]);
   } catch (_) {
     // Sin almacenamiento disponible: no es imprescindible.
   }
@@ -44,10 +47,13 @@ Future<Ubicacion?> leerUltimoLugar() async {
   try {
     final p = await SharedPreferences.getInstance();
     final v = p.getStringList(_clave);
-    if (v == null || v.length != 3) return null;
+    if (v == null || v.length < 3) return null;
     final lat = double.tryParse(v[0]), lon = double.tryParse(v[1]);
     if (lat == null || lon == null) return null;
-    return Ubicacion(lat, lon, v[2]);
+    return Ubicacion(lat, lon, v[2],
+      provinciaIne: v.length > 3 && v[3].isNotEmpty ? v[3] : null,
+      nombresLocalidad: v.length > 4 ? v.sublist(4) : const [],
+    );
   } catch (_) {
     return null;
   }

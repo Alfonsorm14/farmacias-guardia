@@ -13,7 +13,7 @@ const String urlTeselasIgn =
 const String atribucionMapa =
     'Mapa base © Instituto Geográfico Nacional (CC BY 4.0 scne.es)';
 
-class MapaGuardias extends StatelessWidget {
+class MapaGuardias extends StatefulWidget {
   final Ubicacion? ubicacion;
   final (double, double)? centro;
   final List<Guardia> guardias;
@@ -30,6 +30,20 @@ class MapaGuardias extends StatelessWidget {
     this.otras = const {},
     this.aviso,
   }) : assert(ubicacion != null || centro != null);
+
+  @override
+  State<MapaGuardias> createState() => _MapaGuardiasState();
+}
+
+class _MapaGuardiasState extends State<MapaGuardias> {
+  bool _fondoIncompleto = false;
+
+  void _falloDeTesela() {
+    if (_fondoIncompleto) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_fondoIncompleto) setState(() => _fondoIncompleto = true);
+    });
+  }
 
   void _showPharmacy(BuildContext context, Guardia guardia, String? provincia) {
     showModalBottomSheet<void>(
@@ -55,10 +69,12 @@ class MapaGuardias extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lugar = ubicacion;
+    final lugar = widget.ubicacion;
+    final otras = widget.otras;
+    final aviso = widget.aviso;
     final yo = lugar == null ? null : LatLng(lugar.lat, lugar.lon);
     final marcadores = <(Guardia, String?)>[
-      for (final g in guardias)
+      for (final g in widget.guardias)
         if (g.farmacia.tieneCoordenadas) (g, null),
       for (final grupo in otras.entries)
         for (final g in grupo.value)
@@ -68,7 +84,7 @@ class MapaGuardias extends StatelessWidget {
       for (final (g, _) in marcadores) LatLng(g.farmacia.lat!, g.farmacia.lon!),
     ];
     final encuadre = {?yo, ...puntos};
-    final centroProvincia = centro;
+    final centroProvincia = widget.centro;
     final centroMapa =
         yo ??
         puntos.firstOrNull ??
@@ -93,6 +109,7 @@ class MapaGuardias extends StatelessWidget {
           urlTemplate: urlTeselasIgn,
           maxNativeZoom: 19,
           userAgentPackageName: 'es.alfonsorivero.farmacias_guardia',
+          errorTileCallback: (_, _, _) => _falloDeTesela(),
         ),
         MarkerLayer(
           markers: [
@@ -139,7 +156,7 @@ class MapaGuardias extends StatelessWidget {
         ),
       ],
     );
-    if (aviso == null && otras.isEmpty) return mapa;
+    if (aviso == null && otras.isEmpty && !_fondoIncompleto) return mapa;
     return Stack(
       children: [
         mapa,
@@ -154,12 +171,14 @@ class MapaGuardias extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (_fondoIncompleto)
+                    const Text('No se pudo cargar el fondo completo del mapa. Las farmacias siguen visibles.'),
                   if (aviso != null)
                     Row(
                       children: [
                         const Icon(Icons.info_outline),
                         const SizedBox(width: 8),
-                        Expanded(child: Text(aviso!)),
+                        Expanded(child: Text(aviso)),
                       ],
                     ),
                   if (aviso != null && otras.isNotEmpty)

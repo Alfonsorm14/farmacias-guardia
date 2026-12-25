@@ -42,7 +42,7 @@ class BuscadorLugares {
       final muni = (it['muni'] ?? '').toString();
       final provincia = (it['province'] ?? '').toString();
       final etiqueta = [nombre, if (muni.isNotEmpty && muni != nombre) muni, if (provincia.isNotEmpty) provincia].join(', ');
-      out.add(Ubicacion(lat, lon, etiqueta));
+      out.add(Ubicacion(lat, lon, etiqueta, nombresLocalidad: [nombre]));
       if (out.length >= 8) break;
     }
     return out;

@@ -15,6 +15,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../models.dart';
 import '../tiempo.dart';
+import 'catalogo_lugares.dart';
 import 'guardias_engine.dart';
 import 'provincias.dart';
 
@@ -143,14 +144,34 @@ class SnapshotRepository implements GuardiasRepository {
     Provincias provincias, {
     required DateTime ahora,
     DateTime? dia,
+    List<String> nombresLocalidad = const [],
   }) async {
     final motor = await _motor();
     final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
+    final fuente = indices[provincia.ine] ?? const <int>[];
+    final nombres = nombresLocalidad.expand(placeKeys).toSet();
     return motor.consultarProvincia(
-      indices: indices[provincia.ine] ?? const [],
+      indices: nombres.isEmpty ? fuente : fuente.where((i) =>
+        placeKeys(motor.farmacias[i].localidad ?? '').any(nombres.contains)),
       desde: dia == null ? ahora : inicioDiaMadrid(dia.year, dia.month, dia.day),
       hasta: dia == null ? null : inicioDiaMadrid(dia.year, dia.month, dia.day + 1),
     );
+  }
+
+  Future<List<Localidad>> localidadesConTurnos(Provincias provincias) async {
+    final motor = await _motor();
+    final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
+    final lugares = <(String, String), Localidad>{};
+    for (final (codigo, farmacias) in indices.entries.map((e) => (e.key, e.value))) {
+      for (final i in farmacias) {
+        final f = motor.farmacias[i];
+        final nombre = f.localidad?.trim();
+        if (nombre == null || nombre.isEmpty || !f.tieneCoordenadas || !motor.tieneTurnos(i)) continue;
+        lugares.putIfAbsent((codigo, placeKey(nombre)), () => Localidad(codigo, f.lat!, f.lon!, [nombre]));
+      }
+    }
+    return lugares.values.toList()
+      ..sort((a, b) => placeKey(a.nombre).compareTo(placeKey(b.nombre)));
   }
 
   Map<String, List<int>> _indexByProvince(GuardiasEngine motor, Provincias provincias) {
@@ -194,6 +215,8 @@ class ApiRepository implements GuardiasRepository {
   }
 
   ResultadoGuardias _convertir(Map<String, dynamic> j) {
+    final hasta = j['datos_hasta'] as String?;
+    final publicado = hasta == null ? null : DateTime.tryParse(hasta)?.toUtc();
     final guardias = (j['guardias'] as List? ?? []).map((g) {
       final f = g['farmacia'] as Map<String, dynamic>;
       final t = g['turno'] as Map<String, dynamic>;
@@ -222,14 +245,14 @@ class ApiRepository implements GuardiasRepository {
           respaldoAnio: t['respaldo_anio'] as int?,
         ),
         distanciaKm: (g['distancia_km'] as num).toDouble(),
+        datosHasta: publicado,
       );
     }).toList();
-    final hasta = j['datos_hasta'] as String?;
     return ResultadoGuardias(
       cobertura: j['cobertura'] as bool? ?? false,
       mensaje: j['mensaje'] as String?,
       guardias: guardias,
-      datosHasta: hasta == null ? null : DateTime.tryParse(hasta)?.toUtc(),
+      datosHasta: publicado,
       aviso: j['aviso'] as String?,
       totalSinCoordenadas: j['farmacias_sin_coordenadas'] as int?,
       proximoCambio: DateTime.tryParse(j['proximo_cambio'] as String? ?? '')?.toUtc(),

@@ -5,7 +5,7 @@ import '../data/repository.dart';
 import '../models.dart';
 import '../tiempo.dart';
 
-const String versionApp = '1.0.0';
+const String versionApp = '1.0.1';
 
 const String urlPrivacidad = 'https://alfonsorm14.github.io/farmacias-guardia/privacidad.html';
 
@@ -27,6 +27,9 @@ const List<_Tercero> _terceros = [
       'https://www.openstreetmap.org/copyright'),
   _Tercero('CartoCiudad — Instituto Geográfico Nacional', 'Búsqueda de poblaciones y situación de farmacias. CC BY 4.0.',
       'https://www.cartociudad.es'),
+  _Tercero('Nomenclátor — Instituto Geográfico Nacional',
+      'Municipios y nombres alternativos sin conexión. Obra derivada de NGMEP CC BY 4.0 ign.es.',
+      'https://api-features.ign.es/collections/namedplace'),
   _Tercero('Nominatim — OpenStreetMap',
       'Situación de algunas farmacias y límites municipales de Madrid y Zaragoza. Datos © colaboradores de OpenStreetMap (ODbL).',
       'https://nominatim.org'),
@@ -127,8 +130,8 @@ class _AcercaDePageState extends State<AcercaDePage> {
                       'al servidor de la app para calcular las farmacias más cercanas.'}\n'
                   '• Para dibujar el mapa se piden teselas al Instituto Geográfico Nacional. '
                   'El IGN recibe tu dirección IP y la zona mostrada.\n'
-                  '• Si buscas una población, el texto que escribes se envía a CartoCiudad (IGN) para obtener sus '
-                  'coordenadas. El último lugar o provincia elegidos a mano se guardan solo en el teléfono.\n'
+                  '• El buscador consulta primero el catálogo local. Si no encuentra resultados, envía el texto '
+                  'a CartoCiudad (IGN). El último lugar o provincia elegidos a mano se guardan solo en el teléfono.\n'
                   '• La app calcula tu provincia en el teléfono, sin conexión y sin enviarla. '
                   'Al pulsar el enlace al colegio, el sitio recibe la conexión del navegador y aplica su propia política. '
                   '«Llamar al colegio» abre la aplicación de teléfono.\n'

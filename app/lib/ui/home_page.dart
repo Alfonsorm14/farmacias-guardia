@@ -195,11 +195,26 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           );
         }
         final ubicacion = u!;
+        final provincias = await Provincias.cargar();
+        if (repositorio is SnapshotRepository && ubicacion.nombresLocalidad.isNotEmpty) {
+          final provincia = provincias.porIne(ubicacion.provinciaIne) ??
+              provincias.en(ubicacion.lat, ubicacion.lon);
+          if (provincia != null) {
+            final r = await repositorio.consultarProvincia(
+              provincia, provincias, ahora: ahora, dia: dia,
+              nombresLocalidad: ubicacion.nombresLocalidad,
+            );
+            proximoCambio = r.proximoCambio;
+            return (r, Reparto(
+              provincia: provincia, vecinas: provincias.vecinas(ubicacion.lat, ubicacion.lon),
+              propias: r.guardias, otras: const {},
+            ), provincias);
+          }
+        }
         final r = await (dia == null
             ? repositorio.ahora(ubicacion.lat, ubicacion.lon, ahora)
             : repositorio.dia(ubicacion.lat, ubicacion.lon, dia));
         proximoCambio = r.proximoCambio;
-        final provincias = await Provincias.cargar();
         return (r, provincias.repartir(ubicacion.lat, ubicacion.lon, r.guardias), provincias);
       } finally {
         if (mounted && generation == _queryGeneration && dia == null && _foreground) {
@@ -264,7 +279,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Future<void> _elegirLugar() async {
     final elegido = await Navigator.push<Object>(
       context,
-      MaterialPageRoute(builder: (_) => const ElegirLugarPage()),
+      MaterialPageRoute(builder: (_) => ElegirLugarPage(repositorio: widget.repositorio)),
     );
     await _aplicarEleccion(elegido);
   }

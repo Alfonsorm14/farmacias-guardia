@@ -52,6 +52,8 @@ class GuardiasEngine {
   late final Map<int, List<int>> _iniciosPorZona;
   final _fechasOficialesBaleares2027 = <int>{};
 
+  bool tieneTurnos(int indice) => _turnosPorFarmacia.containsKey(indice);
+
   /// Caja (latMin, lonMin, latMax, lonMax) de las fuentes de un solo municipio: solo respaldo si la
   /// instantánea no trae el polígono del término municipal.
   late final Map<String, (double, double, double, double)> _ambitoMunicipal;
@@ -339,7 +341,12 @@ class GuardiasEngine {
         }
       }
       for (final t in grupos.values) {
-        guardias.add(Guardia(farmacia: farmacias[idx], turno: _turno(t), distanciaKm: d));
+        final farmacia = farmacias[idx];
+        final hasta = _periodoPorFuente[farmacia.fuente?.id ?? '']?.$3;
+        guardias.add(Guardia(
+          farmacia: farmacia, turno: _turno(t), distanciaKm: d,
+          datosHasta: hasta == null ? null : DateTime.fromMillisecondsSinceEpoch(hasta * 60000, isUtc: true),
+        ));
       }
     });
 

@@ -166,11 +166,13 @@ class Guardia {
   final Turno turno;
   /// Nula en una consulta provincial sin un punto de partida.
   final double? distanciaKm;
+  final DateTime? datosHasta;
 
   const Guardia({
     required this.farmacia,
     required this.turno,
     required this.distanciaKm,
+    this.datosHasta,
   });
 }
 

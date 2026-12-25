@@ -3,17 +3,20 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../data/buscador.dart';
+import '../data/catalogo_lugares.dart';
+import '../data/provincias.dart';
+import '../data/repository.dart';
 import '../location.dart';
 import 'provincias.dart';
 
-/// Resultado especial: el usuario pide volver al GPS.
 const Ubicacion usarGps = Ubicacion(0, 0, '__gps__');
 
-/// Devuelve una [Ubicacion], [usarGps] o la provincia elegida.
+/// Devuelve un lugar, el selector de GPS o la provincia elegida.
 class ElegirLugarPage extends StatefulWidget {
   final BuscadorLugares? buscador;
+  final GuardiasRepository? repositorio;
 
-  const ElegirLugarPage({super.key, this.buscador});
+  const ElegirLugarPage({super.key, this.buscador, this.repositorio});
 
   @override
   State<ElegirLugarPage> createState() => _ElegirLugarPageState();
@@ -23,9 +26,33 @@ class _ElegirLugarPageState extends State<ElegirLugarPage> {
   late final BuscadorLugares _buscador = widget.buscador ?? BuscadorLugares();
   final _texto = TextEditingController();
   Timer? _espera;
-  List<Ubicacion> _resultados = const [];
+  (CatalogoLugares, Provincias)? _datos;
+  List<(Ubicacion, bool)> _resultados = const [];
+  int _revision = 0;
   bool _buscando = false;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _cargar();
+  }
+
+  Future<void> _cargar() async {
+    try {
+      final provincias = await Provincias.cargar();
+      final municipios = await CatalogoLugares.cargarMunicipios();
+      final repositorio = widget.repositorio;
+      final locales = repositorio is SnapshotRepository
+          ? await repositorio.localidadesConTurnos(provincias)
+          : const <Localidad>[];
+      if (!mounted) return;
+      setState(() => _datos = (CatalogoLugares(municipios, locales), provincias));
+      _alEscribir(_texto.text);
+    } catch (_) {
+      if (mounted) setState(() => _error = 'No se pudo cargar el catálogo de localidades.');
+    }
+  }
 
   @override
   void dispose() {
@@ -36,36 +63,67 @@ class _ElegirLugarPageState extends State<ElegirLugarPage> {
 
   void _alEscribir(String valor) {
     _espera?.cancel();
-    _espera = Timer(const Duration(milliseconds: 450), () => _buscar(valor));
+    final revision = ++_revision;
+    final datos = _datos;
+    if (datos == null) return;
+    final (catalogo, provincias) = datos;
+    final locales = catalogo.buscar(valor);
+    final ampliar = locales.isEmpty && placeKey(valor).length >= 3;
+    setState(() {
+      _error = null;
+      _buscando = ampliar;
+      _resultados = [
+        for (final l in locales)
+          (l.ubicacion(provincias), catalogo.tieneTurnos(l.ine, l.nombres)),
+      ];
+    });
+    if (ampliar) {
+      _espera = Timer(const Duration(milliseconds: 350), () => _buscarEnLinea(valor, revision, datos));
+    }
   }
 
-  Future<void> _buscar(String valor) async {
-    if (valor.trim().length < 3) {
-      setState(() => _resultados = const []);
-      return;
-    }
-    setState(() {
-      _buscando = true;
-      _error = null;
-    });
+  Future<void> _buscarEnLinea(String valor, int revision, (CatalogoLugares, Provincias) datos) async {
+    final (catalogo, provincias) = datos;
     try {
-      final r = await _buscador.buscar(valor);
-      if (!mounted || _texto.text != valor) return;
-      setState(() => _resultados = r);
+      final lugares = await _buscador.buscar(valor);
+      if (!mounted || _revision != revision) return;
+      setState(() {
+        _resultados = [
+          for (final lugar in lugares)
+            (lugar, catalogo.tieneTurnos(provincias.en(lugar.lat, lugar.lon)?.ine ?? '', lugar.nombresLocalidad)),
+        ];
+        if (_resultados.isEmpty) _error = 'No se encontraron localidades.';
+      });
     } catch (_) {
-      if (mounted) setState(() => _error = 'No se pudo buscar. Comprueba la conexión.');
+      if (mounted && _revision == revision) {
+        setState(() => _error = 'Sin resultados locales. No se pudo ampliar la búsqueda por Internet.');
+      }
     } finally {
-      if (mounted) setState(() => _buscando = false);
+      if (mounted && _revision == revision) setState(() => _buscando = false);
     }
   }
 
   Future<void> _elegirProvincia() async {
-    final p = await Navigator.push<Object>(context, MaterialPageRoute(builder: (_) => const ElegirProvinciaPage()));
-    if (p != null && mounted) Navigator.pop(context, p);
+    final provincia = await Navigator.push<Object>(context, MaterialPageRoute(builder: (_) => const ElegirProvinciaPage()));
+    if (provincia != null && mounted) Navigator.pop(context, provincia);
   }
+
+  Widget _fila(Ubicacion lugar, bool conTurnos) => ListTile(
+    leading: const Icon(Icons.place_outlined),
+    title: Text(lugar.etiqueta),
+    subtitle: Text(conTurnos ? 'Turnos en la app' : 'Enlace al colegio'),
+    onTap: () => Navigator.pop(context, lugar),
+  );
 
   @override
   Widget build(BuildContext context) {
+    final datos = _datos;
+    final porProvincia = <String, List<Localidad>>{};
+    if (datos != null && _texto.text.trim().isEmpty) {
+      for (final localidad in datos.$1.conTurnos) {
+        (porProvincia[localidad.ine] ??= []).add(localidad);
+      }
+    }
     return Scaffold(
       appBar: AppBar(title: const Text('Elegir lugar')),
       body: ListView(
@@ -80,35 +138,37 @@ class _ElegirLugarPageState extends State<ElegirLugarPage> {
             padding: const EdgeInsets.all(12),
             child: TextField(
               controller: _texto,
-              autofocus: false,
               textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _buscando
-                    ? const Padding(padding: EdgeInsets.all(12), child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)))
-                    : null,
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.search),
                 hintText: 'Busca una población (p. ej. Tudela)',
-                border: const OutlineInputBorder(),
+                border: OutlineInputBorder(),
               ),
               onChanged: _alEscribir,
-              onSubmitted: _buscar,
+              onSubmitted: _alEscribir,
             ),
           ),
-          if (_error != null) Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(_error!)),
-          for (final r in _resultados)
-            ListTile(leading: const Icon(Icons.place), title: Text(r.etiqueta), onTap: () => Navigator.pop(context, r)),
+          if ((datos == null || _buscando) && _error == null)
+            const Center(child: CircularProgressIndicator()),
+          if (_error case final error?)
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(error)),
+          for (final (lugar, conTurnos) in _resultados) _fila(lugar, conTurnos),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.my_location),
             title: const Text('Usar mi ubicación (GPS)'),
             onTap: () => Navigator.pop(context, usarGps),
           ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
-            child: Text('Zonas con datos oficiales cargados:'),
-          ),
-          for (final l in lugaresConDatos)
-            ListTile(leading: const Icon(Icons.place_outlined), title: Text(l.etiqueta), onTap: () => Navigator.pop(context, l)),
+          if (datos != null)
+            for (final p in datos.$2.todas)
+              if (porProvincia[p.ine] case final localidades?)
+                ExpansionTile(
+                  title: Text(p.nombre),
+                  subtitle: const Text('Turnos en la app'),
+                  children: [
+                    for (final l in localidades) _fila(l.ubicacion(datos.$2), true),
+                  ],
+                ),
         ],
       ),
     );

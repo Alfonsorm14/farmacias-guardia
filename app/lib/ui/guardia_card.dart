@@ -93,6 +93,12 @@ class GuardiaCard extends StatelessWidget {
             Text(
               [f.direccion, if (f.localidad != null) f.localidad!].join(' · '),
             ),
+            if (f.fuente case final fuente?)
+              Text(
+                'Fuente: ${fuente.editor}'
+                '${guardia.datosHasta == null ? '' : ' · Turnos de la fuente publicados hasta el ${DateFormat('d/M/y', 'es_ES').format(enMadrid(guardia.datosHasta!))}'}',
+                style: tema.textTheme.bodySmall,
+              ),
             const SizedBox(height: 6),
             Wrap(
               spacing: 6,
