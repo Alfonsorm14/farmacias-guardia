@@ -201,17 +201,18 @@ class Provincias {
     return ((t.latMin + t.latMax) / 2, (t.lonMin + t.lonMax) / 2);
   }
 
-  /// Provincia de un punto. El margen para playas y puertos se desactiva
-  /// cerca de las fronteras terrestres.
+  /// Provincia de un punto. El margen para playas y puertos se desactiva a menos de
+  /// 300 m de una frontera terrestre y se recupera poco a poco hasta los 500 m.
   Provincia? en(double lat, double lon) {
     final dentro = _inside(lat, lon);
     if (dentro != null) return dentro;
     final frontera = _fronterasTerrestres;
-    if (frontera == null ||
-        frontera.distanciaKm(lat, lon, _margenFronteraKm, cerrar: false).isFinite) {
-      return null;
-    }
-    return _nearest(lat, lon, _margenCosteroKm);
+    if (frontera == null) return null;
+    final d = frontera.distanciaKm(lat, lon, _margenFronteraKm, cerrar: false);
+    if (d < _margenCosteroKm) return null;
+    // Se descuentan 200 m, más que el error de ambos trazados (100 y 50 m): un punto
+    // del otro lado nunca queda tan cerca del recinto español.
+    return _nearest(lat, lon, d.isFinite ? d - 0.2 : _margenCosteroKm);
   }
 
   Provincia? _inside(double lat, double lon) {

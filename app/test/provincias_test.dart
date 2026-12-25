@@ -166,6 +166,15 @@ void main() {
       expect(provincias.vecinas(40.4168, -3.7038), isEmpty); // Puerta del Sol
     });
 
+    test('la costa a 300-500 m de una frontera conserva su provincia', () {
+      expect(provincias.en(35.8740, -5.3400), ine('51')); // playa del Tarajal
+      expect(provincias.en(35.2750, -2.9290), ine('52'));
+      expect(provincias.en(43.3820, -1.7945), ine('20')); // Hondarribia
+      for (final (lat, lon) in [(43.3585, -1.7745), (42.0280, -8.6440), (37.1940, -7.4155)]) {
+        expect(provincias.en(lat, lon), isNull, reason: 'Hendaya, Valença y Vila Real: $lat, $lon');
+      }
+    });
+
     test('la frontera terrestre ofrece la provincia cercana sin asignar el punto', () {
       expect(provincias.fronteraCercana(42.46420, 2.86330), ine('17'));
       expect(provincias.fronteraCercana(39.180311, -7.169566), ine('06'));
