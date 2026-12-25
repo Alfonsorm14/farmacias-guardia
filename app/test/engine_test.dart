@@ -157,7 +157,7 @@ void main() {
     expect(r.guardias.every((g) => g.turno.activoEn(DateTime.utc(2026, 1, 1, 22))), isTrue);
     // Ordenadas por distancia
     for (var i = 1; i < r.guardias.length; i++) {
-      expect(r.guardias[i].distanciaKm, greaterThanOrEqualTo(r.guardias[i - 1].distanciaKm));
+      expect(r.guardias[i].distanciaKm, greaterThanOrEqualTo(r.guardias[i - 1].distanciaKm!));
     }
   });
 

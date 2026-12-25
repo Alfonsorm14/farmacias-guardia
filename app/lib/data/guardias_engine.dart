@@ -199,8 +199,8 @@ class GuardiasEngine {
       ? null
       : DateTime.fromMillisecondsSinceEpoch(turnos.map((t) => t.finMin).reduce(math.max) * 60000, isUtc: true);
 
-  Map<int, double> _cercanas(double lat, double lon, double radioKm) {
-    final out = <int, double>{};
+  Map<int, double?> _cercanas(double lat, double lon, double radioKm) {
+    final out = <int, double?>{};
     for (var i = 0; i < farmacias.length; i++) {
       final f = farmacias[i];
       if (!f.tieneCoordenadas || !_turnosPorFarmacia.containsKey(i)) continue;
@@ -248,8 +248,46 @@ class GuardiasEngine {
     String mensajeSinPublicar = 'Aún no hay turnos oficiales publicados para esta fecha',
     String mensajeAnterior = 'No tenemos los turnos oficiales de esa fecha',
     String mensajeZonaSinPublicar = 'Sin turnos oficiales publicados para tu zona en esta fecha',
+  }) => _consultar(
+    _cercanas(lat, lon, radioKm),
+    desde,
+    hasta,
+    porProvincia: false,
+    mensajeSinFecha: mensajeSinFecha,
+    mensajeSinPublicar: mensajeSinPublicar,
+    mensajeAnterior: mensajeAnterior,
+    mensajeZonaSinPublicar: mensajeZonaSinPublicar,
+  );
+
+  /// Turnos de las farmacias de la provincia, sin radio ni punto de partida.
+  ResultadoGuardias consultarProvincia({
+    required Iterable<int> indices,
+    required DateTime desde,
+    DateTime? hasta,
+  }) => _consultar(
+    {
+      for (final idx in indices)
+        if (_turnosPorFarmacia.containsKey(idx)) idx: null,
+    },
+    desde,
+    hasta,
+    porProvincia: true,
+    mensajeSinFecha: 'Sin datos oficiales para esta fecha',
+    mensajeSinPublicar: 'Aún no hay turnos oficiales publicados para esta fecha',
+    mensajeAnterior: 'No tenemos los turnos oficiales de esa fecha',
+    mensajeZonaSinPublicar: 'Sin turnos oficiales publicados para tu zona en esta fecha',
+  );
+
+  ResultadoGuardias _consultar(
+    Map<int, double?> cercanas,
+    DateTime desde,
+    DateTime? hasta, {
+    required bool porProvincia,
+    required String mensajeSinFecha,
+    required String mensajeSinPublicar,
+    required String mensajeAnterior,
+    required String mensajeZonaSinPublicar,
   }) {
-    final cercanas = _cercanas(lat, lon, radioKm);
     if (cercanas.isEmpty) {
       return const ResultadoGuardias(
         cobertura: false,
@@ -307,7 +345,7 @@ class GuardiasEngine {
 
     final sinCoordenadas = <Farmacia>[];
     var respaldoSinCoordenadas = false;
-    for (var i = 0; i < farmacias.length; i++) {
+    for (var i = 0; !porProvincia && i < farmacias.length; i++) {
       if (farmacias[i].tieneCoordenadas) continue;
       final ts = _turnosPorFarmacia[i];
       if (ts == null) continue;
@@ -328,7 +366,7 @@ class GuardiasEngine {
         final t = proyectar(original);
         if (!elegible(t)) continue;
         final local = cercanas.containsKey(t.farmacia) ||
-            (!farmacias[t.farmacia].tieneCoordenadas && zonasCercanas.contains(t.zona));
+            (!porProvincia && !farmacias[t.farmacia].tieneCoordenadas && zonasCercanas.contains(t.zona));
         if (!local) continue;
         for (final boundary in [t.inicioMin, t.finMin]) {
           if (boundary > ini && (siguiente == null || boundary < siguiente)) siguiente = boundary;
@@ -357,8 +395,8 @@ class GuardiasEngine {
     // ¿La zona de la farmacia más cercana tiene turnos publicados para la fecha? Si no (p. ej.
     // agrupaciones de Murcia con solo enero publicado), lo que se muestra es de zonas vecinas.
     String? aviso;
-    if (fechaCubierta) {
-      final masCercana = cercanas.entries.reduce((a, b) => a.value <= b.value ? a : b).key;
+    if (fechaCubierta && !porProvincia) {
+      final masCercana = cercanas.entries.reduce((a, b) => a.value! <= b.value! ? a : b).key;
       final propias = _zonasPorFarmacia[masCercana] ?? const <int>{};
       // Publicada = dentro del periodo de la zona y con turnos a menos de 7 días (Yecla publica
       // enero y agosto: marzo no está publicado aunque caiga entre los dos).
@@ -380,12 +418,19 @@ class GuardiasEngine {
       }
     }
 
-    if (fin == ini) {
-      guardias.sort((a, b) => a.distanciaKm.compareTo(b.distanciaKm));
+    if (porProvincia) {
+      guardias.sort((a, b) {
+        final localidad = (a.farmacia.localidad ?? '').compareTo(b.farmacia.localidad ?? '');
+        if (localidad != 0) return localidad;
+        final inicio = a.turno.inicio.compareTo(b.turno.inicio);
+        return inicio != 0 ? inicio : a.farmacia.titular.compareTo(b.farmacia.titular);
+      });
+    } else if (fin == ini) {
+      guardias.sort((a, b) => a.distanciaKm!.compareTo(b.distanciaKm!));
     } else {
       guardias.sort((a, b) {
         final c = a.turno.inicio.compareTo(b.turno.inicio);
-        return c != 0 ? c : a.distanciaKm.compareTo(b.distanciaKm);
+        return c != 0 ? c : a.distanciaKm!.compareTo(b.distanciaKm!);
       });
     }
     return ResultadoGuardias(

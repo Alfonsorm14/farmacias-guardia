@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,7 @@ import 'package:farmacias_guardia/ui/cobertura.dart';
 import 'package:farmacias_guardia/ui/elegir_lugar.dart';
 import 'package:farmacias_guardia/ui/guardia_card.dart';
 import 'package:farmacias_guardia/ui/home_page.dart';
+import 'package:farmacias_guardia/ui/mapa.dart';
 import 'package:farmacias_guardia/ui/provincias.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -84,8 +86,10 @@ void main() {
       expect(con(ModoProvincia.enlace), hasLength(46));
     });
 
-    test('el aviso legal de Gipuzkoa pide enlazar a la portada', () {
+    test('Gipuzkoa usa la portada y su teléfono público; Ceuta, su buscador', () {
       expect(ine('20').web, 'https://www.cofgipuzkoa.eus/');
+      expect(ine('20').telefono, '943429114');
+      expect(ine('51').web, 'https://cofceuta.com/farmacias-de-guardia/');
     });
 
     test('la búsqueda ignora tildes y acepta los dos nombres', () {
@@ -117,18 +121,23 @@ void main() {
       ('Melilla', 35.2923, -2.9381, '52'),
       ('Las Palmas', 28.1235, -15.4363, '35'),
       ('Santa Cruz de Tenerife', 28.4636, -16.2518, '38'),
+      ('Irun', 43.3382, -1.7893, '20'),
+      ('Tui', 42.0476, -8.6459, '36'),
+      ('La Línea de la Concepción', 36.1681, -5.3471, '11'),
       // Enclaves.
       ('Petilla de Aragón', 42.4590, -1.0936, '31'),
       ('Ademuz', 40.0610, -1.2860, '46'),
       ('Valle de Villaverde', 43.2528, -3.2886, '39'),
       ('Orduña', 42.9957, -3.0089, '48'),
       ('Llívia', 42.4647, 1.9806, '17'),
+      ('Berzosilla', 42.7800, -4.0363, '34'),
       // Islas pequeñas.
       ('Formentera', 38.7067, 1.4320, '07'),
       ('La Graciosa', 29.2306, -13.5030, '35'),
       ('El Hierro', 27.8096, -17.9150, '38'),
       ('Tabarca', 38.1655, -0.4805, '03'),
       ('Islas Cíes', 42.2230, -8.9040, '36'),
+      ('Isla de Alborán', 35.9390, -3.0350, '04'),
     ]) {
       test('$lugar → ${ine(codigo).nombre}', () => expect(provincias.en(lat, lon)?.nombre, ine(codigo).nombre));
     }
@@ -142,13 +151,25 @@ void main() {
       ('Elvas (Portugal)', 38.8815, -7.1628),
       ('Andorra la Vella', 42.5063, 1.5218),
       ('Gibraltar', 36.1300, -5.3480),
+      ('Ayuntamiento de Le Perthus (Francia)', 42.46420, 2.86330),
+      ('El Marco (Portugal)', 39.180311, -7.169566),
     ]) {
-      test('$lugar está fuera de España', () => expect(provincias.en(lat, lon), isNull));
+      test('$lugar está fuera de España', () {
+        expect(provincias.en(lat, lon), isNull);
+        expect(provincias.vecinas(lat, lon), isEmpty);
+      });
     }
 
     test('a menos de 2 km del límite ofrece la vecina; lejos, no', () {
       expect(provincias.vecinas(42.5764, -2.8469), [ine('01')]); // Haro (La Rioja), a 600 m de Álava
+      expect(provincias.vecinas(42.7800, -4.0363), [ine('39'), ine('09')]); // Berzosilla
       expect(provincias.vecinas(40.4168, -3.7038), isEmpty); // Puerta del Sol
+    });
+
+    test('la frontera terrestre ofrece la provincia cercana sin asignar el punto', () {
+      expect(provincias.fronteraCercana(42.46420, 2.86330), ine('17'));
+      expect(provincias.fronteraCercana(39.180311, -7.169566), ine('06'));
+      expect(provincias.fronteraCercana(38.7223, -9.1393), isNull);
     });
   });
 
@@ -174,12 +195,43 @@ void main() {
       });
     }
 
-    testWidgets('Navarra sin turnos vigentes para la fecha muestra también el enlace', (tester) async {
+    testWidgets('Navarra sin turnos vigentes ofrece el mismo enlace en lista y mapa', (tester) async {
+      final abiertos = <String>[];
+      _canal(tester, _canalEnlaces, (c) async {
+        abiertos.add((c.arguments as Map)['url'] as String);
+        return true;
+      });
       await tester.pumpWidget(_home(_repo([_pamplona]),
-          en: const Ubicacion(42.8169, -1.6432, 'Pamplona'), ahora: DateTime.utc(2027, 1, 10, 12)));
+          en: const Ubicacion(42.8169, -1.6432, 'Pamplona'), ahora: DateTime.utc(2027, 1, 1, 9)));
       await tester.pumpAndSettle();
       expect(find.textContaining('Aún no hay turnos oficiales'), findsOneWidget);
       expect(find.text(ine('31').colegio), findsOneWidget);
+      await tester.tap(find.byTooltip('Ver mapa'));
+      await tester.pump();
+      expect(tester.widget<MapaGuardias>(find.byType(MapaGuardias)).guardias, isEmpty);
+      await tester.tap(find.text('Ver colegio'));
+      await tester.pump();
+      expect(abiertos, [ine('31').web]);
+    });
+
+    testWidgets('el mapa identifica las guardias de Alicante desde Murcia', (tester) async {
+      final semantica = tester.ensureSemantics();
+      try {
+        final murcia = _farmacia('MURCIA', 37.9922, -1.1307);
+        final orihuela = _farmacia('ORIHUELA', 38.0848, -0.9440);
+        await tester.pumpWidget(_home(_repo([murcia, orihuela]),
+            en: const Ubicacion(37.9922, -1.1307, 'Murcia')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Ver mapa'));
+        await tester.pumpAndSettle();
+        final mapa = tester.widget<MapaGuardias>(find.byType(MapaGuardias));
+        expect(mapa.guardias.single.farmacia, murcia);
+        expect(mapa.otras[ine('03').nombre]!.single.farmacia, orihuela);
+        expect(find.text('Otra provincia: Alicante/Alacant'), findsOneWidget);
+        expect(find.bySemanticsLabel('Farmacia ORIHUELA, Alicante/Alacant (otra provincia)'), findsOneWidget);
+      } finally {
+        semantica.dispose();
+      }
     });
 
     testWidgets('Alcalá de Henares: enlace al colegio de Madrid', (tester) async {
@@ -203,6 +255,19 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Parece que estás fuera de España'), findsOneWidget);
       expect(find.byType(PanelColegio), findsNothing);
+    });
+
+    testWidgets('junto a la frontera ofrece el colegio español en la lista y el mapa', (tester) async {
+      await tester.pumpWidget(_home(_repo([_pamplona]),
+          en: const Ubicacion(42.46420, 2.86330, 'Le Perthus')));
+      await tester.pumpAndSettle();
+      expect(find.text('Estás junto a la frontera'), findsOneWidget);
+      expect(find.text(ine('17').colegio), findsOneWidget);
+      await tester.tap(find.byTooltip('Ver mapa'));
+      await tester.pumpAndSettle();
+      expect(find.byType(MapaGuardias), findsOneWidget);
+      expect(find.text('Estás junto a la frontera'), findsOneWidget);
+      expect(find.text('Ver colegio'), findsOneWidget);
     });
   });
 
@@ -235,15 +300,96 @@ void main() {
       });
     }
 
-    testWidgets('elegir un lugar después de una provincia vuelve a los turnos', (tester) async {
+    testWidgets('elegir Alicante muestra todos sus turnos, permite cambiar la fecha y recuerda la provincia',
+        (tester) async {
+      const fuente = Fuente(id: 'COF-ALICANTE', editor: 'COF', url: '', licencia: '');
+      const sinCoordenadas = Farmacia(
+        id: 'sin-coordenadas',
+        titular: 'ALICANTE SIN COORDENADAS',
+        direccion: 'Calle de prueba',
+        localidad: 'Alicante',
+        fuente: fuente,
+      );
+      final denia = _farmacia('DÉNIA', 38.8408, 0.1057);
+      final murcia = _farmacia('MURCIA', 37.9922, -1.1307);
+      final repo = _repo([sinCoordenadas, denia, murcia]);
+      _canal(tester, _canalGps, (_) async => false);
+      await tester.pumpWidget(_home(repo));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Elegir provincia'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'alacant');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Alicante/Alacant'));
+      await tester.pumpAndSettle();
+      final fichas = tester.widgetList<GuardiaCard>(find.byType(GuardiaCard));
+      expect(fichas.map((f) => f.guardia.farmacia), unorderedEquals([sinCoordenadas, denia]));
+      expect(fichas.every((f) => f.guardia.distanciaKm == null), isTrue);
+      expect(find.byType(PanelColegio), findsNothing);
+      expect(tester.widget<IconButton>(find.byWidgetPredicate(
+        (w) => w is IconButton && w.tooltip == 'Elegir fecha',
+      )).onPressed, isNotNull);
+      await tester.tap(find.byTooltip('Ver mapa'));
+      await tester.pumpAndSettle();
+      final mapa = tester.widget<MapaGuardias>(find.byType(MapaGuardias));
+      expect(mapa.ubicacion, isNull);
+      expect(mapa.guardias, hasLength(2));
+      expect(find.byIcon(Icons.my_location), findsNothing);
+      await tester.tap(find.byTooltip('Ver lista'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pasado'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GuardiaCard), findsNothing);
+      expect(find.text(ine('03').colegio), findsOneWidget);
+      expect(await leerUltimaProvincia(), '03');
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_home(repo));
+      await tester.pumpAndSettle();
+      expect(find.byType(GuardiaCard), findsNWidgets(2));
+    });
+
+    testWidgets('una respuesta de GPS pendiente no sustituye la provincia elegida',
+        (tester) async {
+      final posicion = Completer<Object?>();
+      _canal(tester, _canalGps, (c) async => switch (c.method) {
+        'isLocationServiceEnabled' => true,
+        'checkPermission' => 2,
+        'getCurrentPosition' => posicion.future,
+        _ => null,
+      });
+      await tester.pumpWidget(_home(_repo([_pamplona])));
+      await tester.pump();
+      await tester.tap(find.text('Elegir provincia'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'alava');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Araba/Álava'));
+      await tester.pumpAndSettle();
+      posicion.complete({'latitude': 42.8169, 'longitude': -1.6432});
+      await tester.pumpAndSettle();
+      expect(find.text(ine('01').colegio), findsOneWidget);
+      expect(find.text('Tu ubicación'), findsNothing);
+    });
+
+    testWidgets('elegir un lugar después de una provincia calcula las distancias', (tester) async {
       _canal(tester, _canalGps, (c) async => c.method == 'isLocationServiceEnabled');
       await guardarUltimaProvincia('31');
       await tester.pumpWidget(_home(_repo([_pamplona])));
       await tester.pumpAndSettle();
-      expect(find.text(ine('31').colegio), findsOneWidget);
+      expect(tester.widget<GuardiaCard>(find.byType(GuardiaCard)).guardia.distanciaKm, isNull);
+      await tester.tap(find.text('Cambiar'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Pamplona / Iruña'),
+        200,
+        scrollable: find.descendant(
+          of: find.byType(ElegirLugarPage),
+          matching: find.byType(Scrollable),
+        ).first,
+      );
       await tester.tap(find.text('Pamplona / Iruña'));
       await tester.pumpAndSettle();
-      expect(find.byType(GuardiaCard), findsOneWidget);
+      expect(tester.widget<GuardiaCard>(find.byType(GuardiaCard)).guardia.distanciaKm, 0);
       expect(find.byType(PanelColegio), findsNothing);
     });
   });

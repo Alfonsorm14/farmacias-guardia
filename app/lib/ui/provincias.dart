@@ -11,23 +11,41 @@ const Map<ModoProvincia, String> gruposProvincias = {
   ModoProvincia.enlace: 'Enlace al colegio',
 };
 
+Future<void> _abrir(BuildContext context, Uri uri, String error) async {
+  var ok = false;
+  try {
+    ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } catch (_) {
+    // Sin navegador o sin teléfono: se avisa abajo.
+  }
+  if (!ok && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+  }
+}
+
+class BotonWebColegio extends StatelessWidget {
+  final Provincia provincia;
+  final String etiqueta;
+
+  const BotonWebColegio({
+    super.key,
+    required this.provincia,
+    this.etiqueta = 'Ver farmacias de guardia',
+  });
+
+  @override
+  Widget build(BuildContext context) => FilledButton.icon(
+        onPressed: () => _abrir(context, Uri.parse(provincia.web), 'No se pudo abrir ${provincia.web}'),
+        icon: const Icon(Icons.open_in_new),
+        label: Text(etiqueta),
+      );
+}
+
 /// Colegio de una provincia: nombre, web de guardias y teléfono. Se ve también sin conexión.
 class PanelColegio extends StatelessWidget {
   final Provincia provincia;
 
   const PanelColegio({super.key, required this.provincia});
-
-  Future<void> _abrir(BuildContext context, Uri uri, String error) async {
-    var ok = false;
-    try {
-      ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {
-      // Sin navegador o sin teléfono: se avisa abajo.
-    }
-    if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,11 +70,7 @@ class PanelColegio extends StatelessWidget {
                   : 'Consulta también la web oficial de guardias de esta provincia.',
             ),
             const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: () => _abrir(context, Uri.parse(provincia.web), 'No se pudo abrir ${provincia.web}'),
-              icon: const Icon(Icons.open_in_new),
-              label: const Text('Ver farmacias de guardia'),
-            ),
+            BotonWebColegio(provincia: provincia),
             if (telefono != null) ...[
               const SizedBox(height: 12),
               Text('Teléfono del colegio: $telefono'),

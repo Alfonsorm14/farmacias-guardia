@@ -1,7 +1,8 @@
 # Webs de guardias por provincia
 
-Catálogo: `app/assets/provincias.json`. Comprobadas con un script el 24/12/2026. Los teléfonos constan en el
-[directorio del Consejo General](https://www.farmaceuticos.com/el-consejo-general/consejo-general/colegios-farmaceuticos/).
+Catálogo: `app/assets/provincias.json`. Comprobadas con un script el 24/12/2026. Los teléfonos proceden del
+[directorio del Consejo General](https://www.farmaceuticos.com/el-consejo-general/consejo-general/colegios-farmaceuticos/)
+o de la web del colegio indicada en la tabla. Ceuta y Gipuzkoa se revisaron de nuevo el 25/12/2026.
 
 | INE | Provincia | Modo | Dirección final | HTTP | Nota |
 |---|---|---|---|---|---|
@@ -24,7 +25,7 @@ Catálogo: `app/assets/provincias.json`. Comprobadas con un script el 24/12/2026
 | 17 | Girona | enlace | https://www.cofgi.org/farmacies/farmacies-de-guardia | 200 |  |
 | 18 | Granada | enlace | https://www.cofgranada.com/Paginas/Farmacias_Guardia.asp | 200 |  |
 | 19 | Guadalajara | enlace | https://farmaciasdeguardia.cofcam.es/ | 200 | buscador del Consejo de Colegios de Castilla-La Mancha |
-| 20 | Gipuzkoa | enlace | https://www.cofgipuzkoa.eus/ | 200 | portada, por su aviso legal |
+| 20 | Gipuzkoa | enlace | https://www.cofgipuzkoa.eus/ | 200 | portada, por su aviso legal. Teléfono de la [página de contacto](https://www.cofgipuzkoa.eus/contacto/) |
 | 21 | Huelva | enlace | https://cofhuelva.org/cuadro-de-guardias | 200 |  |
 | 22 | Huesca | enlace | https://www.cofhuesca.com/farmacias-de-guardia | 200 |  |
 | 23 | Jaén | enlace | https://www.farmaceuticosdejaen.es/Paginas/Farmacias_Guardia.asp | 200 |  |
@@ -55,5 +56,5 @@ Catálogo: `app/assets/provincias.json`. Comprobadas con un script el 24/12/2026
 | 48 | Bizkaia | enlace | https://www.cofbizkaia.eus/farmacia_de_guardia/ | 200 |  |
 | 49 | Zamora | enlace | https://cofzamora.es/ | 200 | portada: muestra las guardias del momento |
 | 50 | Zaragoza | parcial | https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=50 | 200 | buscador del Consejo General (enlace general) |
-| 51 | Ceuta | enlace | https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=51 | 200 | buscador del Consejo General (enlace general) |
+| 51 | Ceuta | enlace | https://cofceuta.com/farmacias-de-guardia/ | 200 | buscador del colegio |
 | 52 | Melilla | enlace | https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=52 | 200 | buscador del Consejo General (enlace general) |

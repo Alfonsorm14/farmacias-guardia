@@ -69,6 +69,12 @@ class Fuente {
     this.termino,
     this.ambito,
   });
+
+  /// La nota anterior de Alicante también puede llegar en instantáneas guardadas.
+  String get licenciaVisible => licencia == 'Datos proporcionados por el COF de Alicante para uso informativo'
+      ? 'Turnos publicados por el Colegio Oficial de Farmacéuticos de Alicante en su web. '
+          'Autorización de reutilización solicitada'
+      : licencia;
 }
 
 /// Estado de los datos de un ámbito (pantalla "¿Dónde funciona?" y bienvenida).
@@ -158,7 +164,8 @@ class Turno {
 class Guardia {
   final Farmacia farmacia;
   final Turno turno;
-  final double distanciaKm;
+  /// Nula en una consulta provincial sin un punto de partida.
+  final double? distanciaKm;
 
   const Guardia({
     required this.farmacia,

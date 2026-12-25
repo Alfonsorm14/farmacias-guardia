@@ -24,6 +24,7 @@ class Provincia {
   final String colegio;
   final String? telefono;
   final String web;
+  final String? alcance;
   final ModoProvincia modo;
 
   const Provincia({
@@ -33,6 +34,7 @@ class Provincia {
     required this.web,
     required this.modo,
     this.telefono,
+    this.alcance,
     this.alias = const [],
   });
 
@@ -43,6 +45,7 @@ class Provincia {
         colegio: j['colegio'] as String,
         telefono: j['telefono'] as String?,
         web: j['web'] as String,
+        alcance: j['alcance'] as String?,
         modo: ModoProvincia.values.byName(j['modo'] as String),
       );
 
@@ -95,7 +98,7 @@ class _Territorio {
   }
 
   /// Distancia al límite en km, o infinito si pasa de [maximo].
-  double distanciaKm(double lat, double lon, double maximo) {
+  double distanciaKm(double lat, double lon, double maximo, {bool cerrar = true}) {
     const kmPorGrado = 6371 * math.pi / 180;
     final kx = kmPorGrado * math.cos(lat * math.pi / 180);
     final mLat = maximo / kmPorGrado, mLon = maximo / kx;
@@ -104,8 +107,9 @@ class _Territorio {
     }
     var mejor = double.infinity; // al cuadrado
     for (final a in anillos) {
-      var x1 = (a[a.length - 1] - lon) * kx, y1 = (a[a.length - 2] - lat) * kmPorGrado;
-      for (var i = 0; i < a.length; i += 2) {
+      final inicio = cerrar ? a.length - 2 : 0;
+      var x1 = (a[inicio + 1] - lon) * kx, y1 = (a[inicio] - lat) * kmPorGrado;
+      for (var i = cerrar ? 0 : 2; i < a.length; i += 2) {
         final x2 = (a[i + 1] - lon) * kx, y2 = (a[i] - lat) * kmPorGrado;
         final dx = x2 - x1, dy = y2 - y1;
         final largo = dx * dx + dy * dy;
@@ -117,7 +121,7 @@ class _Territorio {
       }
     }
     final d = math.sqrt(mejor);
-    return d <= maximo ? d : double.infinity;
+    return d < maximo ? d : double.infinity;
   }
 }
 
@@ -125,23 +129,44 @@ class Provincias {
   /// Las 52, por orden alfabético.
   final List<Provincia> todas;
   final Map<String, _Territorio> _territorios;
+  final _Territorio? _fronterasTerrestres;
 
-  /// Margen para puertos, playas y el redondeo de los límites (simplificados a 100 m).
-  static const double margenKm = 0.3;
+  static const _margenCosteroKm = 0.3;
+  // Incluye el margen y el error de simplificación de ambos trazados.
+  static const _margenFronteraKm = 0.5;
 
   /// A menos de esta distancia de un límite se ofrece también la provincia vecina.
   static const double cercaDelLimiteKm = 2;
 
-  Provincias._(this.todas, this._territorios);
+  /// Ámbitos de las fuentes provinciales o municipales que incluye la instantánea.
+  /// También identifican la provincia de sus farmacias sin coordenadas.
+  static const _provinciaPorFuente = {
+    'COF-ALICANTE': '03',
+    'IB-CAIB-2026': '07',
+    'MAD-AYTO-DATOSABIERTOS': '28',
+    'MU-BORM-2026': '30',
+    'NA-DATOSABIERTOS': '31',
+    'ZGZ-AYTO': '50',
+  };
+
+  Provincias._(this.todas, this._territorios, this._fronterasTerrestres);
 
   factory Provincias.desdeJson(String catalogo, String limites) {
     final todas = [
       for (final p in jsonDecode(catalogo) as List) Provincia.desdeJson(p as Map<String, dynamic>),
     ]..sort((a, b) => sinTildes(a.nombre).compareTo(sinTildes(b.nombre)));
-    final geo = (jsonDecode(limites) as Map<String, dynamic>)['provincias'] as Map<String, dynamic>;
-    return Provincias._(todas, {
-      for (final e in geo.entries) e.key: _Territorio([for (final a in e.value as List) _anillo(a as List)]),
-    });
+    final json = jsonDecode(limites) as Map<String, dynamic>;
+    final geo = json['provincias'] as Map<String, dynamic>;
+    final fronteras = json['fronteras_terrestres'] as List?;
+    return Provincias._(
+      todas,
+      {
+        for (final e in geo.entries) e.key: _Territorio([for (final a in e.value as List) _anillo(a as List)]),
+      },
+      fronteras == null || fronteras.isEmpty
+          ? null
+          : _Territorio([for (final linea in fronteras) _anillo(linea as List)]),
+    );
   }
 
   /// [lat, lon, Δlat, Δlon, ...] en diezmilésimas de grado.
@@ -171,23 +196,63 @@ class Provincias {
 
   Provincia? porIne(String? ine) => todas.where((p) => p.ine == ine).firstOrNull;
 
-  /// Provincia de un punto; null si está fuera de España.
+  (double, double) centro(Provincia provincia) {
+    final t = _territorios[provincia.ine]!;
+    return ((t.latMin + t.latMax) / 2, (t.lonMin + t.lonMax) / 2);
+  }
+
+  /// Provincia de un punto. El margen para playas y puertos se desactiva
+  /// cerca de las fronteras terrestres.
   Provincia? en(double lat, double lon) {
+    final dentro = _inside(lat, lon);
+    if (dentro != null) return dentro;
+    final frontera = _fronterasTerrestres;
+    if (frontera == null ||
+        frontera.distanciaKm(lat, lon, _margenFronteraKm, cerrar: false).isFinite) {
+      return null;
+    }
+    return _nearest(lat, lon, _margenCosteroKm);
+  }
+
+  Provincia? _inside(double lat, double lon) {
     for (final p in todas) {
       if (_territorios[p.ine]!.contiene(lat, lon)) return p;
     }
+    return null;
+  }
+
+  Provincia? _nearest(double lat, double lon, double maximo) {
     Provincia? cercana;
     var mejor = double.infinity;
     for (final p in todas) {
-      final d = _territorios[p.ine]!.distanciaKm(lat, lon, margenKm);
+      final d = _territorios[p.ine]!.distanciaKm(lat, lon, maximo);
       if (d < mejor) (mejor, cercana) = (d, p);
     }
     return cercana;
   }
 
+  Provincia? _locatedPharmacy(Farmacia f) => f.tieneCoordenadas
+      ? _inside(f.lat!, f.lon!) ?? _nearest(f.lat!, f.lon!, _margenCosteroKm)
+      : null;
+
+  Provincia? deFarmacia(Farmacia f) =>
+      _locatedPharmacy(f) ?? porIne(_provinciaPorFuente[f.fuente?.id]);
+
+  /// Un punto sin recinto, junto a la frontera, puede consultar el lado español.
+  Provincia? fronteraCercana(double lat, double lon) {
+    final frontera = _fronterasTerrestres;
+    if (frontera == null ||
+        !frontera.distanciaKm(lat, lon, _margenCosteroKm, cerrar: false).isFinite) {
+      return null;
+    }
+    return _nearest(lat, lon, _margenFronteraKm);
+  }
+
   /// Otras provincias a menos de 2 km, de la más cercana a la más lejana.
-  List<Provincia> vecinas(double lat, double lon) {
-    final propia = en(lat, lon);
+  List<Provincia> vecinas(double lat, double lon) => _vecinas(lat, lon, en(lat, lon));
+
+  List<Provincia> _vecinas(double lat, double lon, Provincia? propia) {
+    if (propia == null) return const [];
     final cerca = <(double, Provincia)>[
       for (final p in todas)
         if (p != propia)
@@ -202,15 +267,14 @@ class Provincias {
     final propias = <Guardia>[];
     final otras = <Provincia, List<Guardia>>{};
     for (final g in guardias) {
-      final f = g.farmacia;
-      final suya = f.tieneCoordenadas ? en(f.lat!, f.lon!) : null;
+      final suya = _locatedPharmacy(g.farmacia);
       if (suya == null || suya == provincia) {
         propias.add(g);
       } else {
         (otras[suya] ??= []).add(g);
       }
     }
-    return Reparto(provincia: provincia, vecinas: vecinas(lat, lon), propias: propias, otras: otras);
+    return Reparto(provincia: provincia, vecinas: _vecinas(lat, lon, provincia), propias: propias, otras: otras);
   }
 }
 

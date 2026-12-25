@@ -8,6 +8,7 @@
 //      -simplify dp interval=100 keep-shapes -clean -filter-islands min-area=10000m2 \
 //      -o precision=0.0001 format=geojson simplificado.json
 // 3. node app/tool/limites_ign.mjs simplificado.json AAAA-MM-DD app/assets/limites_provincias.json
+// 4. node app/tool/fronteras_ign.mjs app/assets/limites_provincias.json
 //
 // Formato: por provincia, lista de anillos [lat, lon, Δlat, Δlon, ...] en diezmilésimas de grado.
 import { readFileSync, writeFileSync } from 'node:fs';
