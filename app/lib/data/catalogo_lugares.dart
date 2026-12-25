@@ -9,10 +9,26 @@ String placeKey(String name) =>
     sinTildes(name).replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
 
 const _articulos = {'el', 'la', 'els', 'les', 'los', 'las', 'l', 'es', 'sa', 'ses'};
-final _articuloPospuesto = RegExp(r'^(.+?)(?:,\s*([a-z]+)|\s*\(([a-z]+)\))$');
+final _articuloPospuesto = RegExp(r"^(.+?)(?:,\s*([a-z]+)['’]?|\s*\(([a-z]+)['’]?\))$");
 
-// IGN: Ciutadella de Menorca. Cuadrante de la CAIB: CIUTADELLA.
-const _equivalencias = {('07', 'ciutadella'): 'ciutadella de menorca'};
+// Nombres de los cuadrantes cotejados con el IGN. Los núcleos conservan su propio nombre.
+const _equivalencias = {
+  ('03', 'facheca'): 'fageca',
+  ('07', 'c an picafort'): 'can picafort',
+  ('07', 'ca n picafort'): 'can picafort',
+  ('07', 'ciutadella'): 'ciutadella de menorca',
+  ('07', 'eulalia'): 'santa eularia des riu',
+  ('07', 'eularia'): 'santa eularia des riu',
+  ('07', 'lloret'): 'lloret de vistalegre',
+  ('07', 'paguera'): 'peguera',
+  ('07', 'port alcudia'): 'port d alcudia',
+  ('07', 'san joan'): 'sant joan',
+  ('07', 'sant antoni'): 'sant antoni de portmany',
+  ('07', 'sant josep'): 'sant josep de sa talaia',
+  ('07', 'vilafranca'): 'vilafranca de bonany',
+  ('30', 'fuente alamo'): 'fuente alamo de murcia',
+  ('30', 'villanueva'): 'villanueva del rio segura',
+};
 
 String _claveLocalidad(String nombre) {
   final normal = sinTildes(nombre.trim());
@@ -75,10 +91,18 @@ class CatalogoLugares {
 
   static List<(Localidad, List<String>)> _indexar(List<Localidad> municipios, List<Localidad> turnos) {
     final oficiales = _porProvincia(municipios);
+    List<String> clavesBusqueda(Localidad lugar) {
+      final claves = lugar.keys.toSet();
+      return [
+        ...claves,
+        for (final MapEntry(key: (ine, variante), value: oficial) in _equivalencias.entries)
+          if (ine == lugar.ine && claves.contains(oficial)) variante,
+      ];
+    }
     return [
-      for (final l in municipios) (l, l.keys.toList()),
+      for (final l in municipios) (l, clavesBusqueda(l)),
       for (final l in turnos)
-        if (!l.keys.any((key) => oficiales[l.ine]?.contains(key) ?? false)) (l, l.keys.toList()),
+        if (!l.keys.any((key) => oficiales[l.ine]?.contains(key) ?? false)) (l, clavesBusqueda(l)),
     ];
   }
 

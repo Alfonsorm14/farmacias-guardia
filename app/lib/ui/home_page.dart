@@ -644,17 +644,48 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     cercanas.sort((a, b) => (a.distanciaKm ?? double.infinity)
         .compareTo(b.distanciaKm ?? double.infinity));
-    final sinPropias = 'No hay farmacias de guardia en $nombre para esta fecha.';
+    final sinDatos = provincia?.modo == ModoProvincia.enlace || r.coberturaLocalidad != true;
+    final mensaje = sinDatos
+        ? 'La app no tiene los turnos de $nombre. Consulta la web del colegio'
+        : propias.isNotEmpty
+            ? null
+            : r.mensaje == null
+                ? 'No consta guardia en $nombre en los datos oficiales para este momento'
+                : '$nombre · ${r.mensaje}';
+    final colegio = provincia == null ? null : PanelColegio(provincia: provincia);
+    final avisos = <Widget>[
+      if (mensaje != null) _tituloProvincia(mensaje),
+      if (sinDatos && colegio != null) colegio,
+      if (r.aviso case final aviso?) _tituloProvincia(aviso),
+    ];
+    final sinSituar = r.numeroSinCoordenadas == 0
+        ? null
+        : _unlocatedNotice(r, 'en los cuadrantes consultados');
     if (_verMapa) {
+      final propiasSinSituar = propias.where((g) => !g.farmacia.tieneCoordenadas);
+      final panel = <Widget>[
+        ...avisos,
+        if (!sinDatos && provincia != null)
+          BotonWebColegio(provincia: provincia, etiqueta: 'Ver colegio'),
+        if (propiasSinSituar.isNotEmpty)
+          ExpansionTile(
+            title: Text('Guardias en $nombre sin situar en el mapa'),
+            children: [
+              for (final g in propiasSinSituar) GuardiaCard(guardia: g, ahora: _ahora()),
+            ],
+          ),
+        ?sinSituar,
+      ];
       return Column(
         children: [
-          if (provincia != null) BotonWebColegio(provincia: provincia, etiqueta: 'Ver colegio'),
+          if (panel.isNotEmpty)
+            Flexible(child: ListView(shrinkWrap: true, children: panel)),
           Expanded(
+            flex: 2,
             child: MapaGuardias(
               ubicacion: lugar,
               guardias: propias,
               otras: {if (cercanas.isNotEmpty) 'Cerca de $nombre': cercanas},
-              aviso: propias.isEmpty ? sinPropias : null,
             ),
           ),
         ],
@@ -662,18 +693,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
     return ListView(
       children: [
-        if (propias.isEmpty)
-          _tituloProvincia(sinPropias)
-        else ...[
+        ...avisos,
+        if (propias.isNotEmpty) ...[
           _tituloProvincia('Guardias en $nombre'),
           for (final g in propias) GuardiaCard(guardia: g, ahora: _ahora()),
         ],
         if (cercanas.isNotEmpty) ...[
           _tituloProvincia('Cerca de $nombre'),
           for (final g in cercanas) GuardiaCard(guardia: g, ahora: _ahora()),
-        ] else if (propias.isEmpty)
-          _tituloProvincia('Sin guardias en un radio de ${radioPorDefectoKm.toStringAsFixed(0)} km.'),
-        if (provincia != null) PanelColegio(provincia: provincia),
+        ],
+        ?sinSituar,
+        if (!sinDatos && colegio != null) colegio,
         if (r.cobertura)
           _pie(r, provincial: false, conFecha: false)
         else
@@ -815,7 +845,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               for (final f in r.sinCoordenadas)
                 ListTile(
                   title: Text(f.titular),
-                  subtitle: Text(f.direccion),
+                  subtitle: Text([f.direccion, ?f.localidad].join(' · ')),
                   trailing: f.telefonoParaLlamar == null
                       ? null
                       : Text(f.telefonoParaLlamar!),

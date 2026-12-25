@@ -156,7 +156,7 @@ class SnapshotRepository implements GuardiasRepository {
     );
   }
 
-  /// Consulta por radio y añade las guardias sin coordenadas de la localidad elegida.
+  /// Consulta por radio y calcula la publicación con los cuadrantes de la localidad.
   Future<ResultadoGuardias> consultarLocalidad(
     Ubicacion lugar,
     Provincias provincias, {
@@ -173,12 +173,11 @@ class SnapshotRepository implements GuardiasRepository {
       desde: dia == null ? ahora : inicioDiaMadrid(dia.year, dia.month, dia.day),
       hasta: dia == null ? null : inicioDiaMadrid(dia.year, dia.month, dia.day + 1),
       radioKm: radioPorDefectoKm,
-      localidadElegida: true,
-      propiasSinCoordenadas: (indices[ine] ?? const <int>[]).where((i) {
-        final farmacia = motor.farmacias[i];
-        return !farmacia.tieneCoordenadas &&
-            placeKeys(farmacia.localidad ?? '', ine: ine).any(nombres.contains);
-      }),
+      indicesLocalidad: [
+        for (final i in indices[ine] ?? const <int>[])
+          if (motor.tieneTurnos(i) &&
+              placeKeys(motor.farmacias[i].localidad ?? '', ine: ine).any(nombres.contains)) i,
+      ],
     );
   }
 
