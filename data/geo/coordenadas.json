@@ -20242,11 +20242,11 @@
 "ZGZ:8885": {
 "consulta": "Ayuntamiento de Zaragoza",
 "cp": null,
-"direccion": "SAN MIGUEL, 31",
+"direccion": "Calle Coso, 90",
 "fuente": "ayto_zaragoza",
-"lat": 41.6502228,
+"lat": 41.6510269,
 "localidad": "Zaragoza",
-"lon": -0.8782713,
+"lon": -0.8778747,
 "precision": "portal"
 },
 "ZGZ:8887": {
@@ -20497,6 +20497,16 @@
 "lat": 41.6317489,
 "localidad": "Zaragoza",
 "lon": -0.9082287,
+"precision": "portal"
+},
+"ZGZ:8915": {
+"consulta": "Ayuntamiento de Zaragoza",
+"cp": null,
+"direccion": "C/ Clara Campoamor, 7",
+"fuente": "ayto_zaragoza",
+"lat": 41.6680157,
+"localidad": "Zaragoza",
+"lon": -0.8909201,
 "precision": "portal"
 },
 "ZGZ:8916": {
