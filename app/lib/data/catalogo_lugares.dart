@@ -8,9 +8,23 @@ import 'provincias.dart';
 String placeKey(String name) =>
     sinTildes(name).replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
 
-List<String> placeKeys(String name) => {
-  for (final part in [name, ...name.split(RegExp(r'[/()]'))])
-    if (placeKey(part).isNotEmpty) placeKey(part),
+const _articulos = {'el', 'la', 'els', 'les', 'los', 'las', 'l', 'es', 'sa', 'ses'};
+final _articuloPospuesto = RegExp(r'^(.+?)(?:,\s*([a-z]+)|\s*\(([a-z]+)\))$');
+
+// IGN: Ciutadella de Menorca. Cuadrante de la CAIB: CIUTADELLA.
+const _equivalencias = {('07', 'ciutadella'): 'ciutadella de menorca'};
+
+String _claveLocalidad(String nombre) {
+  final normal = sinTildes(nombre.trim());
+  final finalArticulo = _articuloPospuesto.firstMatch(normal);
+  final articulo = finalArticulo?[2] ?? finalArticulo?[3];
+  return placeKey(_articulos.contains(articulo) ? '$articulo ${finalArticulo![1]}' : normal);
+}
+
+List<String> placeKeys(String nombre, {String? ine}) => {
+  for (final parte in nombre.split('/'))
+    if (_claveLocalidad(parte) case final clave when clave.isNotEmpty && !_articulos.contains(clave))
+      _equivalencias[(ine, clave)] ?? clave,
 }.toList();
 
 class Localidad {
@@ -22,7 +36,7 @@ class Localidad {
   const Localidad(this.ine, this.lat, this.lon, this.nombres);
 
   String get nombre => nombres.join(' / ');
-  Iterable<String> get keys => nombres.expand(placeKeys);
+  Iterable<String> get keys => nombres.expand((nombre) => placeKeys(nombre, ine: ine));
 
   Ubicacion ubicacion(Provincias provincias) => Ubicacion(
     lat, lon, '$nombre, ${provincias.porIne(ine)!.nombre}',
@@ -68,11 +82,12 @@ class CatalogoLugares {
     ];
   }
 
-  bool tieneTurnos(String inne, Iterable<String> nombres) =>
-      nombres.expand(placeKeys).any((key) => _cubiertas[inne]?.contains(key) ?? false);
+  bool tieneTurnos(String ine, Iterable<String> nombres) => nombres
+      .expand((nombre) => placeKeys(nombre, ine: ine))
+      .any((key) => _cubiertas[ine]?.contains(key) ?? false);
 
   List<Localidad> buscar(String texto) {
-    final q = placeKey(texto);
+    final q = placeKeys(texto).firstOrNull ?? placeKey(texto);
     if (q.length < 2) return const [];
     final exactos = <Localidad>[], prefijos = <Localidad>[], resto = <Localidad>[];
     for (final (lugar, claves) in _indice) {

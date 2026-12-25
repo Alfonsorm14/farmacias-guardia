@@ -393,8 +393,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ListTile, 'Turnos en la app').first);
       await tester.pumpAndSettle();
-      expect(tester.widget<GuardiaCard>(find.byType(GuardiaCard)).guardia.farmacia, _pamplona);
-      expect(find.byType(PanelColegio), findsNothing);
+      final guardia = tester.widget<GuardiaCard>(find.byType(GuardiaCard)).guardia;
+      expect(guardia.farmacia, _pamplona);
+      expect(guardia.distanciaKm, isNotNull);
+      expect(find.text(ine('31').colegio), findsOneWidget);
     });
   });
 

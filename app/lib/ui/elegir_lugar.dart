@@ -44,7 +44,7 @@ class _ElegirLugarPageState extends State<ElegirLugarPage> {
       final municipios = await CatalogoLugares.cargarMunicipios();
       final repositorio = widget.repositorio;
       final locales = repositorio is SnapshotRepository
-          ? await repositorio.localidadesConTurnos(provincias)
+          ? await repositorio.localidadesConTurnos(provincias, municipios)
           : const <Localidad>[];
       if (!mounted) return;
       setState(() => _datos = (CatalogoLugares(municipios, locales), provincias));
@@ -73,8 +73,7 @@ class _ElegirLugarPageState extends State<ElegirLugarPage> {
       _error = null;
       _buscando = ampliar;
       _resultados = [
-        for (final l in locales)
-          (l.ubicacion(provincias), catalogo.tieneTurnos(l.ine, l.nombres)),
+        for (final l in locales) _conTurnos(l.ubicacion(provincias), l.ine, catalogo),
       ];
     });
     if (ampliar) {
@@ -87,12 +86,17 @@ class _ElegirLugarPageState extends State<ElegirLugarPage> {
     try {
       final lugares = await _buscador.buscar(valor);
       if (!mounted || _revision != revision) return;
+      final vistos = <(String?, String)>{};
+      final resultados = <(Ubicacion, bool)>[];
+      for (final lugar in lugares) {
+        final ine = provincias.en(lugar.lat, lugar.lon)?.ine;
+        final nombre = lugar.nombresLocalidad.firstOrNull ?? lugar.etiqueta;
+        final clave = placeKeys(nombre, ine: ine).firstOrNull ?? lugar.etiqueta;
+        if (vistos.add((ine, clave))) resultados.add(_conTurnos(lugar, ine, catalogo));
+      }
       setState(() {
-        _resultados = [
-          for (final lugar in lugares)
-            (lugar, catalogo.tieneTurnos(provincias.en(lugar.lat, lugar.lon)?.ine ?? '', lugar.nombresLocalidad)),
-        ];
-        if (_resultados.isEmpty) _error = 'No se encontraron localidades.';
+        _resultados = resultados;
+        if (resultados.isEmpty) _error = 'No se encontraron localidades.';
       });
     } catch (_) {
       if (mounted && _revision == revision) {
@@ -101,6 +105,12 @@ class _ElegirLugarPageState extends State<ElegirLugarPage> {
     } finally {
       if (mounted && _revision == revision) setState(() => _buscando = false);
     }
+  }
+
+  (Ubicacion, bool) _conTurnos(Ubicacion lugar, String? ine, CatalogoLugares catalogo) {
+    final repo = widget.repositorio;
+    final propios = ine != null && catalogo.tieneTurnos(ine, lugar.nombresLocalidad);
+    return (lugar, propios || (repo is SnapshotRepository && repo.tieneTurnosCerca(lugar)));
   }
 
   Future<void> _elegirProvincia() async {

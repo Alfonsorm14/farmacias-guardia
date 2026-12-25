@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../data/catalogo_lugares.dart';
 import '../data/preferencias.dart';
 import '../data/provincias.dart';
 import '../data/repository.dart';
@@ -196,24 +197,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         }
         final ubicacion = u!;
         final provincias = await Provincias.cargar();
-        if (repositorio is SnapshotRepository && ubicacion.nombresLocalidad.isNotEmpty) {
-          final provincia = provincias.porIne(ubicacion.provinciaIne) ??
-              provincias.en(ubicacion.lat, ubicacion.lon);
-          if (provincia != null) {
-            final r = await repositorio.consultarProvincia(
-              provincia, provincias, ahora: ahora, dia: dia,
-              nombresLocalidad: ubicacion.nombresLocalidad,
-            );
-            proximoCambio = r.proximoCambio;
-            return (r, Reparto(
-              provincia: provincia, vecinas: provincias.vecinas(ubicacion.lat, ubicacion.lon),
-              propias: r.guardias, otras: const {},
-            ), provincias);
-          }
-        }
-        final r = await (dia == null
-            ? repositorio.ahora(ubicacion.lat, ubicacion.lon, ahora)
-            : repositorio.dia(ubicacion.lat, ubicacion.lon, dia));
+        final localidadElegida = ubicacion.nombresLocalidad.isNotEmpty;
+        final r = localidadElegida && repositorio is SnapshotRepository
+            ? await repositorio.consultarLocalidad(ubicacion, provincias, ahora: ahora, dia: dia)
+            : await (dia == null
+                ? repositorio.ahora(ubicacion.lat, ubicacion.lon, ahora)
+                : repositorio.dia(ubicacion.lat, ubicacion.lon, dia));
         proximoCambio = r.proximoCambio;
         return (r, provincias.repartir(ubicacion.lat, ubicacion.lon, r.guardias), provincias);
       } finally {
@@ -517,6 +506,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           );
         }
         final (r, reparto, provincias) = snap.data!;
+        if (u != null && u.nombresLocalidad.isNotEmpty) {
+          return _resultadosLocalidad(u, r, provincias);
+        }
         final provincia = reparto.provincia;
         final soloOtras = reparto.propias.isEmpty && reparto.otras.isNotEmpty;
         // El aviso habla de «tu zona»: no vale si solo hay farmacias de otra provincia.
@@ -632,6 +624,67 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ],
         );
       },
+    );
+  }
+
+  Widget _resultadosLocalidad(Ubicacion lugar, ResultadoGuardias r, Provincias provincias) {
+    final provincia = provincias.porIne(lugar.provinciaIne) ?? provincias.en(lugar.lat, lugar.lon);
+    final ine = provincia?.ine;
+    final nombres = lugar.nombresLocalidad.expand((n) => placeKeys(n, ine: ine)).toSet();
+    final nombre = lugar.nombresLocalidad.join(' / ');
+    final propias = <Guardia>[], cercanas = <Guardia>[];
+    for (final guardia in r.guardias) {
+      final farmacia = guardia.farmacia;
+      if (placeKeys(farmacia.localidad ?? '', ine: ine).any(nombres.contains) &&
+          provincias.deFarmacia(farmacia) == provincia) {
+        propias.add(guardia);
+      } else {
+        cercanas.add(guardia);
+      }
+    }
+    cercanas.sort((a, b) => (a.distanciaKm ?? double.infinity)
+        .compareTo(b.distanciaKm ?? double.infinity));
+    final sinPropias = 'No hay farmacias de guardia en $nombre para esta fecha.';
+    if (_verMapa) {
+      return Column(
+        children: [
+          if (provincia != null) BotonWebColegio(provincia: provincia, etiqueta: 'Ver colegio'),
+          Expanded(
+            child: MapaGuardias(
+              ubicacion: lugar,
+              guardias: propias,
+              otras: {if (cercanas.isNotEmpty) 'Cerca de $nombre': cercanas},
+              aviso: propias.isEmpty ? sinPropias : null,
+            ),
+          ),
+        ],
+      );
+    }
+    return ListView(
+      children: [
+        if (propias.isEmpty)
+          _tituloProvincia(sinPropias)
+        else ...[
+          _tituloProvincia('Guardias en $nombre'),
+          for (final g in propias) GuardiaCard(guardia: g, ahora: _ahora()),
+        ],
+        if (cercanas.isNotEmpty) ...[
+          _tituloProvincia('Cerca de $nombre'),
+          for (final g in cercanas) GuardiaCard(guardia: g, ahora: _ahora()),
+        ] else if (propias.isEmpty)
+          _tituloProvincia('Sin guardias en un radio de ${radioPorDefectoKm.toStringAsFixed(0)} km.'),
+        if (provincia != null) PanelColegio(provincia: provincia),
+        if (r.cobertura)
+          _pie(r, provincial: false, conFecha: false)
+        else
+          Center(
+            child: TextButton.icon(
+              icon: const Icon(Icons.public),
+              label: const Text('¿Dónde funciona?'),
+              onPressed: _abrirCobertura,
+            ),
+          ),
+      ],
     );
   }
 

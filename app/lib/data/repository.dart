@@ -13,6 +13,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+import '../location.dart';
 import '../models.dart';
 import '../tiempo.dart';
 import 'catalogo_lugares.dart';
@@ -144,30 +145,68 @@ class SnapshotRepository implements GuardiasRepository {
     Provincias provincias, {
     required DateTime ahora,
     DateTime? dia,
-    List<String> nombresLocalidad = const [],
   }) async {
     final motor = await _motor();
     final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
     final fuente = indices[provincia.ine] ?? const <int>[];
-    final nombres = nombresLocalidad.expand(placeKeys).toSet();
     return motor.consultarProvincia(
-      indices: nombres.isEmpty ? fuente : fuente.where((i) =>
-        placeKeys(motor.farmacias[i].localidad ?? '').any(nombres.contains)),
+      indices: fuente,
       desde: dia == null ? ahora : inicioDiaMadrid(dia.year, dia.month, dia.day),
       hasta: dia == null ? null : inicioDiaMadrid(dia.year, dia.month, dia.day + 1),
     );
   }
 
-  Future<List<Localidad>> localidadesConTurnos(Provincias provincias) async {
+  /// Consulta por radio y añade las guardias sin coordenadas de la localidad elegida.
+  Future<ResultadoGuardias> consultarLocalidad(
+    Ubicacion lugar,
+    Provincias provincias, {
+    required DateTime ahora,
+    DateTime? dia,
+  }) async {
+    final motor = await _motor();
+    final ine = lugar.provinciaIne ?? provincias.en(lugar.lat, lugar.lon)?.ine;
+    final nombres = lugar.nombresLocalidad.expand((n) => placeKeys(n, ine: ine)).toSet();
+    final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
+    return motor.consultar(
+      lat: lugar.lat,
+      lon: lugar.lon,
+      desde: dia == null ? ahora : inicioDiaMadrid(dia.year, dia.month, dia.day),
+      hasta: dia == null ? null : inicioDiaMadrid(dia.year, dia.month, dia.day + 1),
+      radioKm: radioPorDefectoKm,
+      localidadElegida: true,
+      propiasSinCoordenadas: (indices[ine] ?? const <int>[]).where((i) {
+        final farmacia = motor.farmacias[i];
+        return !farmacia.tieneCoordenadas &&
+            placeKeys(farmacia.localidad ?? '', ine: ine).any(nombres.contains);
+      }),
+    );
+  }
+
+  /// Disponibilidad del catálogo ya cargado para etiquetar los resultados de búsqueda.
+  bool tieneTurnosCerca(Ubicacion lugar) =>
+      _engine?.tieneTurnosCerca(lugar.lat, lugar.lon, radioPorDefectoKm) ?? false;
+
+  Future<List<Localidad>> localidadesConTurnos(Provincias provincias, List<Localidad> municipios) async {
     final motor = await _motor();
     final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
+    final oficiales = {
+      for (final m in municipios)
+        for (final clave in m.keys) (m.ine, clave): m,
+    };
     final lugares = <(String, String), Localidad>{};
     for (final (codigo, farmacias) in indices.entries.map((e) => (e.key, e.value))) {
       for (final i in farmacias) {
         final f = motor.farmacias[i];
         final nombre = f.localidad?.trim();
-        if (nombre == null || nombre.isEmpty || !f.tieneCoordenadas || !motor.tieneTurnos(i)) continue;
-        lugares.putIfAbsent((codigo, placeKey(nombre)), () => Localidad(codigo, f.lat!, f.lon!, [nombre]));
+        if (nombre == null || !motor.tieneTurnos(i)) continue;
+        final claves = placeKeys(nombre, ine: codigo);
+        if (claves.isEmpty) continue;
+        final oficial = claves.map((clave) => oficiales[(codigo, clave)]).nonNulls.firstOrNull;
+        if (oficial != null) {
+          lugares.putIfAbsent((codigo, oficial.keys.first), () => oficial);
+        } else if (f.tieneCoordenadas) {
+          lugares.putIfAbsent((codigo, claves.first), () => Localidad(codigo, f.lat!, f.lon!, [nombre]));
+        }
       }
     }
     return lugares.values.toList()
