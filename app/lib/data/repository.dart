@@ -13,8 +13,10 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+import '../location.dart';
 import '../models.dart';
 import '../tiempo.dart';
+import 'catalogo_lugares.dart';
 import 'guardias_engine.dart';
 import 'provincias.dart';
 
@@ -146,11 +148,68 @@ class SnapshotRepository implements GuardiasRepository {
   }) async {
     final motor = await _motor();
     final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
+    final fuente = indices[provincia.ine] ?? const <int>[];
     return motor.consultarProvincia(
-      indices: indices[provincia.ine] ?? const [],
+      indices: fuente,
       desde: dia == null ? ahora : inicioDiaMadrid(dia.year, dia.month, dia.day),
       hasta: dia == null ? null : inicioDiaMadrid(dia.year, dia.month, dia.day + 1),
     );
+  }
+
+  /// Consulta por radio y calcula la publicación con los cuadrantes de la localidad.
+  Future<ResultadoGuardias> consultarLocalidad(
+    Ubicacion lugar,
+    Provincias provincias, {
+    required DateTime ahora,
+    DateTime? dia,
+  }) async {
+    final motor = await _motor();
+    final ine = lugar.provinciaIne ?? provincias.en(lugar.lat, lugar.lon)?.ine;
+    final nombres = lugar.nombresLocalidad.expand((n) => placeKeys(n, ine: ine)).toSet();
+    final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
+    return motor.consultar(
+      lat: lugar.lat,
+      lon: lugar.lon,
+      desde: dia == null ? ahora : inicioDiaMadrid(dia.year, dia.month, dia.day),
+      hasta: dia == null ? null : inicioDiaMadrid(dia.year, dia.month, dia.day + 1),
+      radioKm: radioPorDefectoKm,
+      indicesLocalidad: [
+        for (final i in indices[ine] ?? const <int>[])
+          if (motor.tieneTurnos(i) &&
+              placeKeys(motor.farmacias[i].localidad ?? '', ine: ine).any(nombres.contains)) i,
+      ],
+    );
+  }
+
+  /// Disponibilidad del catálogo ya cargado para etiquetar los resultados de búsqueda.
+  bool tieneTurnosCerca(Ubicacion lugar) =>
+      _engine?.tieneTurnosCerca(lugar.lat, lugar.lon, radioPorDefectoKm) ?? false;
+
+  Future<List<Localidad>> localidadesConTurnos(Provincias provincias, List<Localidad> municipios) async {
+    final motor = await _motor();
+    final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
+    final oficiales = {
+      for (final m in municipios)
+        for (final clave in m.keys) (m.ine, clave): m,
+    };
+    final lugares = <(String, String), Localidad>{};
+    for (final (codigo, farmacias) in indices.entries.map((e) => (e.key, e.value))) {
+      for (final i in farmacias) {
+        final f = motor.farmacias[i];
+        final nombre = f.localidad?.trim();
+        if (nombre == null || !motor.tieneTurnos(i)) continue;
+        final claves = placeKeys(nombre, ine: codigo);
+        if (claves.isEmpty) continue;
+        final oficial = claves.map((clave) => oficiales[(codigo, clave)]).nonNulls.firstOrNull;
+        if (oficial != null) {
+          lugares.putIfAbsent((codigo, oficial.keys.first), () => oficial);
+        } else if (f.tieneCoordenadas) {
+          lugares.putIfAbsent((codigo, claves.first), () => Localidad(codigo, f.lat!, f.lon!, [nombre]));
+        }
+      }
+    }
+    return lugares.values.toList()
+      ..sort((a, b) => placeKey(a.nombre).compareTo(placeKey(b.nombre)));
   }
 
   Map<String, List<int>> _indexByProvince(GuardiasEngine motor, Provincias provincias) {
@@ -194,6 +253,8 @@ class ApiRepository implements GuardiasRepository {
   }
 
   ResultadoGuardias _convertir(Map<String, dynamic> j) {
+    final hasta = j['datos_hasta'] as String?;
+    final publicado = hasta == null ? null : DateTime.tryParse(hasta)?.toUtc();
     final guardias = (j['guardias'] as List? ?? []).map((g) {
       final f = g['farmacia'] as Map<String, dynamic>;
       final t = g['turno'] as Map<String, dynamic>;
@@ -222,14 +283,14 @@ class ApiRepository implements GuardiasRepository {
           respaldoAnio: t['respaldo_anio'] as int?,
         ),
         distanciaKm: (g['distancia_km'] as num).toDouble(),
+        datosHasta: publicado,
       );
     }).toList();
-    final hasta = j['datos_hasta'] as String?;
     return ResultadoGuardias(
       cobertura: j['cobertura'] as bool? ?? false,
       mensaje: j['mensaje'] as String?,
       guardias: guardias,
-      datosHasta: hasta == null ? null : DateTime.tryParse(hasta)?.toUtc(),
+      datosHasta: publicado,
       aviso: j['aviso'] as String?,
       totalSinCoordenadas: j['farmacias_sin_coordenadas'] as int?,
       proximoCambio: DateTime.tryParse(j['proximo_cambio'] as String? ?? '')?.toUtc(),

@@ -46,11 +46,13 @@ class GuardiasEngine {
   late final Map<String, (int, int, int)> _periodoPorFuente;
 
   /// Periodo publicado por cada zona (cuadrante): (primer inicio, último inicio, último fin), minutos UTC.
-  late final Map<int, (int, int, int)> _periodoPorZona;
+  late final Map<(String, int), (int, int, int)> _periodoPorZona;
 
   /// Inicios de los turnos de cada zona, ordenados (minutos UTC).
-  late final Map<int, List<int>> _iniciosPorZona;
+  late final Map<(String, int), List<int>> _iniciosPorZona;
   final _fechasOficialesBaleares2027 = <int>{};
+
+  bool tieneTurnos(int indice) => _turnosPorFarmacia.containsKey(indice);
 
   /// Caja (latMin, lonMin, latMax, lonMax) de las fuentes de un solo municipio: solo respaldo si la
   /// instantánea no trae el polígono del término municipal.
@@ -87,14 +89,15 @@ class GuardiasEngine {
     _iniciosPorZona = {};
     for (var i = 0; i < turnos.length; i++) {
       final t = turnos[i];
-      final pz = _periodoPorZona[t.zona];
-      _periodoPorZona[t.zona] = pz == null
+      final fid = farmacias[t.farmacia].fuente?.id ?? '';
+      final zona = (fid, t.zona);
+      final pz = _periodoPorZona[zona];
+      _periodoPorZona[zona] = pz == null
           ? (t.inicioMin, t.inicioMin, t.finMin)
           : (math.min(pz.$1, t.inicioMin), math.max(pz.$2, t.inicioMin), math.max(pz.$3, t.finMin));
-      (_iniciosPorZona[t.zona] ??= []).add(t.inicioMin);
+      (_iniciosPorZona[zona] ??= []).add(t.inicioMin);
       (_turnosPorFarmacia[t.farmacia] ??= []).add(i);
       (_zonasPorFarmacia[t.farmacia] ??= {}).add(t.zona);
-      final fid = farmacias[t.farmacia].fuente?.id ?? '';
       if (fid == _fuenteBaleares && t.inicioMin >= _inicioRespaldoMin && t.inicioMin < _finRespaldoMin) {
         _fechasOficialesBaleares2027.add(_inicioDiaRespaldo(t.inicioMin));
       }
@@ -118,7 +121,7 @@ class GuardiasEngine {
   }
 
   /// ¿Algún turno de la zona empieza en [desde, hasta)?
-  bool _hayInicioEntre(int zona, int desde, int hasta) {
+  bool _hayInicioEntre((String, int) zona, int desde, int hasta) {
     final l = _iniciosPorZona[zona];
     if (l == null || l.isEmpty) return false;
     var lo = 0, hi = l.length;
@@ -176,7 +179,7 @@ class GuardiasEngine {
         ambito: f.ambito ?? f.editor,
         hasta: p == null ? null : DateTime.fromMillisecondsSinceEpoch(p.$3 * 60000, isUtc: true),
         zonas: zs.length,
-        zonasConTurnos: zs.where((z) => _hayInicioEntre(z, min - _huecoZonaMin, min + _huecoZonaMin)).length,
+        zonasConTurnos: zs.where((z) => _hayInicioEntre((f.id, z), min - _huecoZonaMin, min + _huecoZonaMin)).length,
         municipal: f.municipal,
       ));
     }
@@ -199,13 +202,18 @@ class GuardiasEngine {
       ? null
       : DateTime.fromMillisecondsSinceEpoch(turnos.map((t) => t.finMin).reduce(math.max) * 60000, isUtc: true);
 
-  Map<int, double?> _cercanas(double lat, double lon, double radioKm) {
+  bool tieneTurnosCerca(double lat, double lon, double radioKm) =>
+      _cercanas(lat, lon, radioKm, incluirMunicipales: true).isNotEmpty;
+
+  Map<int, double?> _cercanas(double lat, double lon, double radioKm, {
+    bool incluirMunicipales = false,
+  }) {
     final out = <int, double?>{};
     for (var i = 0; i < farmacias.length; i++) {
       final f = farmacias[i];
       if (!f.tieneCoordenadas || !_turnosPorFarmacia.containsKey(i)) continue;
       // Las fuentes de un solo municipio no valen fuera de él (Alcalá no es Madrid).
-      if (!_dentroDeAmbito(f.fuente, lat, lon)) continue;
+      if (!incluirMunicipales && !_dentroDeAmbito(f.fuente, lat, lon)) continue;
       // Prefiltro barato por caja antes de la distancia exacta.
       if ((f.lat! - lat).abs() > radioKm / 110.0) continue;
       final d = distanciaKm(lat, lon, f.lat!, f.lon!);
@@ -244,20 +252,29 @@ class GuardiasEngine {
     required DateTime desde,
     DateTime? hasta,
     double radioKm = 25,
+    List<int>? indicesLocalidad,
     String mensajeSinFecha = 'Sin datos oficiales para esta fecha',
     String mensajeSinPublicar = 'Aún no hay turnos oficiales publicados para esta fecha',
     String mensajeAnterior = 'No tenemos los turnos oficiales de esa fecha',
     String mensajeZonaSinPublicar = 'Sin turnos oficiales publicados para tu zona en esta fecha',
   }) => _consultar(
-    _cercanas(lat, lon, radioKm),
+    {
+      ..._cercanas(lat, lon, radioKm, incluirMunicipales: indicesLocalidad != null),
+      for (final i in indicesLocalidad ?? const <int>[])
+        if (!farmacias[i].tieneCoordenadas && tieneTurnos(i)) i: null,
+    },
     desde,
     hasta,
     porProvincia: false,
+    indicesLocalidad: indicesLocalidad,
     mensajeSinFecha: mensajeSinFecha,
     mensajeSinPublicar: mensajeSinPublicar,
     mensajeAnterior: mensajeAnterior,
     mensajeZonaSinPublicar: mensajeZonaSinPublicar,
   );
+
+  static int _porDistancia(Guardia a, Guardia b) =>
+      (a.distanciaKm ?? double.infinity).compareTo(b.distanciaKm ?? double.infinity);
 
   /// Turnos de las farmacias de la provincia, sin radio ni punto de partida.
   ResultadoGuardias consultarProvincia({
@@ -283,16 +300,18 @@ class GuardiasEngine {
     DateTime desde,
     DateTime? hasta, {
     required bool porProvincia,
+    List<int>? indicesLocalidad,
     required String mensajeSinFecha,
     required String mensajeSinPublicar,
     required String mensajeAnterior,
     required String mensajeZonaSinPublicar,
   }) {
-    if (cercanas.isEmpty) {
-      return const ResultadoGuardias(
+    if (cercanas.isEmpty && (indicesLocalidad == null || indicesLocalidad.isEmpty)) {
+      return ResultadoGuardias(
         cobertura: false,
+        coberturaLocalidad: indicesLocalidad == null ? null : false,
         mensaje: 'Sin datos oficiales para esta zona',
-        guardias: [],
+        guardias: const [],
       );
     }
     final ini = _minutos(desde);
@@ -318,12 +337,16 @@ class GuardiasEngine {
     bool solapa(TurnoIndexado t) => fin == ini ? (t.inicioMin <= ini && ini < t.finMin) : (t.inicioMin < fin && t.finMin > ini);
 
     final guardias = <Guardia>[];
-    final zonasCercanas = <int>{};
+    String fuenteDe(int i) => farmacias[i].fuente?.id ?? '';
+    Iterable<(String, int)> zonasDe(int i) =>
+        (_zonasPorFarmacia[i] ?? const <int>{}).map((z) => (fuenteDe(i), z));
+    (String, int) zonaDe(TurnoIndexado t) => (fuenteDe(t.farmacia), t.zona);
+    final zonasCercanas = <(String, int)>{};
     final instante = fin == ini;
     // Predicado compartido por guardias visibles, no situadas y cambios futuros.
     bool elegible(TurnoIndexado t) => !instante || t.tipo != TipoTurno.diurna || t.exacto;
     cercanas.forEach((idx, d) {
-      zonasCercanas.addAll(_zonasPorFarmacia[idx] ?? const {});
+      zonasCercanas.addAll(zonasDe(idx));
       // Una farmacia citada en varios cuadrantes se muestra una vez (como la API): en "Ahora", un
       // turno por farmacia; en un día, uno por (tipo, inicio). Se elige el cuadrante de su localidad.
       final grupos = <String, TurnoIndexado>{};
@@ -339,18 +362,23 @@ class GuardiasEngine {
         }
       }
       for (final t in grupos.values) {
-        guardias.add(Guardia(farmacia: farmacias[idx], turno: _turno(t), distanciaKm: d));
+        final farmacia = farmacias[idx];
+        final hasta = _periodoPorFuente[farmacia.fuente?.id ?? '']?.$3;
+        guardias.add(Guardia(
+          farmacia: farmacia, turno: _turno(t), distanciaKm: d,
+          datosHasta: hasta == null ? null : DateTime.fromMillisecondsSinceEpoch(hasta * 60000, isUtc: true),
+        ));
       }
     });
 
     final sinCoordenadas = <Farmacia>[];
     var respaldoSinCoordenadas = false;
     for (var i = 0; !porProvincia && i < farmacias.length; i++) {
-      if (farmacias[i].tieneCoordenadas) continue;
+      if (farmacias[i].tieneCoordenadas || cercanas.containsKey(i)) continue;
       final ts = _turnosPorFarmacia[i];
       if (ts == null) continue;
       final activos = ts.map((ti) => proyectar(turnos[ti]))
-          .where((t) => elegible(t) && solapa(t) && zonasCercanas.contains(t.zona));
+          .where((t) => elegible(t) && solapa(t) && zonasCercanas.contains(zonaDe(t)));
       if (activos.isEmpty) continue;
       sinCoordenadas.add(farmacias[i]);
       respaldoSinCoordenadas = respaldoSinCoordenadas || activos.any((t) => t.respaldoAnio != null);
@@ -366,7 +394,8 @@ class GuardiasEngine {
         final t = proyectar(original);
         if (!elegible(t)) continue;
         final local = cercanas.containsKey(t.farmacia) ||
-            (!porProvincia && !farmacias[t.farmacia].tieneCoordenadas && zonasCercanas.contains(t.zona));
+            (!porProvincia &&
+                !farmacias[t.farmacia].tieneCoordenadas && zonasCercanas.contains(zonaDe(t)));
         if (!local) continue;
         for (final boundary in [t.inicioMin, t.finMin]) {
           if (boundary > ini && (siguiente == null || boundary < siguiente)) siguiente = boundary;
@@ -376,7 +405,7 @@ class GuardiasEngine {
 
     // Periodo publicado por las fuentes de la zona: distingue "no hay guardia
     // asignada" de "aún no tenemos los turnos de esa fecha".
-    final fuentesZona = {for (final idx in cercanas.keys) farmacias[idx].fuente?.id ?? ''};
+    final fuentesZona = (indicesLocalidad ?? cercanas.keys).map(fuenteDe).toSet();
     int? publicadoHasta;
     var fechaCubierta = false;
     var antesDeLosDatos = true; // la fecha es anterior al primer turno de todas las fuentes
@@ -396,10 +425,14 @@ class GuardiasEngine {
     // agrupaciones de Murcia con solo enero publicado), lo que se muestra es de zonas vecinas.
     String? aviso;
     if (fechaCubierta && !porProvincia) {
-      final masCercana = cercanas.entries.reduce((a, b) => a.value! <= b.value! ? a : b).key;
-      final propias = _zonasPorFarmacia[masCercana] ?? const <int>{};
-      // Publicada = dentro del periodo de la zona y con turnos a menos de 7 días (Yecla publica
-      // enero y agosto: marzo no está publicado aunque caiga entre los dos).
+      final ubicadas = cercanas.entries.where((e) => e.value != null);
+      final masCercana = ubicadas.isEmpty
+          ? null
+          : ubicadas.reduce((a, b) => a.value! <= b.value! ? a : b).key;
+      final propias = indicesLocalidad != null
+          ? _cuadrantesLocalidad(indicesLocalidad)
+          : masCercana == null ? const <(String, int)>{} : zonasDe(masCercana).toSet();
+      // Yecla publica enero y agosto: marzo no queda cubierto por el intervalo entre ambos.
       final cubiertas = propias.any((z) {
         final p = _periodoPorZona[z];
         return p != null &&
@@ -408,13 +441,17 @@ class GuardiasEngine {
             _hayInicioEntre(z, ini - _huecoZonaMin, fin + _huecoZonaMin);
       });
       if (propias.isNotEmpty && !cubiertas) {
-        final nombres = (propias.map((z) => zonas[z]).toList()..sort()).join(', ');
+        final nombres = (propias.map((z) => zonas[z.$2]).toList()..sort()).join(', ');
         final ultimoFin = propias.map((z) => _periodoPorZona[z]?.$3 ?? 0).reduce(math.max);
         final ultimoInicio = propias.map((z) => _periodoPorZona[z]?.$2 ?? 0).reduce(math.max);
         aviso = ini >= ultimoFin
             ? 'La fuente oficial solo ha publicado los turnos de tu zona ($nombres) hasta el ${_fecha(ultimoInicio)}.'
             : 'La fuente oficial no ha publicado los turnos de tu zona ($nombres) para esta fecha.';
-        aviso += guardias.isEmpty ? ' No hay guardias de zonas cercanas.' : ' Se muestran guardias de zonas cercanas.';
+        if (indicesLocalidad == null) {
+          aviso += guardias.isEmpty ? ' No hay guardias de zonas cercanas.' : ' Se muestran guardias de zonas cercanas.';
+        } else if (guardias.isNotEmpty) {
+          aviso += ' Se muestran guardias de zonas cercanas.';
+        }
       }
     }
 
@@ -426,30 +463,64 @@ class GuardiasEngine {
         return inicio != 0 ? inicio : a.farmacia.titular.compareTo(b.farmacia.titular);
       });
     } else if (fin == ini) {
-      guardias.sort((a, b) => a.distanciaKm!.compareTo(b.distanciaKm!));
+      guardias.sort(_porDistancia);
     } else {
       guardias.sort((a, b) {
         final c = a.turno.inicio.compareTo(b.turno.inicio);
-        return c != 0 ? c : a.distanciaKm!.compareTo(b.distanciaKm!);
+        return c != 0 ? c : _porDistancia(a, b);
       });
     }
+    final respaldo = respaldoSinCoordenadas || guardias.any((g) => g.turno.respaldoAnio != null);
+    final sinFecha = antesDeLosDatos ? mensajeAnterior : mensajeSinPublicar;
+    final mensaje = indicesLocalidad != null
+        ? fuentesZona.isEmpty
+            ? 'Sin datos oficiales para esta zona'
+            : !fechaCubierta ? sinFecha : aviso != null ? mensajeZonaSinPublicar : null
+        : guardias.isNotEmpty
+            ? null
+            : aviso != null ? mensajeZonaSinPublicar : fechaCubierta ? mensajeSinFecha : sinFecha;
     return ResultadoGuardias(
-      cobertura: true,
-      mensaje: guardias.isNotEmpty
-          ? null
-          : aviso != null
-              ? mensajeZonaSinPublicar
-              : fechaCubierta
-                  ? mensajeSinFecha
-                  : (antesDeLosDatos ? mensajeAnterior : mensajeSinPublicar),
+      cobertura: cercanas.isNotEmpty || fuentesZona.isNotEmpty,
+      coberturaLocalidad: indicesLocalidad == null ? null : fuentesZona.isNotEmpty,
+      mensaje: mensaje,
       guardias: guardias,
       sinCoordenadas: sinCoordenadas,
       proximoCambio: siguiente == null ? null : DateTime.fromMillisecondsSinceEpoch(siguiente * 60000, isUtc: true),
       datosHasta: datosHasta,
-      aviso: respaldoSinCoordenadas || guardias.any((g) => g.turno.respaldoAnio != null)
-          ? avisoRespaldoBaleares
+      aviso: respaldo
+          ? [avisoRespaldoBaleares, if (indicesLocalidad != null && aviso != null) aviso].join(' ')
           : aviso,
     );
+  }
+
+  static final _separadorCuadrante = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+
+  /// Un turno aislado puede citar una farmacia fuera de su cuadrante habitual.
+  /// Si la fuente identifica la localidad en el cuadrante, se comprueba ese calendario.
+  Set<(String, int)> _cuadrantesLocalidad(List<int> indices) {
+    String normal(String texto) => texto.toUpperCase().replaceAll(_separadorCuadrante, ' ').trim();
+
+    final nombresPorFuente = <String, Set<String>>{};
+    final zonasPorFuente = <String, Set<int>>{};
+    for (final i in indices) {
+      final farmacia = farmacias[i];
+      final fuente = farmacia.fuente?.id ?? '';
+      (nombresPorFuente[fuente] ??= {}).addAll(
+        (farmacia.localidad ?? '').split('/').map(normal).where((n) => n.length > 2),
+      );
+      (zonasPorFuente[fuente] ??= {}).addAll(_zonasPorFarmacia[i] ?? const <int>{});
+    }
+
+    final cuadrantes = <(String, int)>{};
+    for (final MapEntry(key: fuente, value: indicesZona) in zonasPorFuente.entries) {
+      final nombres = nombresPorFuente[fuente]!;
+      final nombrados = indicesZona.where((i) {
+        final etiqueta = ' ${normal(zonas[i])} ';
+        return nombres.any((n) => etiqueta.contains(' $n '));
+      }).toSet();
+      cuadrantes.addAll((nombrados.isEmpty ? indicesZona : nombrados).map((i) => (fuente, i)));
+    }
+    return cuadrantes;
   }
 
   /// Día/mes/año (hora de Madrid) del instante [min] (minutos UTC).

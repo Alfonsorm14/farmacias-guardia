@@ -166,11 +166,13 @@ class Guardia {
   final Turno turno;
   /// Nula en una consulta provincial sin un punto de partida.
   final double? distanciaKm;
+  final DateTime? datosHasta;
 
   const Guardia({
     required this.farmacia,
     required this.turno,
     required this.distanciaKm,
+    this.datosHasta,
   });
 }
 
@@ -178,6 +180,9 @@ class Guardia {
 class ResultadoGuardias {
   /// false = la zona no tiene datos oficiales (comunidad no cubierta aún).
   final bool cobertura;
+
+  /// Disponibilidad de cuadrantes de la localidad elegida, independiente del radio.
+  final bool? coberturaLocalidad;
 
   /// Mensaje para el usuario cuando no hay guardias que mostrar.
   final String? mensaje;
@@ -202,6 +207,7 @@ class ResultadoGuardias {
 
   const ResultadoGuardias({
     required this.cobertura,
+    this.coberturaLocalidad,
     required this.guardias,
     this.mensaje,
     this.sinCoordenadas = const [],

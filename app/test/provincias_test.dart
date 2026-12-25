@@ -43,7 +43,8 @@ Farmacia _farmacia(String titular, double lat, double lon) =>
     Farmacia(id: titular, titular: titular, direccion: 'Calle de prueba', lat: lat, lon: lon);
 
 final _viana = _farmacia('PRUEBA VIANA', 42.5150, -2.3710);
-final _pamplona = _farmacia('PRUEBA PAMPLONA', 42.8169, -1.6432);
+const _pamplona = Farmacia(id: 'pamplona', titular: 'PRUEBA PAMPLONA', direccion: 'Calle de prueba',
+    localidad: 'Pamplona', lat: 42.8169, lon: -1.6432);
 final _sol = _farmacia('PRUEBA SOL', 40.4168, -3.7038);
 
 Widget _home(GuardiasRepository repo, {Ubicacion? en, DateTime? ahora, double escala = 1}) => MaterialApp(
@@ -380,7 +381,7 @@ void main() {
       expect(find.text('Tu ubicación'), findsNothing);
     });
 
-    testWidgets('elegir un lugar después de una provincia calcula las distancias', (tester) async {
+    testWidgets('elegir una localidad después de una provincia consulta sus turnos', (tester) async {
       _canal(tester, _canalGps, (c) async => c.method == 'isLocationServiceEnabled');
       await guardarUltimaProvincia('31');
       await tester.pumpWidget(_home(_repo([_pamplona])));
@@ -388,18 +389,14 @@ void main() {
       expect(tester.widget<GuardiaCard>(find.byType(GuardiaCard)).guardia.distanciaKm, isNull);
       await tester.tap(find.text('Cambiar'));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.text('Pamplona / Iruña'),
-        200,
-        scrollable: find.descendant(
-          of: find.byType(ElegirLugarPage),
-          matching: find.byType(Scrollable),
-        ).first,
-      );
-      await tester.tap(find.text('Pamplona / Iruña'));
+      await tester.enterText(find.byType(TextField), 'Pamplona');
       await tester.pumpAndSettle();
-      expect(tester.widget<GuardiaCard>(find.byType(GuardiaCard)).guardia.distanciaKm, 0);
-      expect(find.byType(PanelColegio), findsNothing);
+      await tester.tap(find.widgetWithText(ListTile, 'Turnos en la app').first);
+      await tester.pumpAndSettle();
+      final guardia = tester.widget<GuardiaCard>(find.byType(GuardiaCard)).guardia;
+      expect(guardia.farmacia, _pamplona);
+      expect(guardia.distanciaKm, isNotNull);
+      expect(find.text(ine('31').colegio), findsOneWidget);
     });
   });
 

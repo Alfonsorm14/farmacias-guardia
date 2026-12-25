@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../data/catalogo_lugares.dart';
 import '../data/preferencias.dart';
 import '../data/provincias.dart';
 import '../data/repository.dart';
@@ -195,11 +196,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           );
         }
         final ubicacion = u!;
-        final r = await (dia == null
-            ? repositorio.ahora(ubicacion.lat, ubicacion.lon, ahora)
-            : repositorio.dia(ubicacion.lat, ubicacion.lon, dia));
-        proximoCambio = r.proximoCambio;
         final provincias = await Provincias.cargar();
+        final localidadElegida = ubicacion.nombresLocalidad.isNotEmpty;
+        final r = localidadElegida && repositorio is SnapshotRepository
+            ? await repositorio.consultarLocalidad(ubicacion, provincias, ahora: ahora, dia: dia)
+            : await (dia == null
+                ? repositorio.ahora(ubicacion.lat, ubicacion.lon, ahora)
+                : repositorio.dia(ubicacion.lat, ubicacion.lon, dia));
+        proximoCambio = r.proximoCambio;
         return (r, provincias.repartir(ubicacion.lat, ubicacion.lon, r.guardias), provincias);
       } finally {
         if (mounted && generation == _queryGeneration && dia == null && _foreground) {
@@ -264,7 +268,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Future<void> _elegirLugar() async {
     final elegido = await Navigator.push<Object>(
       context,
-      MaterialPageRoute(builder: (_) => const ElegirLugarPage()),
+      MaterialPageRoute(builder: (_) => ElegirLugarPage(repositorio: widget.repositorio)),
     );
     await _aplicarEleccion(elegido);
   }
@@ -502,6 +506,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           );
         }
         final (r, reparto, provincias) = snap.data!;
+        if (u != null && u.nombresLocalidad.isNotEmpty) {
+          return _resultadosLocalidad(u, r, provincias);
+        }
         final provincia = reparto.provincia;
         final soloOtras = reparto.propias.isEmpty && reparto.otras.isNotEmpty;
         // El aviso habla de «tu zona»: no vale si solo hay farmacias de otra provincia.
@@ -617,6 +624,97 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ],
         );
       },
+    );
+  }
+
+  Widget _resultadosLocalidad(Ubicacion lugar, ResultadoGuardias r, Provincias provincias) {
+    final provincia = provincias.porIne(lugar.provinciaIne) ?? provincias.en(lugar.lat, lugar.lon);
+    final ine = provincia?.ine;
+    final nombres = lugar.nombresLocalidad.expand((n) => placeKeys(n, ine: ine)).toSet();
+    final nombre = lugar.nombresLocalidad.join(' / ');
+    final propias = <Guardia>[], cercanas = <Guardia>[];
+    for (final guardia in r.guardias) {
+      final farmacia = guardia.farmacia;
+      if (placeKeys(farmacia.localidad ?? '', ine: ine).any(nombres.contains) &&
+          provincias.deFarmacia(farmacia) == provincia) {
+        propias.add(guardia);
+      } else {
+        cercanas.add(guardia);
+      }
+    }
+    cercanas.sort((a, b) => (a.distanciaKm ?? double.infinity)
+        .compareTo(b.distanciaKm ?? double.infinity));
+    final sinDatos = provincia?.modo == ModoProvincia.enlace || r.coberturaLocalidad != true;
+    final mensaje = sinDatos
+        ? 'La app no tiene los turnos de $nombre. Consulta la web del colegio'
+        : propias.isNotEmpty
+            ? null
+            : r.mensaje == null
+                ? 'No consta guardia en $nombre en los datos oficiales para este momento'
+                : '$nombre · ${r.mensaje}';
+    final colegio = provincia == null ? null : PanelColegio(provincia: provincia);
+    final avisos = <Widget>[
+      if (mensaje != null) _tituloProvincia(mensaje),
+      if (sinDatos && colegio != null) colegio,
+      if (r.aviso case final aviso?) _tituloProvincia(aviso),
+    ];
+    final sinSituar = r.numeroSinCoordenadas == 0
+        ? null
+        : _unlocatedNotice(r, 'en los cuadrantes consultados');
+    if (_verMapa) {
+      final propiasSinSituar = propias.where((g) => !g.farmacia.tieneCoordenadas);
+      final panel = <Widget>[
+        ...avisos,
+        if (!sinDatos && provincia != null)
+          BotonWebColegio(provincia: provincia, etiqueta: 'Ver colegio'),
+        if (propiasSinSituar.isNotEmpty)
+          ExpansionTile(
+            title: Text('Guardias en $nombre sin situar en el mapa'),
+            children: [
+              for (final g in propiasSinSituar) GuardiaCard(guardia: g, ahora: _ahora()),
+            ],
+          ),
+        ?sinSituar,
+      ];
+      return Column(
+        children: [
+          if (panel.isNotEmpty)
+            Flexible(child: ListView(shrinkWrap: true, children: panel)),
+          Expanded(
+            flex: 2,
+            child: MapaGuardias(
+              ubicacion: lugar,
+              guardias: propias,
+              otras: {if (cercanas.isNotEmpty) 'Cerca de $nombre': cercanas},
+            ),
+          ),
+        ],
+      );
+    }
+    return ListView(
+      children: [
+        ...avisos,
+        if (propias.isNotEmpty) ...[
+          _tituloProvincia('Guardias en $nombre'),
+          for (final g in propias) GuardiaCard(guardia: g, ahora: _ahora()),
+        ],
+        if (cercanas.isNotEmpty) ...[
+          _tituloProvincia('Cerca de $nombre'),
+          for (final g in cercanas) GuardiaCard(guardia: g, ahora: _ahora()),
+        ],
+        ?sinSituar,
+        if (!sinDatos && colegio != null) colegio,
+        if (r.cobertura)
+          _pie(r, provincial: false, conFecha: false)
+        else
+          Center(
+            child: TextButton.icon(
+              icon: const Icon(Icons.public),
+              label: const Text('¿Dónde funciona?'),
+              onPressed: _abrirCobertura,
+            ),
+          ),
+      ],
     );
   }
 
@@ -747,7 +845,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               for (final f in r.sinCoordenadas)
                 ListTile(
                   title: Text(f.titular),
-                  subtitle: Text(f.direccion),
+                  subtitle: Text([f.direccion, ?f.localidad].join(' · ')),
                   trailing: f.telefonoParaLlamar == null
                       ? null
                       : Text(f.telefonoParaLlamar!),

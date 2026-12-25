@@ -51,7 +51,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.textContaining('texto que escribes se envía a CartoCiudad'),
+        find.textContaining('envía el texto a CartoCiudad'),
         findsOneWidget,
       );
       expect(

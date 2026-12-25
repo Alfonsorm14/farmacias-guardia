@@ -8,8 +8,12 @@ class Ubicacion {
   final double lon;
   final String etiqueta;
   final bool esGps;
+  final String? provinciaIne;
+  final List<String> nombresLocalidad;
 
-  const Ubicacion(this.lat, this.lon, this.etiqueta, {this.esGps = false});
+  const Ubicacion(this.lat, this.lon, this.etiqueta, {
+    this.esGps = false, this.provinciaIne, this.nombresLocalidad = const [],
+  });
 }
 
 /// Lugares de prueba en las comunidades con datos oficiales cargados.
