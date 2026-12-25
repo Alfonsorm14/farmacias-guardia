@@ -107,13 +107,13 @@ una app publicada. Cubre España, que es el ámbito de la app.
 > • Guardias de ahora, de hoy, de mañana y de cualquier fecha del calendario.
 > • Mapa, distancia, botón para llamar y "Cómo llegar".
 > • Datos oficiales: Govern de les Illes Balears, Región de Murcia (BORM), Gobierno de Navarra,
->   Ayuntamiento de Madrid y Ayuntamiento de Zaragoza. Cada guardia indica su fuente.
+>   Colegio Oficial de Farmacéuticos de Alicante, Ayuntamiento de Madrid y Ayuntamiento de Zaragoza. Cada guardia indica su fuente.
 > • Si la fuente oficial no ha publicado los turnos de tu zona o de esa fecha, la app lo dice: no
 >   inventa ni deduce turnos.
 > • Funciona sin conexión con los últimos datos descargados.
 > • Sin registro, sin anuncios y sin seguimiento. La app no envía tu ubicación a ningún servidor propio.
 >
-> Por ahora cubre Baleares, la Región de Murcia, Navarra y las ciudades de Madrid y Zaragoza; se irán
+> Por ahora cubre Baleares, la provincia de Alicante, la Región de Murcia, Navarra y las ciudades de Madrid y Zaragoza; se irán
 > añadiendo zonas a medida que las administraciones publiquen sus datos.
 >
 > Esta app no es oficial ni está vinculada a las administraciones ni a los colegios de farmacéuticos.

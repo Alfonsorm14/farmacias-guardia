@@ -82,10 +82,11 @@ class GuardiaCard extends StatelessWidget {
                     style: tema.textTheme.titleMedium,
                   ),
                 ),
-                Text(
-                  formatoDistancia(guardia.distanciaKm),
-                  style: tema.textTheme.labelLarge,
-                ),
+                if (guardia.distanciaKm case final distancia?)
+                  Text(
+                    formatoDistancia(distancia),
+                    style: tema.textTheme.labelLarge,
+                  ),
               ],
             ),
             const SizedBox(height: 4),

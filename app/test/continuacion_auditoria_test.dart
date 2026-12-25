@@ -253,8 +253,14 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        // El enlace al colegio va antes: el aviso queda más abajo en la lista.
+        await tester.scrollUntilVisible(
+          find.text('1 de guardia cerca sin situar en el mapa'),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
         expect(
-          find.text('1 de guardia en tu zona sin situar en el mapa'),
+          find.text('1 de guardia cerca sin situar en el mapa'),
           findsOneWidget,
         );
         await tester.pumpWidget(const SizedBox());

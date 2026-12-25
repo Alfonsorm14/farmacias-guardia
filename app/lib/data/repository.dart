@@ -16,6 +16,7 @@ import 'package:path_provider/path_provider.dart';
 import '../models.dart';
 import '../tiempo.dart';
 import 'guardias_engine.dart';
+import 'provincias.dart';
 
 const String apiBase = String.fromEnvironment('API_BASE');
 const double radioPorDefectoKm = 25;
@@ -45,6 +46,7 @@ class SnapshotRepository implements GuardiasRepository {
   GuardiasEngine? _engine;
   Future<GuardiasEngine>? _cargando;
   final http.Client _cliente;
+  final _provinceIndexes = Expando<Map<String, List<int>>>();
 
   /// URL opcional de una instantánea publicada (p. ej. GitHub Pages) que la app
   /// descarga al arrancar si es más reciente que la incluida o la guardada.
@@ -133,6 +135,31 @@ class SnapshotRepository implements GuardiasRepository {
     final inicio = inicioDiaMadrid(dia.year, dia.month, dia.day);
     final fin = inicioDiaMadrid(dia.year, dia.month, dia.day + 1);
     return (await _motor()).consultar(lat: lat, lon: lon, desde: inicio, hasta: fin, radioKm: radioPorDefectoKm);
+  }
+
+  /// Consulta provincial sin enviar coordenadas ni fingir la posición del usuario.
+  Future<ResultadoGuardias> consultarProvincia(
+    Provincia provincia,
+    Provincias provincias, {
+    required DateTime ahora,
+    DateTime? dia,
+  }) async {
+    final motor = await _motor();
+    final indices = _provinceIndexes[motor] ??= _indexByProvince(motor, provincias);
+    return motor.consultarProvincia(
+      indices: indices[provincia.ine] ?? const [],
+      desde: dia == null ? ahora : inicioDiaMadrid(dia.year, dia.month, dia.day),
+      hasta: dia == null ? null : inicioDiaMadrid(dia.year, dia.month, dia.day + 1),
+    );
+  }
+
+  Map<String, List<int>> _indexByProvince(GuardiasEngine motor, Provincias provincias) {
+    final indices = <String, List<int>>{};
+    for (final (i, farmacia) in motor.farmacias.indexed) {
+      final provincia = provincias.deFarmacia(farmacia);
+      if (provincia != null) (indices[provincia.ine] ??= []).add(i);
+    }
+    return indices;
   }
 
   @override

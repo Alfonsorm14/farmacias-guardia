@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:farmacias_guardia/data/repository.dart';
 import 'package:farmacias_guardia/models.dart';
 import 'package:farmacias_guardia/ui/acerca_de.dart';
@@ -10,6 +12,24 @@ class PrivacyRepository extends SnapshotRepository {
 }
 
 void main() {
+  test('la política web explica el cálculo de provincia y la web del colegio', () {
+    final politica = File('../web/privacidad.html').readAsStringSync();
+    expect(politica, contains('identificar tu provincia con los límites del IGN incluidos en la app'));
+    expect(politica, contains('El botón «Ver farmacias de guardia» abre el navegador'));
+    expect(politica, contains('La app no incluye tus coordenadas en el enlace'));
+    expect(politica, contains('Autorización de reutilización solicitada'));
+  });
+
+  test('las instantáneas anteriores muestran el estado correcto de la autorización de Alicante', () {
+    const fuente = Fuente(
+      id: 'COF-ALICANTE',
+      editor: 'COF de Alicante',
+      url: 'https://cofalicante.com/farmacias-de-guardia/',
+      licencia: 'Datos proporcionados por el COF de Alicante para uso informativo',
+    );
+    expect(fuente.licenciaVisible, endsWith('Autorización de reutilización solicitada'));
+  });
+
   testWidgets(
     'privacidad explica cálculo local y comunicaciones con terceros',
     (tester) async {

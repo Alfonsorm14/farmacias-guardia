@@ -20,6 +20,9 @@ class _Tercero {
 const List<_Tercero> _terceros = [
   _Tercero('Mapa base de España — Instituto Geográfico Nacional', 'Teselas del mapa. CC BY 4.0 scne.es.',
       'https://www.ign.es'),
+  _Tercero('Límites provinciales — Instituto Geográfico Nacional',
+      'Obra derivada de Unidades administrativas 2026 CC BY 4.0 ign.es '
+      '(recintos simplificados a 100 m y fronteras terrestres a 50 m).', 'https://api-features.ign.es/'),
   _Tercero('© colaboradores de OpenStreetMap', 'Datos con licencia ODbL (ver Nominatim).',
       'https://www.openstreetmap.org/copyright'),
   _Tercero('CartoCiudad — Instituto Geográfico Nacional', 'Búsqueda de poblaciones y situación de farmacias. CC BY 4.0.',
@@ -90,7 +93,7 @@ class _AcercaDePageState extends State<AcercaDePage> {
                   leading: const Icon(Icons.verified_outlined),
                   title: Text(f.editor),
                   subtitle: Text([
-                    f.licencia,
+                    f.licenciaVisible,
                     if (f.municipal) 'Solo su término municipal',
                     if (f.descargado != null) 'Descargado el ${_fecha(f.descargado!)}',
                   ].join(' · ')),
@@ -106,6 +109,15 @@ class _AcercaDePageState extends State<AcercaDePage> {
                   trailing: const Icon(Icons.open_in_new, size: 18),
                   onTap: () => _abrir(context, t.url),
                 ),
+              titulo('Provincias'),
+              ListTile(
+                leading: const Icon(Icons.link),
+                title: const Text('Directorio de colegios — Consejo General de Colegios Farmacéuticos'),
+                subtitle: const Text('Teléfonos y webs de los colegios.'),
+                trailing: const Icon(Icons.open_in_new, size: 18),
+                onTap: () => _abrir(context,
+                    'https://www.farmaceuticos.com/el-consejo-general/consejo-general/colegios-farmaceuticos/'),
+              ),
               titulo('Privacidad'),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
@@ -116,7 +128,10 @@ class _AcercaDePageState extends State<AcercaDePage> {
                   '• Para dibujar el mapa se piden teselas al Instituto Geográfico Nacional. '
                   'El IGN recibe tu dirección IP y la zona mostrada.\n'
                   '• Si buscas una población, el texto que escribes se envía a CartoCiudad (IGN) para obtener sus '
-                  'coordenadas. El último lugar elegido a mano se guarda solo en el teléfono.\n'
+                  'coordenadas. El último lugar o provincia elegidos a mano se guardan solo en el teléfono.\n'
+                  '• La app calcula tu provincia en el teléfono, sin conexión y sin enviarla. '
+                  'Al pulsar el enlace al colegio, el sitio recibe la conexión del navegador y aplica su propia política. '
+                  '«Llamar al colegio» abre la aplicación de teléfono.\n'
                   '• La app abre Google Maps solo cuando pulsas «Cómo llegar»; le entrega el destino de la farmacia.\n'
                   '• Sin registro, sin publicidad, sin analítica y sin identificadores de seguimiento.',
                 ),

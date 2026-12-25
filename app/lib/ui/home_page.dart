@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../data/preferencias.dart';
+import '../data/provincias.dart';
 import '../data/repository.dart';
 import '../location.dart';
 import '../models.dart';
@@ -13,6 +14,7 @@ import 'cobertura.dart';
 import 'elegir_lugar.dart';
 import 'guardia_card.dart';
 import 'mapa.dart';
+import 'provincias.dart';
 
 enum Vista { ahora, hoy, manana, pasado, fecha }
 
@@ -38,15 +40,19 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Ubicacion? _ubicacion;
+
+  /// Provincia elegida a mano, sin coordenadas (entonces no hay [_ubicacion]).
+  (Provincia, Provincias)? _elegida;
   String? _errorUbicacion;
   bool _buscandoGps = false;
   Vista _vista = Vista.ahora;
   DateTime?
   _fechaElegida; // día de Madrid elegido en el calendario (Vista.fecha)
   bool _verMapa = false;
-  Future<ResultadoGuardias>? _consulta;
+  Future<(ResultadoGuardias, Reparto, Provincias)>? _consulta;
   Timer? _refreshTimer;
   int _queryGeneration = 0;
+  int _gpsGeneration = 0;
   bool _foreground = true;
 
   DateTime _ahora() => (widget.reloj ?? DateTime.now)();
@@ -74,45 +80,75 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _foreground = state == AppLifecycleState.resumed;
     _refreshTimer?.cancel();
-    if (_foreground && _ubicacion != null) {
+    if (_foreground && (_ubicacion != null || _elegida != null)) {
       setState(_consultar);
     }
   }
 
   Future<void> _usarGps() async {
+    final generation = ++_gpsGeneration;
+    bool vigente() => mounted && generation == _gpsGeneration;
     setState(() {
       _buscandoGps = true;
       _errorUbicacion = null;
     });
     try {
       final u = await ubicacionGps();
-      if (!mounted) return;
+      if (!vigente()) return;
       _fijarUbicacion(u);
     } catch (e) {
-      if (!mounted) return;
+      if (!vigente()) return;
       final error = e is ErrorUbicacion
           ? e.mensaje
           : 'No se pudo obtener la ubicación.';
-      // Sin GPS, se vuelve al último lugar elegido a mano (si lo hay).
-      final ultimo = _ubicacion == null ? await leerUltimoLugar() : null;
-      if (!mounted) return;
-      if (ultimo != null) {
-        _fijarUbicacion(ultimo);
+      // Sin GPS, se vuelve al último lugar o provincia elegidos a mano (si los hay).
+      final sinNada = _ubicacion == null && _elegida == null;
+      final ultimo = sinNada ? await leerUltimoLugar() : null;
+      final provincias = await Provincias.cargar();
+      final ultimaProvincia = sinNada && ultimo == null
+          ? provincias.porIne(await leerUltimaProvincia())
+          : null;
+      if (!mounted || generation != _gpsGeneration) return;
+      if (ultimo != null || ultimaProvincia != null) {
+        if (ultimo != null) {
+          _fijarUbicacion(ultimo);
+        } else {
+          _fijarProvincia(ultimaProvincia!, provincias);
+        }
         ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          SnackBar(content: Text('$error Se muestra ${ultimo.etiqueta}.')),
+          SnackBar(
+            content: Text(
+              '$error Se muestra ${ultimo?.etiqueta ?? ultimaProvincia!.nombre}.',
+            ),
+          ),
         );
       } else {
         setState(() => _errorUbicacion = error);
       }
     } finally {
-      if (mounted) setState(() => _buscandoGps = false);
+      if (vigente()) setState(() => _buscandoGps = false);
     }
   }
 
   void _fijarUbicacion(Ubicacion u) {
+    _gpsGeneration++;
     guardarUltimoLugar(u);
     setState(() {
       _ubicacion = u;
+      _elegida = null;
+      _buscandoGps = false;
+      _errorUbicacion = null;
+      _consultar();
+    });
+  }
+
+  void _fijarProvincia(Provincia p, Provincias provincias) {
+    _gpsGeneration++;
+    guardarUltimaProvincia(p.ine);
+    setState(() {
+      _elegida = (p, provincias);
+      _ubicacion = null;
+      _buscandoGps = false;
       _errorUbicacion = null;
       _consultar();
     });
@@ -122,46 +158,55 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _refreshTimer?.cancel();
     final generation = ++_queryGeneration;
     final u = _ubicacion;
-    if (u == null) return;
+    final elegida = _elegida;
+    final repositorio = widget.repositorio;
+    // La API solo admite consultas desde unas coordenadas. Conserva la ficha
+    // del colegio y los atajos a poblaciones cuando se elige una provincia.
+    if (u == null && (elegida == null ||
+        elegida.$1.modo == ModoProvincia.enlace ||
+        repositorio is! SnapshotRepository)) {
+      _consulta = null;
+      return;
+    }
     final ahora = _ahora();
     // "Hoy" es el día natural de España peninsular, aunque el teléfono esté en otra zona.
     final m = enMadrid(ahora);
     final hoy = DateTime(m.year, m.month, m.day);
-    final query = switch (_vista) {
-      Vista.ahora => widget.repositorio.ahora(u.lat, u.lon, ahora),
-      Vista.hoy => widget.repositorio.dia(u.lat, u.lon, hoy),
-      Vista.manana => widget.repositorio.dia(
-        u.lat,
-        u.lon,
-        DateTime(hoy.year, hoy.month, hoy.day + 1),
-      ),
-      Vista.pasado => widget.repositorio.dia(
-        u.lat,
-        u.lon,
-        DateTime(hoy.year, hoy.month, hoy.day + 2),
-      ),
-      Vista.fecha => widget.repositorio.dia(u.lat, u.lon, _fechaElegida ?? hoy),
+    final dia = switch (_vista) {
+      Vista.ahora => null,
+      Vista.hoy => hoy,
+      Vista.manana => DateTime(hoy.year, hoy.month, hoy.day + 1),
+      Vista.pasado => DateTime(hoy.year, hoy.month, hoy.day + 2),
+      Vista.fecha => _fechaElegida ?? hoy,
     };
-    _consulta = query.then(
-      (result) {
-        if (mounted &&
-            generation == _queryGeneration &&
-            _vista == Vista.ahora &&
-            _foreground) {
-          _scheduleRefresh(result.proximoCambio);
+    _consulta = () async {
+      DateTime? proximoCambio;
+      try {
+        if (elegida != null && repositorio is SnapshotRepository) {
+          final (provincia, provincias) = elegida;
+          final r = await repositorio.consultarProvincia(
+            provincia, provincias, ahora: ahora, dia: dia,
+          );
+          proximoCambio = r.proximoCambio;
+          return (
+            r,
+            Reparto(provincia: provincia, vecinas: const [], propias: r.guardias, otras: const {}),
+            provincias,
+          );
         }
-        return result;
-      },
-      onError: (Object error, StackTrace stack) {
-        if (mounted &&
-            generation == _queryGeneration &&
-            _vista == Vista.ahora &&
-            _foreground) {
-          _scheduleRefresh(null);
+        final ubicacion = u!;
+        final r = await (dia == null
+            ? repositorio.ahora(ubicacion.lat, ubicacion.lon, ahora)
+            : repositorio.dia(ubicacion.lat, ubicacion.lon, dia));
+        proximoCambio = r.proximoCambio;
+        final provincias = await Provincias.cargar();
+        return (r, provincias.repartir(ubicacion.lat, ubicacion.lon, r.guardias), provincias);
+      } finally {
+        if (mounted && generation == _queryGeneration && dia == null && _foreground) {
+          _scheduleRefresh(proximoCambio);
         }
-        Error.throwWithStackTrace(error, stack);
-      },
-    );
+      }
+    }();
   }
 
   void _scheduleRefresh(DateTime? next) {
@@ -217,11 +262,29 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _elegirLugar() async {
-    final elegido = await Navigator.push<Ubicacion>(
+    final elegido = await Navigator.push<Object>(
       context,
       MaterialPageRoute(builder: (_) => const ElegirLugarPage()),
     );
-    if (elegido == null || !mounted) return;
+    await _aplicarEleccion(elegido);
+  }
+
+  Future<void> _elegirProvincia() async {
+    final elegida = await Navigator.push<Object>(
+      context,
+      MaterialPageRoute(builder: (_) => const ElegirProvinciaPage()),
+    );
+    await _aplicarEleccion(elegida);
+  }
+
+  /// [elegido]: una [Ubicacion], [usarGps] o una [Provincia]; null si no se eligió nada.
+  Future<void> _aplicarEleccion(Object? elegido) async {
+    if (elegido is Provincia) {
+      final provincias = await Provincias.cargar();
+      if (mounted) _fijarProvincia(elegido, provincias);
+      return;
+    }
+    if (elegido is! Ubicacion || !mounted) return;
     if (identical(elegido, usarGps) || elegido.etiqueta == usarGps.etiqueta) {
       _usarGps();
     } else {
@@ -229,9 +292,33 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  void _abrirProvincia(Provincia p, Provincias provincias) {
+    if (p.modo != ModoProvincia.enlace && widget.repositorio is SnapshotRepository) {
+      _fijarProvincia(p, provincias);
+      return;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (pagina) => ProvinciaPage(
+          provincia: p,
+          provincias: provincias,
+          alElegirLugar: (l) {
+            Navigator.pop(pagina);
+            _fijarUbicacion(l);
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final u = _ubicacion;
+    final elegida = _elegida;
+    final consultaProvincia = elegida != null && elegida.$1.modo != ModoProvincia.enlace &&
+        widget.repositorio is SnapshotRepository;
+    final permiteFechas = elegida == null || consultaProvincia;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Farmacias de guardia'),
@@ -239,14 +326,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           IconButton(
             tooltip: _verMapa ? 'Ver lista' : 'Ver mapa',
             icon: Icon(_verMapa ? Icons.list : Icons.map_outlined),
-            onPressed: u == null
-                ? null
-                : () => setState(() => _verMapa = !_verMapa),
+            onPressed: u != null || consultaProvincia
+                ? () => setState(() => _verMapa = !_verMapa)
+                : null,
           ),
           IconButton(
             tooltip: 'Elegir fecha',
             icon: const Icon(Icons.calendar_month_outlined),
-            onPressed: _elegirFecha,
+            onPressed: permiteFechas ? _elegirFecha : null,
           ),
           PopupMenuButton<String>(
             tooltip: 'Más opciones',
@@ -272,6 +359,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       body: Column(
         children: [
           _barraUbicacion(u),
+          if (permiteFechas)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Wrap(
@@ -296,7 +384,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               ],
             ),
           ),
-          if (_vista == Vista.fecha && _fechaElegida != null)
+          if (permiteFechas &&
+              _vista == Vista.fecha &&
+              _fechaElegida != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: InputChip(
@@ -316,7 +406,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 }),
               ),
             ),
-          Expanded(child: u == null ? _sinUbicacion() : _resultados(u)),
+          Expanded(
+            child: elegida != null && !permiteFechas
+                ? FichaProvincia(
+                    provincia: elegida.$1,
+                    provincias: elegida.$2,
+                    alElegirLugar: _fijarUbicacion,
+                  )
+                : u == null && elegida == null
+                ? _sinUbicacion()
+                : _resultados(u, elegida?.$1),
+          ),
         ],
       ),
     );
@@ -337,7 +437,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         title: Text(
           _buscandoGps
               ? 'Buscando tu ubicación…'
-              : (u?.etiqueta ?? 'Sin ubicación'),
+              : (u?.etiqueta ?? _elegida?.$1.nombre ?? 'Sin ubicación'),
         ),
         trailing: TextButton(
           onPressed: _elegirLugar,
@@ -349,7 +449,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   Widget _sinUbicacion() {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -362,6 +462,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             ),
             const SizedBox(height: 16),
             FilledButton.icon(
+              onPressed: _elegirProvincia,
+              icon: const Icon(Icons.map_outlined),
+              label: const Text('Elegir provincia'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
               onPressed: _usarGps,
               icon: const Icon(Icons.my_location),
               label: const Text('Usar GPS'),
@@ -376,121 +482,266 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  Widget _resultados(Ubicacion u) {
-    return FutureBuilder<ResultadoGuardias>(
+  Widget _resultados(Ubicacion? u, Provincia? elegida) {
+    return FutureBuilder<(ResultadoGuardias, Reparto, Provincias)>(
       future: _consulta,
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) {
           return const Center(child: CircularProgressIndicator());
         }
         if (snap.hasError) {
-          return _aviso(
-            Icons.cloud_off,
-            'No se han podido cargar los datos',
-            '${snap.error}',
-          );
-        }
-        final r = snap.data!;
-        if (!r.cobertura) {
-          return _aviso(
-            Icons.travel_explore,
-            r.mensaje ?? 'Sin datos oficiales para esta zona',
-            'La app solo muestra turnos oficiales publicados. Iremos añadiendo zonas a medida que las '
-            'administraciones publiquen sus datos.',
-            accion: TextButton.icon(
-              icon: const Icon(Icons.public),
-              label: const Text('¿Dónde funciona?'),
-              onPressed: _abrirCobertura,
-            ),
-          );
-        }
-        if (_verMapa) {
-          return MapaGuardias(
-            ubicacion: u,
-            guardias: r.guardias,
-            aviso:
-                r.aviso ??
-                (r.guardias.isEmpty
-                    ? (r.mensaje ?? 'Sin datos oficiales para esta fecha')
-                    : null),
-          );
-        }
-        final fuentes = {
-          for (final g in r.guardias)
-            if (g.farmacia.fuente != null)
-              '${g.farmacia.fuente!.editor} (${g.farmacia.fuente!.licencia})',
-        };
-        final pie = Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          child: Text(
-            '${widget.repositorio.descripcionDatos}.'
-            '${r.datosHasta == null || r.aviso != null ? '' : ' Turnos oficiales de tu zona publicados hasta el ${_fechaCorta(r.datosHasta!)}.'}'
-            '${fuentes.isEmpty ? '' : ' Fuente: ${fuentes.join('; ')}.'}'
-            ' Antes de desplazarte, confirma la guardia por teléfono.',
-            style: Theme.of(context).textTheme.bodySmall,
-            textAlign: TextAlign.center,
-          ),
-        );
-        final aviso = r.aviso == null
-            ? null
-            : Card(
-                margin: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-                color: Theme.of(context).colorScheme.tertiaryContainer,
-                child: ListTile(
-                  leading: const Icon(Icons.info_outline),
-                  title: Text(r.aviso!),
-                  subtitle: const Text(
-                    'Antes de desplazarte, llama a las farmacias de tu localidad.',
-                  ),
-                ),
-              );
-        if (r.guardias.isEmpty) {
-          final mensaje = r.mensaje ?? 'Sin datos oficiales para esta fecha';
-          final String detalle;
-          if (r.aviso != null) {
-            detalle =
-                '${r.aviso!} Antes de desplazarte, llama a las farmacias de tu localidad.';
-          } else if (mensaje.startsWith('Aún no')) {
-            detalle = 'La fuente oficial todavía no ha publicado los turnos de esa fecha.';
-          } else if (mensaje.startsWith('No tenemos')) {
-            detalle = 'Los datos de la app no incluyen esa fecha (es anterior a los turnos que tenemos).';
-          } else {
-            detalle = 'La fuente oficial no asigna farmacia de guardia en tu zona para este momento.';
-          }
           return ListView(
             children: [
-              _aviso(Icons.event_busy, mensaje, detalle),
-              if (r.numeroSinCoordenadas > 0) _unlocatedNotice(r),
-              pie,
+              _aviso(
+                Icons.cloud_off,
+                'No se han podido cargar los datos',
+                elegida == null ? '${snap.error}' : 'Consulta la web del colegio.',
+              ),
+              if (elegida != null) PanelColegio(provincia: elegida),
+            ],
+          );
+        }
+        final (r, reparto, provincias) = snap.data!;
+        final provincia = reparto.provincia;
+        final soloOtras = reparto.propias.isEmpty && reparto.otras.isNotEmpty;
+        // El aviso habla de «tu zona»: no vale si solo hay farmacias de otra provincia.
+        final textoAviso = reparto.soloEnlace || soloOtras ? null : r.aviso;
+        final coberturaParcial = elegida?.modo == ModoProvincia.parcial;
+        final frontera = provincia == null && u != null
+            ? provincias.fronteraCercana(u.lat, u.lon)
+            : null;
+        final colegio = reparto.mostrarColegio(r) || coberturaParcial ? provincia : frontera;
+        final fuera = provincia == null ? _avisoFuera(frontera) : null;
+        final detalleParcial = coberturaParcial
+            ? _tituloProvincia('Turnos en la app: ${elegida!.alcance ?? 'parte de ${elegida.nombre}'}')
+            : null;
+        if (_verMapa && (u != null || provincia != null)) {
+          final mapa = MapaGuardias(
+            ubicacion: u,
+            centro: u == null ? provincias.centro(provincia!) : null,
+            guardias: reparto.propias,
+            otras: {for (final e in reparto.otras.entries) e.key.nombre: e.value},
+            aviso: soloOtras
+                ? 'Todas las guardias del mapa son de otras provincias.'
+                : reparto.soloEnlace
+                ? 'Los turnos de ${provincia!.nombre} los publica su colegio.'
+                : textoAviso ??
+                      (r.guardias.isEmpty && fuera == null
+                          ? (r.mensaje ?? 'Sin datos oficiales para esta fecha')
+                          : null),
+          );
+          if (colegio == null && fuera == null && detalleParcial == null && reparto.vecinas.isEmpty) {
+            return mapa;
+          }
+          return Column(
+            children: [
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    if (colegio != null)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        child: BotonWebColegio(provincia: colegio, etiqueta: 'Ver colegio'),
+                      ),
+                    ?fuera,
+                    ?detalleParcial,
+                    for (final v in reparto.vecinas) _avisoVecina(v, provincias),
+                  ],
+                ),
+              ),
+              Expanded(flex: 2, child: mapa),
             ],
           );
         }
         return ListView(
           children: [
-            ?aviso,
-            for (final g in r.guardias)
-              GuardiaCard(guardia: g, ahora: _ahora()),
-            if (r.numeroSinCoordenadas > 0) _unlocatedNotice(r),
-            pie,
+            ?fuera,
+            if (reparto.soloEnlace || frontera != null) PanelColegio(provincia: colegio!),
+            for (final v in reparto.vecinas) _avisoVecina(v, provincias),
+            if (textoAviso != null && r.guardias.isNotEmpty)
+              Card(
+                margin: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+                color: Theme.of(context).colorScheme.tertiaryContainer,
+                child: ListTile(
+                  leading: const Icon(Icons.info_outline),
+                  title: Text(textoAviso),
+                  subtitle: const Text(
+                    'Antes de desplazarte, llama a las farmacias de tu localidad.',
+                  ),
+                ),
+              ),
+            if (provincia != null &&
+                !reparto.soloEnlace &&
+                reparto.propias.isEmpty)
+              _sinTurnosPropios(r, provincia, provincial: elegida != null),
+            ?detalleParcial,
+            if (colegio != null && !reparto.soloEnlace && frontera == null)
+              PanelColegio(provincia: colegio),
+            if (reparto.soloEnlace && reparto.propias.isNotEmpty)
+              _tituloProvincia('Farmacias de ${provincia!.nombre}'),
+            if (elegida != null)
+              ..._porLocalidad(reparto.propias)
+            else
+              for (final g in reparto.propias)
+                GuardiaCard(guardia: g, ahora: _ahora()),
+            for (final MapEntry(key: otra, value: guardias)
+                in reparto.otras.entries) ...[
+              _tituloProvincia('Farmacias de ${otra.nombre} (otra provincia)'),
+              for (final g in guardias)
+                GuardiaCard(guardia: g, ahora: _ahora()),
+            ],
+            if (r.numeroSinCoordenadas > 0)
+              _unlocatedNotice(
+                r,
+                reparto.soloEnlace || soloOtras ? 'cerca' : 'en tu zona',
+              ),
+            if (r.cobertura)
+              _pie(
+                r,
+                provincial: elegida != null,
+                conFecha:
+                    !reparto.soloEnlace &&
+                    r.aviso == null &&
+                    reparto.otras.isEmpty,
+              )
+            else
+              Center(
+                child: TextButton.icon(
+                  icon: const Icon(Icons.public),
+                  label: const Text('¿Dónde funciona?'),
+                  onPressed: _abrirCobertura,
+                ),
+              ),
+            if (elegida != null) _atajosProvincia(elegida, provincias),
           ],
         );
       },
     );
   }
 
-  Widget _unlocatedNotice(ResultadoGuardias r) => Card(
+  Widget _avisoFuera(Provincia? frontera) => _aviso(
+    Icons.public_off,
+    frontera == null ? 'Parece que estás fuera de España' : 'Estás junto a la frontera',
+    frontera == null
+        ? 'La app solo tiene farmacias de guardia de España. Puedes elegir una provincia a mano.'
+        : 'La app solo tiene farmacias de España. Provincia española cercana: ${frontera.nombre}.',
+    accion: TextButton.icon(
+      icon: const Icon(Icons.map_outlined),
+      label: const Text('Elegir provincia'),
+      onPressed: _elegirProvincia,
+    ),
+  );
+
+  Iterable<Widget> _porLocalidad(List<Guardia> guardias) sync* {
+    final localidades = <String, List<Guardia>>{};
+    for (final guardia in guardias) {
+      final nombre = guardia.farmacia.localidad ?? 'Localidad no indicada';
+      (localidades[nombre] ??= []).add(guardia);
+    }
+    final nombres = localidades.keys.toList()
+      ..sort((a, b) => sinTildes(a).compareTo(sinTildes(b)));
+    for (final nombre in nombres) {
+      yield _tituloProvincia(nombre);
+      for (final guardia in localidades[nombre]!) {
+        yield GuardiaCard(guardia: guardia, ahora: _ahora());
+      }
+    }
+  }
+
+  Widget _atajosProvincia(Provincia provincia, Provincias provincias) {
+    final lugares = lugaresConDatos.where((l) => provincias.en(l.lat, l.lon) == provincia);
+    if (lugares.isEmpty) return const SizedBox.shrink();
+    return ExpansionTile(
+      title: const Text('Buscar cerca de una población'),
+      children: [
+        for (final lugar in lugares)
+          ListTile(
+            leading: const Icon(Icons.place_outlined),
+            title: Text(lugar.etiqueta),
+            onTap: () => _fijarUbicacion(lugar),
+          ),
+      ],
+    );
+  }
+
+  Widget _avisoVecina(Provincia vecina, Provincias provincias) => Card(
+    margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+    child: ListTile(
+      leading: const Icon(Icons.signpost_outlined),
+      title: Text('Estás cerca del límite con ${vecina.nombre}'),
+      subtitle: Text('Ver las guardias de ${vecina.nombre}'),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => _abrirProvincia(vecina, provincias),
+    ),
+  );
+
+  Widget _tituloProvincia(String texto) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+    child: Semantics(
+      header: true,
+      child: Text(texto, style: Theme.of(context).textTheme.titleMedium),
+    ),
+  );
+
+  /// Provincia con turnos en la app, pero ninguno para este lugar y esta fecha.
+  Widget _sinTurnosPropios(ResultadoGuardias r, Provincia p, {required bool provincial}) {
+    if (!r.cobertura || r.guardias.isNotEmpty) {
+      return _aviso(
+        Icons.travel_explore,
+        'Sin turnos de ${p.nombre} en la app para ${provincial ? 'esta fecha' : 'este lugar y esta fecha'}',
+        'Consulta la web de guardias de la provincia.',
+      );
+    }
+    final mensaje = r.mensaje ?? 'Sin datos oficiales para esta fecha';
+    final String detalle;
+    if (r.aviso != null) {
+      detalle =
+          '${r.aviso!} Antes de desplazarte, llama a las farmacias de tu localidad.';
+    } else if (mensaje.startsWith('Aún no')) {
+      detalle = 'La fuente oficial todavía no ha publicado los turnos de esa fecha.';
+    } else if (mensaje.startsWith('No tenemos')) {
+      detalle = 'Los datos de la app no incluyen esa fecha (es anterior a los turnos que tenemos).';
+    } else {
+      detalle = provincial
+          ? 'No hay farmacias de guardia en la app para este momento en ${p.nombre}.'
+          : 'La fuente oficial no asigna farmacia de guardia en tu zona para este momento.';
+    }
+    return _aviso(Icons.event_busy, mensaje, detalle);
+  }
+
+  Widget _pie(ResultadoGuardias r, {required bool provincial, required bool conFecha}) {
+    final fuentes = {
+      for (final g in r.guardias)
+        if (g.farmacia.fuente != null)
+          '${g.farmacia.fuente!.editor} (${g.farmacia.fuente!.licenciaVisible})',
+    };
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      child: Text(
+        '${widget.repositorio.descripcionDatos}.'
+        '${r.datosHasta == null || !conFecha ? '' : ' Turnos oficiales${provincial ? '' : ' de tu zona'} publicados hasta el ${_fechaCorta(r.datosHasta!)}.'}'
+        '${fuentes.isEmpty ? '' : ' Fuente: ${fuentes.join('; ')}.'}'
+        ' Antes de desplazarte, confirma la guardia por teléfono.',
+        style: Theme.of(context).textTheme.bodySmall,
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  Widget _unlocatedNotice(ResultadoGuardias r, String donde) => Card(
     margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
     child: r.sinCoordenadas.isEmpty
         ? ListTile(
             leading: const Icon(Icons.not_listed_location_outlined),
             title: Text(
-              '${r.numeroSinCoordenadas} de guardia en tu zona sin situar en el mapa',
+              '${r.numeroSinCoordenadas} de guardia $donde sin situar en el mapa',
             ),
           )
         : ExpansionTile(
             leading: const Icon(Icons.not_listed_location_outlined),
             title: Text(
-              '${r.numeroSinCoordenadas} de guardia en tu zona sin situar en el mapa',
+              '${r.numeroSinCoordenadas} de guardia $donde sin situar en el mapa',
             ),
             children: [
               for (final f in r.sinCoordenadas)

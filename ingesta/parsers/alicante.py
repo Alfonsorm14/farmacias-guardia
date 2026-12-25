@@ -27,7 +27,10 @@ REGION = "10"  # Comunitat Valenciana
 SOURCE_ID = "COF-ALICANTE"
 PUBLISHER = "Colegio Oficial de Farmacéuticos de Alicante"
 URL = "https://www.cofalicante.com/"
-LICENSE = "Datos proporcionados por el COF de Alicante para uso informativo"
+LICENSE = (
+    "Turnos publicados por el Colegio Oficial de Farmacéuticos de Alicante en su web. "
+    "Autorización de reutilización solicitada"
+)
 DOWNLOAD_URL = "https://www.cofalicante.com/ficheros/farmaciasguardia/guardias{year}.xlsx"
 
 _FILE_RE = re.compile(r"guardias(\d{4})\.xlsx$", re.I)

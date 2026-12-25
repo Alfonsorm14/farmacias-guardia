@@ -118,10 +118,11 @@ void main() {
     expect(find.text('Datos de la farmacia copiados'), findsOneWidget);
   });
 
-  testWidgets('Burgos avisa de que no hay datos oficiales', (tester) async {
+  testWidgets('Burgos muestra el enlace de su colegio', (tester) async {
     await tester.pumpWidget(_app(repo, const Ubicacion(42.3439, -3.6969, 'Burgos'), DateTime(2026, 10, 19, 22)));
     await tester.pumpAndSettle();
-    expect(find.text('Sin datos oficiales para esta zona'), findsOneWidget);
+    expect(find.text('Colegio de Farmacéuticos de Burgos'), findsOneWidget);
+    expect(find.text('Ver farmacias de guardia'), findsOneWidget);
   });
 
   testWidgets('las pestañas Hoy, Mañana y Pasado cambian la consulta', (tester) async {
