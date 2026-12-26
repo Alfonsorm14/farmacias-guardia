@@ -63,8 +63,10 @@ BBOXES: dict[str, dict[str, float]] = {
     "02": {"lat_min": 39.8, "lat_max": 42.95, "lon_min": -2.2, "lon_max": 0.8},
     # Comunitat Valenciana (de momento, provincias de Alicante y Castellón).
     "10": {"lat_min": 37.8, "lat_max": 40.8, "lon_min": -1.6, "lon_max": 0.7},
+    # Ceuta: envolvente del límite del IGN en app/assets/limites_provincias.json, redondeada hacia fuera.
+    "18": {"lat_min": 35.87, "lat_max": 35.92, "lon_min": -5.39, "lon_max": -5.27},
 }
-REGION_PROVINCES: dict[str, set[str]] = {"04": {"07"}, "14": {"30"}, "15": {"31"}, "13": {"28"}, "02": {"22", "44", "50"}, "10": {"03", "12"}}
+REGION_PROVINCES: dict[str, set[str]] = {"04": {"07"}, "14": {"30"}, "15": {"31"}, "13": {"28"}, "02": {"22", "44", "50"}, "10": {"03", "12"}, "18": {"51"}}
 REGION_NAMES: dict[str, str] = {
     "04": "Illes Balears",
     "14": "Región de Murcia",
@@ -72,6 +74,7 @@ REGION_NAMES: dict[str, str] = {
     "13": "Comunidad de Madrid",
     "02": "Aragón",
     "10": "Comunitat Valenciana",
+    "18": "Ceuta",
 }
 # Capa oficial de farmacias de Navarra (IDENA, CC BY 4.0) con coordenadas por código.
 IDENA_DBF = Path(__file__).resolve().parent.parent / "data" / "raw" / "navarra" / "idena" / "DOTACI_Sym_Farmacias.dbf"
@@ -934,6 +937,8 @@ def resolve_context(geo: GeoClient, pharmacy: Pharmacy) -> GeoContext:
     """Municipio(s), núcleo y códigos postales esperados para una farmacia."""
     if pharmacy.region == "02":
         return GeoContext([pharmacy.locality or "Zaragoza"], None, True, [], "municipio de la fuente")
+    if pharmacy.region == "18":
+        return GeoContext(["Ceuta"], None, True, [], "ciudad autónoma de la fuente")
     if pharmacy.region == "13":
         # Ciudad de Madrid: la fuente solo cubre el municipio (casco = término municipal).
         loc = (pharmacy.locality or "Madrid").strip()
