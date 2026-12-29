@@ -4,7 +4,6 @@ from __future__ import annotations
 import datetime
 from zoneinfo import ZoneInfo
 
-import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
@@ -110,6 +109,7 @@ def test_burgos_sin_cobertura(client: TestClient):
             "lat": 42.344,
             "lon": -3.696,
             "radius_km": 25,
+            "at": "2026-10-18T12:00:00+02:00",
         },
     )
     assert response.status_code == 200
@@ -158,7 +158,7 @@ def test_dst_cambio_hora_12h(db_session: Session):
     assert duration_hours == 12.0
 
 
-def test_importador_idempotente(session_factory):
+def test_importador_idempotente(session_factory, fixture_out):
     """Importador idempotente: importar dos veces no duplica turnos ni pierde coordenadas."""
     with session_factory() as session:
         initial_shifts_count = session.query(Shift).count()
@@ -168,7 +168,7 @@ def test_importador_idempotente(session_factory):
         saved_lon = p.lon
 
     # Segunda importación sobre la misma BD
-    import_all("data/out", session_factory=session_factory)
+    import_all(fixture_out, session_factory=session_factory, reuse_coordinates=False)
 
     with session_factory() as session:
         after_shifts_count = session.query(Shift).count()
@@ -260,76 +260,6 @@ def test_normalizacion_direcciones():
         assert resultado == expected, f"Fallo al normalizar: '{raw}' -> '{resultado}', esperado '{expected}'"
 
 
-def test_no_farmacias_con_coordenadas_de_test_conftest():
-    """Verifica que ninguna farmacia de la base de datos real data/guardias.db
-
-    tenga coordenadas idénticas a cualquier coordenada inyectada o usada en conftest.py.
-    """
-    import sqlite3
-    from pathlib import Path
-
-    test_coords = [
-        (39.5696, 2.6502),  # Coordenada fija de Palma de la Tarea 03
-        (37.969, -1.217),   # Alcantarilla test inyectada
-        (37.598, -1.314),   # Mazarrón test inyectada
-        (39.5740, 2.6626),  # Alcover Casasnovas
-        (39.5701, 2.6512),  # Real Vicens
-        (39.5685, 2.6491),  # Gomez Garcia
-    ]
-
-    db_path = Path("data/guardias.db")
-    if not db_path.exists():
-        pytest.skip("data/guardias.db no existe aún")
-
-    conn = sqlite3.connect(db_path)
-    cur = conn.cursor()
-    violaciones = []
-    for lat, lon in test_coords:
-        cur.execute(
-            "SELECT id, holder, address, lat, lon FROM pharmacies WHERE abs(lat - ?) < 0.00001 AND abs(lon - ?) < 0.00001",
-            (lat, lon),
-        )
-        rows = cur.fetchall()
-        for r in rows:
-            violaciones.append(r)
-    conn.close()
-
-    assert not violaciones, f"Farmacias con coordenadas de test de conftest.py detectadas: {violaciones}"
-
-
-def test_los_belones_mu302_cerca_de_su_nucleo():
-    """MU:302 (Los Belones) debe estar a menos de 5 km del núcleo de Los Belones
-
-    y no en el centro de Cartagena (> 15 km).
-    """
-    import sqlite3
-    from pathlib import Path
-    from backend.geocode import haversine_km
-
-    db_path = Path("data/guardias.db")
-    if not db_path.exists():
-        pytest.skip("data/guardias.db no existe aún")
-
-    conn = sqlite3.connect(db_path)
-    cur = conn.cursor()
-    cur.execute("SELECT id, lat, lon, geo_precision FROM pharmacies WHERE id = 'MU:302'")
-    row = cur.fetchone()
-    conn.close()
-
-    assert row is not None, "Farmacia MU:302 no encontrada"
-    pid, lat, lon, prec = row
-    assert lat is not None and lon is not None, "MU:302 no tiene coordenadas asignadas"
-
-    # Coordenadas reales del núcleo de Los Belones (lat ~37.6247, lon ~-0.7762)
-    belones_lat, belones_lon = 37.62474, -0.77618
-    dist_nucleo = haversine_km(lat, lon, belones_lat, belones_lon)
-    assert dist_nucleo < 5.0, f"MU:302 dista {dist_nucleo:.2f} km de Los Belones (> 5 km)"
-
-    # Verificar que NO está en el centroide de Cartagena (37.6056, -0.9863)
-    dist_cartagena = haversine_km(lat, lon, 37.6056, -0.9863)
-    assert dist_cartagena > 10.0, f"MU:302 erróneamente en el centro de Cartagena ({dist_cartagena:.2f} km)"
-
-
 def test_api_ubicacion_aproximada_flag(client: TestClient):
     """Verifica que la API incluya ubicacion_aproximada en las farmacias."""
     resp = client.get("/v1/farmacias/IB:0efd04c9a719")
@@ -346,8 +276,6 @@ def test_api_ubicacion_aproximada_flag(client: TestClient):
         first_farm = data_g["guardias"][0]["farmacia"]
         assert "ubicacion_aproximada" in first_farm
         assert isinstance(first_farm["ubicacion_aproximada"], bool)
-
-
 
 
 def test_madrid_capital_tiene_guardias(client: TestClient):

@@ -4,6 +4,8 @@ import io
 import re
 from urllib.parse import urlparse
 
+from ingesta.madrid_csv import locality_column
+
 def years(day):
     if day.month == 12:
         return day.year, day.year + 1
@@ -13,7 +15,8 @@ def years(day):
 
 def validate_csv(data, columns, year):
     rows = csv.reader(io.StringIO(data.decode("utf-8-sig")), delimiter=";", strict=True)
-    if next(rows, []) != columns:
+    header = next(rows, [])
+    if header != columns and not (locality_column(columns) and locality_column(header)):
         raise ValueError("Madrid: cabecera CSV no reconocida")
     count = 0
     for row in rows:

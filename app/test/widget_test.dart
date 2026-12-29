@@ -39,7 +39,7 @@ void main() {
 
   setUpAll(() async {
     await initializeDateFormatting('es_ES');
-    final texto = File('assets/snapshot.json').readAsStringSync();
+    final texto = File('../tests/fixtures/guardias_sample.json').readAsStringSync();
     final motor = GuardiasEngine.desdeJson(jsonDecode(texto) as Map<String, dynamic>);
     repo = SnapshotRepository(motor);
     repoConRespaldo = SnapshotRepository(sinCuadranteBaleares2027(motor));

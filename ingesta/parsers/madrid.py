@@ -11,7 +11,8 @@ solo el número de oficina de farmacia.
 Los PDF se guardan en data/raw/madrid/ como madrid_AAAA-MM.pdf (uno por mes).
 
 El mismo conjunto publica un CSV anual ("Farmacias de guardia AAAA", UTF-8 con BOM, separador ";")
-con las mismas filas (Municipio;Barrio;Fecha;Farmacia;Dirección;Duración;Teléfono). Se guarda como
+con las mismas filas (Municipio;Barrio;Fecha;Farmacia;Dirección;Duración;Teléfono).
+Desde 2027, la primera columna se llama Localidad; las demás mantienen su orden. Se guarda como
 data/raw/madrid/madrid_AAAA.csv y se usan sus filas desde hace 31 días. Si un mismo día está en el
 PDF y en el CSV y no coinciden, se avisa (PDF_CSV_DIFIEREN) y ese día manda el PDF; los duplicados
 exactos se cuentan una vez.
@@ -29,6 +30,7 @@ import re
 from datetime import date, datetime, time, timedelta
 
 from ingesta.common import TZ, pdf_to_text
+from ingesta.madrid_csv import CSV_COLUMNS, locality_column
 from ingesta.model import DutyShift, ParseResult, Pharmacy, SourceInfo
 
 REGION = "13"  # Comunidad de Madrid (solo municipio de Madrid)
@@ -51,7 +53,6 @@ _ROW_RE = re.compile(
 _HOURS_RE = re.compile(r"\((\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})\s*H(\s+D[IÍ]A SIGUIENTE)?\)", re.I)
 _FILE_RE = re.compile(r"madrid_(\d{4})-(\d{2})\.pdf$")
 _CSV_RE = re.compile(r"madrid_(\d{4})\.csv$")
-CSV_COLUMNS = ["Municipio", "Barrio", "Fecha", "Farmacia", "Dirección", "Duración", "Teléfono"]
 
 
 def parse_line(line: str) -> dict[str, str] | None:
@@ -129,7 +130,8 @@ def _parse_csv(
     filename = os.path.basename(path)
     with open(path, encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh, delimiter=";")
-        if reader.fieldnames != CSV_COLUMNS:
+        locality = locality_column(reader.fieldnames)
+        if locality is None:
             warnings.append(f"{filename}: COLUMNAS_INESPERADAS: {reader.fieldnames}")
             return {}, []
         rows = list(reader)
@@ -137,7 +139,7 @@ def _parse_csv(
     pharmacies: dict[str, Pharmacy] = {}
     shifts: list[DutyShift] = []
     for n, r in enumerate(rows, start=2):
-        if any(not (r.get(k) or "").strip() for k in CSV_COLUMNS[:-1]) or None in r:
+        if any(not (r.get(k) or "").strip() for k in [locality, *CSV_COLUMNS[1:-1]]) or None in r:
             warnings.append(f"{filename} l{n}: FILA_INCOMPLETA: {r}")
             continue
         try:
@@ -151,7 +153,7 @@ def _parse_csv(
             continue
         rec = _row_to_records(
             {
-                "localidad": r["Municipio"], "distrito": r["Barrio"], "fecha": r["Fecha"],
+                "localidad": r[locality], "distrito": r["Barrio"], "fecha": r["Fecha"],
                 "numero": r["Farmacia"], "direccion": r["Dirección"], "horario": r["Duración"],
                 "telefono": r["Teléfono"] or "",
             },

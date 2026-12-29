@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import collections
-import json
 import os
 import re
 import unittest
 from datetime import date, datetime
 
 from ingesta.common import pdf_to_text
+from ingesta.export import to_json
+from ingesta.parsers.murcia import parse
 from ingesta.parsers.murcia_explicitos import FESTIVOS_REGION_2026, asignaciones
 from ingesta.parsers.murcia_rotacion import (
     TZ,
@@ -22,7 +23,6 @@ from ingesta.parsers.murcia_rotacion import (
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF = os.path.join(BASE, "data", "raw", "murcia", "2026", "BORM_2025_6468.pdf")
-OUT = os.path.join(BASE, "data", "out", "murcia_2026.json")
 
 
 def _norm(texto: str) -> str:
@@ -54,8 +54,8 @@ class TestPropuestasMurcia(unittest.TestCase):
         cls.anexo_i, cls.anexo_iii = split_annexes(cls.text)
         cls.reglas = rule_texts(cls.anexo_iii)
         cls.vac, cls.avisos = vacations(cls.anexo_i)
-        with open(OUT, encoding="utf-8") as fh:
-            cls.data = json.load(fh)
+        # El BORM de 2026 es un documento fijo; no leer la salida de la ingesta diaria.
+        cls.data = to_json(parse(PDF, retrieved_at=datetime(2026, 10, 19, tzinfo=TZ)))
         cls.by_zone = collections.defaultdict(list)
         for s in cls.data["shifts"]:
             cls.by_zone[s["zone"]].append(s)

@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+from pathlib import Path
 import sys
 import tempfile
 import unittest
@@ -77,9 +79,12 @@ class NavarraTests(unittest.TestCase):
         self.assertEqual(result.shifts, [])
         self.assertTrue(any("FICHERO_ILEGIBLE" in w for w in result.warnings))
 
-    def test_datos_reales(self) -> None:
-        result = parse_dir(RAW_DIR)
-        self.assertGreater(len(result.pharmacies), 80)
+    def test_muestra_oficial_fija(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            shutil.copy(Path(BASE_DIR) / "tests/fixtures/navarra_record.json",
+                        Path(folder) / "farmacias_guardia_20261019.json")
+            result = parse_dir(folder, retrieved_at=datetime(2026, 10, 19, tzinfo=TZ))
+        self.assertEqual(len(result.pharmacies), 1)
         self.assertEqual(result.warnings, [])
         for shift in result.shifts:
             self.assertGreater(shift.end, shift.start)

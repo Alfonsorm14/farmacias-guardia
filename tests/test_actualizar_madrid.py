@@ -34,7 +34,7 @@ class MadridUpdate(unittest.TestCase):
         self.files = {daily.MADRID_URL: b"vigente"}
         self.periods = {b"vigente": "PERIODO FEBRERO 2027"}
 
-    def check_update(self, names, warning, *, missing_key=False):
+    def check_update(self, names, warning=None, *, missing_key=False):
         items = [resource(name) if name else None for name in names]
         catalog = {"result": {} if missing_key else {"resources": items}}
         self.files[daily.CKAN_MADRID] = json.dumps(catalog).encode()
@@ -57,8 +57,11 @@ class MadridUpdate(unittest.TestCase):
             self.assertEqual(daily.main(), 0)
         run.assert_any_call("scripts/run_navarra.py")
         run.assert_any_call("scripts/export_snapshot.py")
-        self.assertTrue(any(line.startswith("::warning::") and warning in line
-                            for line in output.getvalue().splitlines()), output.getvalue())
+        warnings = [line for line in output.getvalue().splitlines() if line.startswith("::warning::")]
+        if warning is None:
+            self.assertEqual(warnings, [])
+        else:
+            self.assertTrue(any(warning in line for line in warnings), output.getvalue())
         self.assertEqual(self.pdf.read_bytes(), b"PDF anterior")
         self.assertFalse((self.folder / "_descarga.pdf").exists())
 
@@ -66,6 +69,14 @@ class MadridUpdate(unittest.TestCase):
         self.files[resource("2026.csv")["url"]] = valid_csv(2026)
         self.check_update(names + ["2026.csv"], warning)
         self.assertEqual(self.csv.read_bytes(), b"CSV anterior")
+        self.assertEqual((self.folder / "madrid_2026.csv").read_bytes(), valid_csv(2026))
+
+    def test_2027_localidad_se_guarda_y_2026_municipio_se_conserva(self):
+        current = valid_csv(2027).replace(b"Municipio", b"Localidad")
+        self.files[resource("2027.csv")["url"]] = current
+        self.files[resource("2026.csv")["url"]] = valid_csv(2026)
+        self.check_update(["2027.csv", "2026.csv"])
+        self.assertEqual(self.csv.read_bytes(), current)
         self.assertEqual((self.folder / "madrid_2026.csv").read_bytes(), valid_csv(2026))
 
     def test_changed_header(self):
