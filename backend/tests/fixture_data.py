@@ -7,7 +7,7 @@ from backend.models import Pharmacy
 
 FIXTURES = Path(__file__).resolve().parents[2] / "tests" / "fixtures"
 SAMPLE = FIXTURES / "guardias_sample.json"
-REGIONS = {"COF-ALICANTE": "03", "IB-CAIB-2026": "04", "MAD-AYTO-DATOSABIERTOS": "13",
+REGIONS = {"COF-ALICANTE": "10", "IB-CAIB-2026": "04", "MAD-AYTO-DATOSABIERTOS": "13",
            "MU-BORM-2026": "14", "NA-DATOSABIERTOS": "15", "ZGZ-AYTO": "02"}
 KINDS = {"d": "diurna", "n": "nocturna", "c": "24h", "l": "localizada", "r": "refuerzo"}
 
