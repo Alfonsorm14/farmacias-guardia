@@ -20,7 +20,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import glob
+import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -134,18 +137,72 @@ def _warn_madrid(resource: str, exc: Exception) -> None:
     print(f"::warning::Madrid {resource} ({exc}). Se conserva lo ya guardado.")
 
 
+_GUARDIA_FILE_RE = re.compile(r"farmacias_guardia_(\d{8})\.json$")
+_FUENTES_DESCARGA = (
+    ("scripts/descargar_navarra.py", "Navarra (NA-DATOSABIERTOS)", "navarra", "records"),
+    ("scripts/descargar_zaragoza.py", "Zaragoza (ZGZ-AYTO)", "zaragoza", "result"),
+)
+
+
+def _ultimo_archivo_bueno(
+    carpeta: str,
+    clave_requerida: str,
+    base_dir: str | None = None,
+) -> tuple[date, str] | None:
+    """Devuelve (fecha, nombre) del JSON más reciente y válido en data/raw/<carpeta>/."""
+    raiz = base_dir if base_dir is not None else BASE_DIR
+    patron = os.path.join(raiz, "data", "raw", carpeta, "farmacias_guardia_*.json")
+    candidatos = []
+    for ruta in glob.glob(patron):
+        nombre = os.path.basename(ruta)
+        match = _GUARDIA_FILE_RE.fullmatch(nombre)
+        if not match:
+            continue
+        try:
+            fecha = date(
+                int(match.group(1)[0:4]),
+                int(match.group(1)[4:6]),
+                int(match.group(1)[6:8]),
+            )
+        except ValueError:
+            continue
+        candidatos.append((fecha, nombre, ruta))
+    candidatos.sort(key=lambda item: item[0], reverse=True)
+    for fecha, nombre, ruta in candidatos:
+        try:
+            with open(ruta, encoding="utf-8") as fh:
+                parsed = json.load(fh)
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            continue
+        if isinstance(parsed, dict) and isinstance(parsed.get(clave_requerida), list) and parsed[clave_requerida]:
+            return fecha, nombre
+    return None
+
+
+def _warn_descarga(fuente: str, carpeta: str, clave_requerida: str) -> None:
+    ultimo = _ultimo_archivo_bueno(carpeta, clave_requerida)
+    if ultimo is None:
+        print(f"::warning::{fuente}: descarga fallida; no hay ningún archivo bueno guardado.")
+    else:
+        fecha, nombre = ultimo
+        print(
+            f"::warning::{fuente}: descarga fallida; último archivo bueno del "
+            f"{fecha:%Y-%m-%d} ({nombre}). Se conserva lo ya guardado."
+        )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--sin-descargas", action="store_true")
     args = parser.parse_args()
     if not args.sin_descargas:
-        # Una fuente caída o que no responde (zaragoza.es no contesta a algunos servidores en la
-        # nube) no debe impedir actualizar las demás: se sigue con lo ya guardado.
-        for script in ("scripts/descargar_navarra.py", "scripts/descargar_zaragoza.py"):
+        # Una fuente caída o que no responde desde GitHub Actions no debe impedir actualizar
+        # las demás: se deja un ::warning:: con la fuente y la fecha del último archivo bueno.
+        for script, fuente, carpeta, clave in _FUENTES_DESCARGA:
             try:
                 _run(script)
             except subprocess.CalledProcessError:
-                print(f"{script}: descarga fallida; se usa lo ya guardado.")
+                _warn_descarga(fuente, carpeta, clave)
         try:
             _descargar_madrid()
         except (OSError, ValueError, KeyError) as exc:

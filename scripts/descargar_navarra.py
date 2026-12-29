@@ -14,9 +14,10 @@ import io
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 import zipfile
-from datetime import date
+from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -39,21 +40,33 @@ def main() -> int:
     args = parser.parse_args()
     os.makedirs(RAW_DIR, exist_ok=True)
     out = os.path.join(RAW_DIR, f"farmacias_guardia_{date.today():%Y%m%d}.json")
-    data = _get(DOWNLOAD_URL)
+    try:
+        data = _get(DOWNLOAD_URL)
+    except (urllib.error.URLError, OSError) as exc:
+        print(f"Navarra: error al descargar {DOWNLOAD_URL}: {exc}", file=sys.stderr)
+        return 1
     try:
         parsed = json.loads(data.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         parsed = None
-    if not isinstance(parsed, dict) or "records" not in parsed:
-        print("La respuesta no es el JSON esperado; no se guarda.", file=sys.stderr)
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("records"), list) or not parsed["records"]:
+        print("La respuesta no es el JSON esperado o no contiene registros; no se guarda.", file=sys.stderr)
         return 1
-    with open(out, "wb") as fh:
+    tmp = out + ".tmp"
+    with open(tmp, "wb") as fh:
         fh.write(data)
-    print(f"Guardias: {out} ({len(data)} bytes)")
+    os.replace(tmp, out)
+    descargado = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(f"Guardias: {out} ({len(data)} bytes, {len(parsed['records'])} registros, {descargado}, {DOWNLOAD_URL})")
     if args.idena:
         target = os.path.join(RAW_DIR, "idena")
         os.makedirs(target, exist_ok=True)
-        with zipfile.ZipFile(io.BytesIO(_get(IDENA_URL))) as zf:
+        try:
+            idena_data = _get(IDENA_URL)
+        except (urllib.error.URLError, OSError) as exc:
+            print(f"IDENA: error al descargar {IDENA_URL}: {exc}", file=sys.stderr)
+            return 1
+        with zipfile.ZipFile(io.BytesIO(idena_data)) as zf:
             for name in zf.namelist():
                 if name.startswith("DOTACI_Sym_Farmacias.") and not name.endswith(".zip"):
                     zf.extract(name, target)
