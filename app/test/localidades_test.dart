@@ -28,7 +28,7 @@ void main() {
   setUpAll(() async {
     await initializeDateFormatting('es_ES');
     motor = GuardiasEngine.desdeJson(
-      jsonDecode(File('assets/snapshot.json').readAsStringSync()) as Map<String, dynamic>,
+      jsonDecode(File('../tests/fixtures/guardias_sample.json').readAsStringSync()) as Map<String, dynamic>,
     );
     provincias = Provincias.desdeJson(
       File('assets/provincias.json').readAsStringSync(),
@@ -146,7 +146,7 @@ void main() {
 
   test('todas las guardias dentro del radio se conservan en 525 municipios', () async {
     final motor = GuardiasEngine.desdeJson(
-      jsonDecode(File('assets/snapshot.json').readAsStringSync()) as Map<String, dynamic>,
+      jsonDecode(File('../tests/fixtures/guardias_sample.json').readAsStringSync()) as Map<String, dynamic>,
     );
     final repo = SnapshotRepository(motor);
     final provincias = Provincias.desdeJson(

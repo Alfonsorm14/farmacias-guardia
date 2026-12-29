@@ -11,6 +11,7 @@ from backend.api import BALEARES_FALLBACK_NOTICE, MADRID_TZ, app
 from backend.db import create_db_engine, get_db, init_db
 from backend.importer import import_source_data
 from backend.models import Shift
+from backend.tests.fixture_data import source_data, apply_coordinates
 from ingesta.parsers import baleares
 from scripts import run_baleares
 
@@ -23,7 +24,10 @@ def session_factory(tmp_path_factory):
     engine = create_db_engine(f"sqlite:///{database.as_posix()}")
     init_db(engine)
     factory = sessionmaker(bind=engine, autoflush=False)
-    import_source_data("data/out/baleares_2026.json", session_factory=factory)
+    path = database.with_suffix(".json")
+    path.write_text(json.dumps(source_data("IB-CAIB-2026")), encoding="utf-8")
+    import_source_data(path, session_factory=factory, reuse_coordinates=False)
+    apply_coordinates(factory)
     yield factory
     engine.dispose()
 

@@ -12,6 +12,7 @@ from backend.api import app
 from backend.db import create_db_engine, init_db
 from backend.importer import import_source_data
 from backend.models import Pharmacy, Shift
+from backend.tests.fixture_data import source_data
 
 
 @pytest.fixture
@@ -19,7 +20,7 @@ def imported(tmp_path):
     engine = create_db_engine(f'sqlite:///{tmp_path / "audit.db"}')
     init_db(engine)
     factory = sessionmaker(bind=engine)
-    data = json.loads(Path('data/out/zaragoza_2026.json').read_text())
+    data = source_data('ZGZ-AYTO')
     path = tmp_path / 'source.json'
     path.write_text(json.dumps(data))
     import_source_data(path, factory, reuse_coordinates=False)
@@ -110,7 +111,7 @@ def test_fuente_repartida_en_varios_ficheros_suma_los_turnos(tmp_path):
     out.mkdir()
     total = 0
     for year in (2026, 2027):
-        data = json.loads(Path(f'data/out/alicante_{year}.json').read_text())
+        data = source_data('COF-ALICANTE', year)
         total += len(data['shifts'])
         (out / f'alicante_{year}.json').write_text(json.dumps(data))
     import_all(out, session_factory=factory, reuse_coordinates=False)

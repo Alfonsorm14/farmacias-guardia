@@ -129,6 +129,36 @@ class MadridCsvTests(unittest.TestCase):
         # Ese día manda el PDF: la farmacia que solo está en el CSV no entra.
         self.assertFalse(any(s.pharmacy_id == "MAD:99999" for s in r.shifts))
 
+    def test_ambas_cabeceras_oficiales_en_descarga_y_parser(self) -> None:
+        from ingesta.madrid_csv import CSV_COLUMNS, CSV_COLUMNS_2027
+        from scripts.madrid_periodos import validate_csv
+
+        for year, columns in ((2026, CSV_COLUMNS), (2027, CSV_COLUMNS_2027)):
+            with self.subTest(year=year), tempfile.TemporaryDirectory() as folder:
+                # Mismo formato de fila que el PDF público fijo; solo cambia el nombre de columna.
+                text = ";".join(columns) + (
+                    f"\nMADRID;CENTRO;01/01/{year};46;PZ DEL ANGEL, 14;"
+                    "SERVICIO 24 HORAS (09:30-09:30 H DÍA SIGUIENTE);913692318\n"
+                )
+                validate_csv(text.encode("utf-8-sig"), CSV_COLUMNS, year)
+                (Path(folder) / f"madrid_{year}.csv").write_text(text, encoding="utf-8-sig")
+                result = parse_dir(folder, today=date(year, 1, 2))
+                self.assertEqual(result.warnings, [])
+                self.assertEqual(len(result.shifts), 1)
+                self.assertEqual(result.pharmacies["MAD:46"].locality, "Madrid")
+                self.assertEqual(result.shifts[0].start, datetime(year, 1, 1, 9, 30, tzinfo=TZ))
+                with self.assertRaisesRegex(ValueError, "año distinto"):
+                    validate_csv(text.encode(), CSV_COLUMNS, year + 1)
+                with self.assertRaisesRegex(ValueError, "fecha no reconocida"):
+                    validate_csv(text.replace(f"01/01/{year}", f"32/01/{year}").encode(), CSV_COLUMNS, year)
+                reordered = text.replace("Barrio;Fecha", "Fecha;Barrio")
+                with self.assertRaisesRegex(ValueError, "cabecera"):
+                    validate_csv(reordered.encode(), CSV_COLUMNS, year)
+                (Path(folder) / f"madrid_{year}.csv").write_text(reordered, encoding="utf-8")
+                result = parse_dir(folder, today=date(year, 1, 2))
+                self.assertEqual(result.shifts, [])
+                self.assertIn("COLUMNAS_INESPERADAS", result.warnings[0])
+
     def test_columnas_inesperadas(self) -> None:
         r = parse_dir(self._dir("Fecha;Farmacia\r\n01/10/2026;1\r\n", con_pdf=False), today=date(2026, 10, 15))
         self.assertTrue(r.warnings and "COLUMNAS_INESPERADAS" in r.warnings[0])

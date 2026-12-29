@@ -1,9 +1,8 @@
-"""Fixtures para los tests de pytest con base de datos real importada y coordenadas inyectadas."""
+"""Pruebas funcionales aisladas: muestra histórica fija y BD temporal por sesión."""
 from __future__ import annotations
 
-import json
-import os
-from pathlib import Path
+import datetime
+from types import SimpleNamespace
 from typing import Generator
 
 import pytest
@@ -14,25 +13,22 @@ from backend.api import app
 from backend.db import create_db_engine, get_db, init_db
 from backend.importer import import_all
 from backend.models import Pharmacy, Shift
-
-TEST_DB_PATH = Path("tmp") / "test_suite.db"
-TEST_DB_URL = f"sqlite:///{TEST_DB_PATH.as_posix()}"
+from backend.tests.fixture_data import apply_coordinates, write_sources
 
 
 @pytest.fixture(scope="session")
-def engine():
-    if TEST_DB_PATH.exists():
-        try:
-            TEST_DB_PATH.unlink()
-        except OSError:
-            pass
+def fixture_out(tmp_path_factory):
+    return write_sources(tmp_path_factory.mktemp("fixed-sources"))
 
-    eng = create_db_engine(TEST_DB_URL)
+
+@pytest.fixture(scope="session")
+def engine(tmp_path_factory, fixture_out):
+    database = tmp_path_factory.mktemp("fixed-db") / "guardias.db"
+    eng = create_db_engine(f"sqlite:///{database}")
     init_db(eng)
     session_factory = sessionmaker(autocommit=False, autoflush=False, bind=eng)
-
-    # 1. Importar los JSONs reales de data/out
-    import_all("data/out", session_factory=session_factory, reuse_coordinates=False)
+    import_all(fixture_out, session_factory=session_factory, reuse_coordinates=False)
+    apply_coordinates(session_factory)
 
     # 2. Inyectar coordenadas para los casos de test
     with session_factory() as session:
@@ -90,19 +86,8 @@ def engine():
                 p.geo_precision = "localidad"
                 p.geo_source = "test_injected"
 
-            # Madrid, Zaragoza y Navarra: coordenadas reales ya calculadas (fuentes municipales con
-            # ámbito acotado y Navarra para las fechas anteriores a los datos).
-            known = json.loads(Path("data/geo/coordenadas.json").read_text(encoding="utf-8"))
-            for pid, k in known.items():
-                if not pid.startswith(("MAD:", "ZGZ:", "NA:")) or k.get("lat") is None:
-                    continue
-                p = session.get(Pharmacy, pid)
-                if p:
-                    p.lat, p.lon = k["lat"], k["lon"]
-                    p.geo_precision = k.get("precision")
-                    p.geo_source = "test_injected"
-
-    return eng
+    yield eng
+    eng.dispose()
 
 
 @pytest.fixture(scope="session")
@@ -120,7 +105,19 @@ def db_session(session_factory) -> Generator[Session, None, None]:
 
 
 @pytest.fixture
-def client(session_factory) -> Generator[TestClient, None, None]:
+def client(session_factory, monkeypatch) -> Generator[TestClient, None, None]:
+    import backend.api as api
+
+    class FixedDateTime(datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            value = cls(2026, 10, 18, 12, tzinfo=datetime.timezone.utc)
+            return value.astimezone(tz) if tz else value.replace(tzinfo=None)
+
+    monkeypatch.setattr(api, "datetime", SimpleNamespace(
+        datetime=FixedDateTime, date=datetime.date, timedelta=datetime.timedelta,
+        timezone=datetime.timezone,
+    ))
     def override_get_db():
         db = session_factory()
         try:

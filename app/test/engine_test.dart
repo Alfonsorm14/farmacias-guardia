@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fixtures/baleares.dart';
 
-/// Pruebas del motor sobre la instantánea real (assets/snapshot.json).
+/// Pruebas funcionales sobre una muestra histórica fija y pequeña.
 void main() {
   late GuardiasEngine motor;
   late GuardiasEngine motorConRespaldo;
@@ -22,14 +22,14 @@ void main() {
       );
 
   setUpAll(() {
-    final texto = File('assets/snapshot.json').readAsStringSync();
+    final texto = File('../tests/fixtures/guardias_sample.json').readAsStringSync();
     motor = GuardiasEngine.desdeJson(jsonDecode(texto) as Map<String, dynamic>);
     motorConRespaldo = sinCuadranteBaleares2027(motor);
   });
 
-  test('carga la instantánea completa', () {
-    expect(motor.farmacias.length, greaterThan(800));
-    expect(motor.turnos.length, greaterThan(50000));
+  test('carga la muestra histórica fija', () {
+    expect(motor.farmacias.length, 120);
+    expect(motor.turnos.length, 594);
     expect(motor.zonas, contains('SANT ANTONI'));
   });
 
@@ -186,11 +186,8 @@ void main() {
   });
 
   test('Madrid después de lo publicado: aún no publicado, no "sin guardia"', () {
-    // La fecha se calcula a partir de los datos: Madrid publica mes a mes y una fecha fija
-    // deja de ser "no publicada" en cuanto sale el mes siguiente.
-    final hoy = motor.consultar(lat: 40.4168, lon: -3.7038, desde: DateTime.utc(2026, 10, 20, 10));
-    final despues = hoy.datosHasta!.add(const Duration(days: 3));
-    final r = motor.consultar(lat: 40.4168, lon: -3.7038, desde: despues);
+    // La muestra termina en diciembre; las nuevas descargas no pueden cambiar este caso.
+    final r = motor.consultar(lat: 40.4168, lon: -3.7038, desde: DateTime.utc(2027, 1, 2, 12));
     expect(r.cobertura, isTrue);
     expect(r.guardias, isEmpty);
     expect(r.mensaje, 'Aún no hay turnos oficiales publicados para esta fecha');
