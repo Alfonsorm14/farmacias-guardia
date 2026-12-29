@@ -16359,6 +16359,16 @@
 "lon": -1.5969746,
 "precision": "portal"
 },
+"NA:F00096": {
+"consulta": "IDENA F00096",
+"cp": null,
+"direccion": "C/ Domingo Elizondo, 4",
+"fuente": "idena",
+"lat": 42.7854926,
+"localidad": "Aoiz / Agoitz",
+"lon": -1.3712014,
+"precision": "portal"
+},
 "NA:F00097": {
 "consulta": "IDENA F00097",
 "cp": null,
@@ -16457,6 +16467,16 @@
 "lat": 43.0047319,
 "localidad": "Lekunberri",
 "lon": -1.8955916,
+"precision": "portal"
+},
+"NA:F00136": {
+"consulta": "IDENA F00136",
+"cp": null,
+"direccion": "C/ Ramón y Cajal, 34",
+"fuente": "idena",
+"lat": 42.3091912,
+"localidad": "Azagra",
+"lon": -1.896367,
 "precision": "portal"
 },
 "NA:F00141": {
@@ -16609,6 +16629,26 @@
 "lon": -1.6182962,
 "precision": "portal"
 },
+"NA:F00241": {
+"consulta": "IDENA F00241",
+"cp": null,
+"direccion": "C/ San Miguel, 17",
+"fuente": "idena",
+"lat": 42.6188382,
+"localidad": "Oteiza",
+"lon": -1.9530885,
+"precision": "portal"
+},
+"NA:F00244": {
+"consulta": "IDENA F00244",
+"cp": null,
+"direccion": "C/ Miguel Arregui, 17",
+"fuente": "idena",
+"lat": 42.922188,
+"localidad": "Lakuntza",
+"lon": -2.0218894,
+"precision": "portal"
+},
 "NA:F00245": {
 "consulta": "IDENA F00245",
 "cp": null,
@@ -16637,6 +16677,16 @@
 "lat": 42.8904951,
 "localidad": "Urdiain",
 "lon": -2.1355511,
+"precision": "portal"
+},
+"NA:F00248": {
+"consulta": "IDENA F00248",
+"cp": null,
+"direccion": "C/ Bernardino Ayala, 8",
+"fuente": "idena",
+"lat": 42.6285359,
+"localidad": "Mendigorria",
+"lon": -1.8362903,
 "precision": "portal"
 },
 "NA:F00249": {
@@ -16879,6 +16929,16 @@
 "lon": -1.8030871,
 "precision": "portal"
 },
+"NA:F00304": {
+"consulta": "IDENA F00304",
+"cp": null,
+"direccion": "Cra. de Aragón, 12",
+"fuente": "idena",
+"lat": 42.453476,
+"localidad": "Beire",
+"lon": -1.6212317,
+"precision": "portal"
+},
 "NA:F00306": {
 "consulta": "IDENA F00306",
 "cp": null,
@@ -16957,6 +17017,16 @@
 "lat": 42.0549356,
 "localidad": "Tudela",
 "lon": -1.5969316,
+"precision": "portal"
+},
+"NA:F00353": {
+"consulta": "IDENA F00353",
+"cp": null,
+"direccion": "Pl de los Fueros, 4",
+"fuente": "idena",
+"lat": 43.2811841,
+"localidad": "Bera",
+"lon": -1.6874035,
 "precision": "portal"
 },
 "NA:F00354": {
@@ -17359,6 +17429,16 @@
 "lon": -1.6124198,
 "precision": "portal"
 },
+"NA:F00462": {
+"consulta": "IDENA F00462",
+"cp": null,
+"direccion": "C/ San Miguel, 42",
+"fuente": "idena",
+"lat": 41.9229477,
+"localidad": "Cortes",
+"lon": -1.4221755,
+"precision": "portal"
+},
 "NA:F00463": {
 "consulta": "IDENA F00463",
 "cp": null,
@@ -17407,6 +17487,16 @@
 "lat": 42.5578693,
 "localidad": "Larraga",
 "lon": -1.848787,
+"precision": "portal"
+},
+"NA:F00472": {
+"consulta": "IDENA F00472",
+"cp": null,
+"direccion": "C/ Elbarren, 52",
+"fuente": "idena",
+"lat": 43.0804863,
+"localidad": "Leitza",
+"lon": -1.9149558,
 "precision": "portal"
 },
 "NA:F00476": {
@@ -17522,7 +17612,7 @@
 "NA:F00499": {
 "consulta": "IDENA F00499",
 "cp": null,
-"direccion": "C/ San Marcial, 16 . Esq. Paseo de Invierno",
+"direccion": "C/ San Marcial, 16 . Esq. Paseo de Invierno . Esq. Paseo de Invierno",
 "fuente": "idena",
 "lat": 42.0613013,
 "localidad": "Tudela",
@@ -17547,6 +17637,16 @@
 "lat": 43.2469017,
 "localidad": "Lesaka",
 "lon": -1.705385,
+"precision": "portal"
+},
+"NA:F00507": {
+"consulta": "IDENA F00507",
+"cp": null,
+"direccion": "Pl de los Derechos Humanos, 3",
+"fuente": "idena",
+"lat": 42.1949144,
+"localidad": "Valtierra",
+"lon": -1.6331042,
 "precision": "portal"
 },
 "NA:F00516": {
@@ -17637,6 +17737,16 @@
 "lat": 42.0539945,
 "localidad": "Tudela",
 "lon": -1.5987771,
+"precision": "portal"
+},
+"NA:F00536": {
+"consulta": "IDENA F00536",
+"cp": null,
+"direccion": "C/ Dr. José Alfonso, 5 . Junto Centro Salud. San Jorge",
+"fuente": "idena",
+"lat": 42.8206231,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6641121,
 "precision": "portal"
 },
 "NA:F00538": {
@@ -17829,6 +17939,16 @@
 "lon": -2.1984344,
 "precision": "portal"
 },
+"NA:F00580": {
+"consulta": "IDENA F00580",
+"cp": null,
+"direccion": "Avda Peralta, 10",
+"fuente": "idena",
+"lat": 42.3154521,
+"localidad": "Funes",
+"lon": -1.803173,
+"precision": "portal"
+},
 "NA:F00581": {
 "consulta": "IDENA F00581",
 "cp": null,
@@ -17847,6 +17967,16 @@
 "lat": 42.4766547,
 "localidad": "Viana",
 "lon": -2.396984,
+"precision": "portal"
+},
+"NA:F00590": {
+"consulta": "IDENA F00590",
+"cp": null,
+"direccion": "C/ Juan Pascual Esteban, 4",
+"fuente": "idena",
+"lat": 42.0209012,
+"localidad": "Fustiñana",
+"lon": -1.484362,
 "precision": "portal"
 },
 "NA:F00601": {
@@ -17967,6 +18097,16 @@
 "lat": 43.2472008,
 "localidad": "Lesaka",
 "lon": -1.7015848,
+"precision": "portal"
+},
+"NA:F00675": {
+"consulta": "IDENA F00675",
+"cp": null,
+"direccion": "C/ La Dehesa, 9",
+"fuente": "idena",
+"lat": 42.4829057,
+"localidad": "Miranda de Arga",
+"lon": -1.8239306,
 "precision": "portal"
 },
 "NA:F00679": {
