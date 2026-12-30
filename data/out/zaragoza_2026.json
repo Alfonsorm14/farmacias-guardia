@@ -4,7 +4,7 @@
     "publisher": "Ayuntamiento de Zaragoza — Servicio de datos de farmacias de guardia",
     "url": "https://www.zaragoza.es/sede/servicio/farmacia/",
     "license": "Condiciones generales de reutilización del Ayuntamiento de Zaragoza (citar la fuente)",
-    "retrieved_at": "2026-12-29T00:00:00+01:00"
+    "retrieved_at": "2026-12-30T00:00:00+01:00"
   },
   "pharmacies": [
     {
@@ -10163,6 +10163,78 @@
       "end": "2026-12-30T09:15:00+01:00",
       "kind": "24h",
       "raw_label": "T-43 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8868",
+      "zone": "ZARAGOZA - Sector Actur-Por lado C/ Gertrudis Gómez de Avellaneda",
+      "start": "2026-12-30T09:15:00+01:00",
+      "end": "2026-12-31T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-44 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8901",
+      "zone": "ZARAGOZA - Sector Centro",
+      "start": "2026-12-30T09:15:00+01:00",
+      "end": "2026-12-31T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-44 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8744",
+      "zone": "ZARAGOZA - Sector Centro-Parque Miraflores, acceso por Cº de Las Torres, 41 ó 49",
+      "start": "2026-12-30T09:15:00+01:00",
+      "end": "2026-12-31T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-44 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8760",
+      "zone": "ZARAGOZA - Sector Delicias-Esq. C/ Caspe",
+      "start": "2026-12-30T09:15:00+01:00",
+      "end": "2026-12-31T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-44 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:29916",
+      "zone": "ZARAGOZA - Sector Delicias-Miralbueno",
+      "start": "2026-12-30T09:15:00+01:00",
+      "end": "2026-12-31T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-44 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8675",
+      "zone": "ZARAGOZA - Sector Romareda-Frente Auditorio",
+      "start": "2026-12-30T09:15:00+01:00",
+      "end": "2026-12-31T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-44 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:8805",
+      "zone": "ZARAGOZA - Sector Torrero-Paz",
+      "start": "2026-12-30T09:15:00+01:00",
+      "end": "2026-12-31T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-44 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+      "times_exact": true
+    },
+    {
+      "pharmacy_id": "ZGZ:20447",
+      "zone": "ZARAGOZA - Sector Valdespartera",
+      "start": "2026-12-30T09:15:00+01:00",
+      "end": "2026-12-31T09:15:00+01:00",
+      "kind": "24h",
+      "raw_label": "T-44 Abiertas de 9:15 h. a 9:15 h. del día siguiente",
       "times_exact": true
     }
   ],
