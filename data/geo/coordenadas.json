@@ -15989,6 +15989,16 @@
 "lon": -1.6430003,
 "precision": "portal"
 },
+"NA:F00010": {
+"consulta": "IDENA F00010",
+"cp": null,
+"direccion": "Avda Carlos III, 6 . Esq. Avda. Roncesvalles",
+"fuente": "idena",
+"lat": 42.8150084,
+"localidad": "Pamplona / Iruña",
+"lon": -1.641543,
+"precision": "portal"
+},
 "NA:F00011": {
 "consulta": "IDENA F00011",
 "cp": null,
@@ -16037,6 +16047,16 @@
 "lat": 42.3779106,
 "localidad": "Andosilla",
 "lon": -1.9446012,
+"precision": "portal"
+},
+"NA:F00020": {
+"consulta": "IDENA F00020",
+"cp": null,
+"direccion": "C/ García Ximénez, 8",
+"fuente": "idena",
+"lat": 42.8955649,
+"localidad": "Altsasu / Alsasua",
+"lon": -2.1695906,
 "precision": "portal"
 },
 "NA:F00021": {
@@ -16137,6 +16157,16 @@
 "lat": 42.0600586,
 "localidad": "Tudela",
 "lon": -1.6012301,
+"precision": "portal"
+},
+"NA:F00034": {
+"consulta": "IDENA F00034",
+"cp": null,
+"direccion": "C/ Felipe Gorriti, 9",
+"fuente": "idena",
+"lat": 42.9206856,
+"localidad": "Uharte Arakil",
+"lon": -1.9686993,
 "precision": "portal"
 },
 "NA:F00037": {
@@ -16699,6 +16729,16 @@
 "lon": -1.5043033,
 "precision": "portal"
 },
+"NA:F00253": {
+"consulta": "IDENA F00253",
+"cp": null,
+"direccion": "C/ El Sol, 53",
+"fuente": "idena",
+"lat": 42.4195453,
+"localidad": "Pitillas",
+"lon": -1.6229721,
+"precision": "portal"
+},
 "NA:F00254": {
 "consulta": "IDENA F00254",
 "cp": null,
@@ -16737,6 +16777,16 @@
 "lat": 42.6760733,
 "localidad": "Cirauqui / Zirauki",
 "lon": -1.8904828,
+"precision": "portal"
+},
+"NA:F00263": {
+"consulta": "IDENA F00263",
+"cp": null,
+"direccion": "C/ Mayor, 8",
+"fuente": "idena",
+"lat": 43.1632967,
+"localidad": "Sunbilla",
+"lon": -1.6695353,
 "precision": "portal"
 },
 "NA:F00266": {
@@ -17019,6 +17069,16 @@
 "lon": -1.5969316,
 "precision": "portal"
 },
+"NA:F00350": {
+"consulta": "IDENA F00350",
+"cp": null,
+"direccion": "Pº García de Nájera, 1 . Junto al Eroski",
+"fuente": "idena",
+"lat": 42.8099963,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6609774,
+"precision": "portal"
+},
 "NA:F00353": {
 "consulta": "IDENA F00353",
 "cp": null,
@@ -17087,6 +17147,16 @@
 "lat": 43.2799282,
 "localidad": "Bera",
 "lon": -1.6886013,
+"precision": "portal"
+},
+"NA:F00371": {
+"consulta": "IDENA F00371",
+"cp": null,
+"direccion": "C/ Carretera, 18",
+"fuente": "idena",
+"lat": 42.6557559,
+"localidad": "Ayegui / Aiegi",
+"lon": -2.0388254,
 "precision": "portal"
 },
 "NA:F00374": {
@@ -17307,6 +17377,16 @@
 "lat": 42.6706828,
 "localidad": "Estella-Lizarra",
 "lon": -2.0340313,
+"precision": "portal"
+},
+"NA:F00422": {
+"consulta": "IDENA F00422",
+"cp": null,
+"direccion": "Pl Fueros, 9",
+"fuente": "idena",
+"lat": 41.9731505,
+"localidad": "Ablitas",
+"lon": -1.6397156,
 "precision": "portal"
 },
 "NA:F00424": {
@@ -17599,6 +17679,16 @@
 "lon": -1.8153171,
 "precision": "portal"
 },
+"NA:F00496": {
+"consulta": "IDENA F00496",
+"cp": null,
+"direccion": "C/ Tajonar, 12 . Junto a los Edificios Inteligentes",
+"fuente": "idena",
+"lat": 42.8050833,
+"localidad": "Pamplona / Iruña",
+"lon": -1.635364,
+"precision": "portal"
+},
 "NA:F00497": {
 "consulta": "IDENA F00497",
 "cp": null,
@@ -17629,6 +17719,16 @@
 "lon": -2.0374175,
 "precision": "portal"
 },
+"NA:F00505": {
+"consulta": "IDENA F00505",
+"cp": null,
+"direccion": "Avda Marcelo Celayeta, 123 . Rochapea",
+"fuente": "idena",
+"lat": 42.8304959,
+"localidad": "Pamplona / Iruña",
+"lon": -1.6421826,
+"precision": "portal"
+},
 "NA:F00506": {
 "consulta": "IDENA F00506",
 "cp": null,
@@ -17647,6 +17747,16 @@
 "lat": 42.1949144,
 "localidad": "Valtierra",
 "lon": -1.6331042,
+"precision": "portal"
+},
+"NA:F00513": {
+"consulta": "IDENA F00513",
+"cp": null,
+"direccion": "C/ Elbarren, 95",
+"fuente": "idena",
+"lat": 43.0823315,
+"localidad": "Leitza",
+"lon": -1.9158201,
 "precision": "portal"
 },
 "NA:F00516": {
@@ -18247,6 +18357,16 @@
 "lat": 42.3429552,
 "localidad": "Caparroso",
 "lon": -1.6475528,
+"precision": "portal"
+},
+"NA:F00745": {
+"consulta": "IDENA F00745",
+"cp": null,
+"direccion": "C/ Ribera, 4",
+"fuente": "idena",
+"lat": 42.0831171,
+"localidad": "Cintruénigo",
+"lon": -1.8054704,
 "precision": "portal"
 },
 "NA:F00761": {
