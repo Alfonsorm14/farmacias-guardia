@@ -161,7 +161,12 @@ def import_source_data(
                     pharmacy.phone = p_dict.get("phone")
                     pharmacy.duty_phone = p_dict.get("duty_phone")
                     pharmacy.source_id = source_id
-                    pharmacy.zones = zones_json
+                    if replace_shifts:
+                        pharmacy.zones = zones_json
+                    else:
+                        prev_zones = json.loads(pharmacy.zones) if pharmacy.zones else []
+                        merged_zones = sorted(set(prev_zones) | set(p_dict.get("zones", [])))
+                        pharmacy.zones = json.dumps(merged_zones, ensure_ascii=False)
                 _apply_known_coordinates(pharmacy, known)
                 pharmacies_count += 1
 
