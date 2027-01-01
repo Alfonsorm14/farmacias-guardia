@@ -119,10 +119,11 @@ void main() {
   });
 
   testWidgets('Burgos muestra el enlace de su colegio', (tester) async {
-    await tester.pumpWidget(_app(repo, const Ubicacion(42.3439, -3.6969, 'Burgos'), DateTime(2026, 10, 19, 22)));
+    await tester.pumpWidget(_app(repo, const Ubicacion(42.3439, -3.6969, 'Burgos'), DateTime.utc(2026, 10, 19, 20)));
     await tester.pumpAndSettle();
     expect(find.text('Colegio de Farmacéuticos de Burgos'), findsOneWidget);
-    expect(find.text('Ver farmacias de guardia'), findsOneWidget);
+    expect(find.text('Ver la que empieza hoy, 19/10/2026, en Burgos'), findsOneWidget);
+    expect(find.text('Ver la que empezó ayer, 18/10/2026, en Burgos'), findsOneWidget);
   });
 
   testWidgets('las pestañas Hoy, Mañana y Pasado cambian la consulta', (tester) async {

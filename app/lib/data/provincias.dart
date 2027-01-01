@@ -15,6 +15,14 @@ import '../models.dart';
 /// datos: turnos en la app; parcial: solo una parte; enlace: web del colegio.
 enum ModoProvincia { datos, parcial, enlace }
 
+/// Clasificación de las webs colegiales de las provincias con enlace:
+/// - a: admite la población en la dirección y abre sus guardias.
+/// - b: buscador en la página del colegio.
+/// - c: PDFs por población o zona (solo se abren si la URL es estable y vigente).
+/// - d: portada por restricción de su aviso legal.
+/// - e: con CAPTCHA, acceso restringido o averiada.
+enum ClaseEnlace { a, b, c, d, e }
+
 class Provincia {
   final String ine;
   final String nombre;
@@ -26,6 +34,10 @@ class Provincia {
   final String web;
   final String? alcance;
   final ModoProvincia modo;
+  final ClaseEnlace? claseEnlace;
+
+  /// Indica si la página abierta dispone de buscador donde pegar la población.
+  final bool tieneBuscador;
 
   const Provincia({
     required this.ine,
@@ -36,18 +48,28 @@ class Provincia {
     this.telefono,
     this.alcance,
     this.alias = const [],
+    this.claseEnlace,
+    this.tieneBuscador = false,
   });
 
-  factory Provincia.desdeJson(Map<String, dynamic> j) => Provincia(
-        ine: j['ine'] as String,
-        nombre: j['nombre'] as String,
-        alias: (j['alias'] as List? ?? const []).cast<String>(),
-        colegio: j['colegio'] as String,
-        telefono: j['telefono'] as String?,
-        web: j['web'] as String,
-        alcance: j['alcance'] as String?,
-        modo: ModoProvincia.values.byName(j['modo'] as String),
-      );
+  factory Provincia.desdeJson(Map<String, dynamic> j) {
+    final rawClase = j['clase_enlace'] as String?;
+    final clase = rawClase == null
+        ? null
+        : ClaseEnlace.values.byName(rawClase.toLowerCase());
+    return Provincia(
+      ine: j['ine'] as String,
+      nombre: j['nombre'] as String,
+      alias: (j['alias'] as List? ?? const []).cast<String>(),
+      colegio: j['colegio'] as String,
+      telefono: j['telefono'] as String?,
+      web: j['web'] as String,
+      alcance: j['alcance'] as String?,
+      modo: ModoProvincia.values.byName(j['modo'] as String),
+      claseEnlace: clase,
+      tieneBuscador: j['tiene_buscador'] as bool? ?? (clase == ClaseEnlace.b),
+    );
+  }
 
   /// ¿Coincide con lo que escribe el usuario? No distingue tildes ni mayúsculas.
   bool coincide(String texto) {
