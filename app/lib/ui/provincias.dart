@@ -35,21 +35,12 @@ String etiquetaBotonColegio({Localidad? poblacion, String? etiqueta}) {
   return 'Ver farmacias de guardia';
 }
 
-Future<void> _abrirWebColegio(
+Future<void> _ejecutarAccionColegio(
   BuildContext context, {
   required Provincia provincia,
-  Localidad? poblacion,
-  DateTime Function()? reloj,
-  EnlacesPoblacion? enlaces,
+  required AccionEnlace accion,
   Future<bool> Function(Uri)? verificarConexion,
 }) async {
-  final catalogo = enlaces ?? await EnlacesPoblacion.cargar();
-  final accion = catalogo.resolver(
-    provincia,
-    poblacion: poblacion,
-    ahora: (reloj ?? DateTime.now)(),
-  );
-
   final conectado = await (verificarConexion ?? hayConexionPara)(accion.uri);
   if (!conectado) {
     if (context.mounted) {
@@ -84,12 +75,48 @@ Future<void> _abrirWebColegio(
   await _abrir(context, accion.uri, 'No se pudo abrir ${accion.uri}');
 }
 
+Future<void> _abrirWebColegio(
+  BuildContext context, {
+  required Provincia provincia,
+  Localidad? poblacion,
+  DateTime Function()? reloj,
+  DateTime? diaElegido,
+  EnlacesPoblacion? enlaces,
+  AccionEnlace? accionFija,
+  Future<bool> Function(Uri)? verificarConexion,
+}) async {
+  final AccionEnlace accion;
+  if (accionFija != null) {
+    accion = accionFija;
+  } else {
+    final catalogo = enlaces ?? await EnlacesPoblacion.cargar();
+    accion = catalogo
+        .resolverPlan(
+          provincia,
+          poblacion: poblacion,
+          ahora: (reloj ?? DateTime.now)(),
+          diaElegido: diaElegido,
+        )
+        .principal;
+  }
+  if (!context.mounted) return;
+  await _ejecutarAccionColegio(
+    context,
+    provincia: provincia,
+    accion: accion,
+    verificarConexion: verificarConexion,
+  );
+}
+
 class BotonWebColegio extends StatelessWidget {
   final Provincia provincia;
   final Localidad? poblacion;
   final String? etiqueta;
   final DateTime Function()? reloj;
+  final DateTime? diaElegido;
   final EnlacesPoblacion? enlaces;
+  final AccionEnlace? accion;
+  final bool destacado;
   final Future<bool> Function(Uri)? verificarConexion;
 
   const BotonWebColegio({
@@ -98,7 +125,10 @@ class BotonWebColegio extends StatelessWidget {
     this.poblacion,
     this.etiqueta,
     this.reloj,
+    this.diaElegido,
     this.enlaces,
+    this.accion,
+    this.destacado = true,
     this.verificarConexion,
   });
 
@@ -106,36 +136,39 @@ class BotonWebColegio extends StatelessWidget {
   Widget build(BuildContext context) {
     final texto = etiquetaBotonColegio(
       poblacion: poblacion,
-      etiqueta: etiqueta,
+      etiqueta: etiqueta ?? accion?.etiqueta,
     );
-    return FilledButton(
-      onPressed: () => _abrirWebColegio(
-        context,
-        provincia: provincia,
-        poblacion: poblacion,
-        reloj: reloj,
-        enlaces: enlaces,
-        verificarConexion: verificarConexion,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.open_in_new),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(
-                texto,
-                textAlign: TextAlign.center,
-                softWrap: true,
-              ),
+    void alPulsar() => _abrirWebColegio(
+      context,
+      provincia: provincia,
+      poblacion: poblacion,
+      reloj: reloj,
+      diaElegido: diaElegido,
+      enlaces: enlaces,
+      accionFija: accion,
+      verificarConexion: verificarConexion,
+    );
+    final contenido = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.open_in_new),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              texto,
+              textAlign: TextAlign.center,
+              softWrap: true,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
+    return destacado
+        ? FilledButton(onPressed: alPulsar, child: contenido)
+        : OutlinedButton(onPressed: alPulsar, child: contenido);
   }
 }
 
@@ -144,6 +177,7 @@ class PanelColegio extends StatelessWidget {
   final Provincia provincia;
   final Localidad? poblacion;
   final DateTime Function()? reloj;
+  final DateTime? diaElegido;
   final EnlacesPoblacion? enlaces;
   final Future<bool> Function(Uri)? verificarConexion;
   final VoidCallback? alElegirPoblacion;
@@ -153,14 +187,21 @@ class PanelColegio extends StatelessWidget {
     required this.provincia,
     this.poblacion,
     this.reloj,
+    this.diaElegido,
     this.enlaces,
     this.verificarConexion,
     this.alElegirPoblacion,
   });
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _construirTarjeta(BuildContext context, EnlacesPoblacion catalogo) {
     final telefono = provincia.telefono;
+    final ahora = (reloj ?? DateTime.now)();
+    final plan = catalogo.resolverPlan(
+      provincia,
+      poblacion: poblacion,
+      ahora: ahora,
+      diaElegido: diaElegido,
+    );
     return Card(
       semanticContainer: false, // TalkBack: título, texto y botones por separado
       margin: const EdgeInsets.fromLTRB(12, 8, 12, 8),
@@ -184,13 +225,46 @@ class PanelColegio extends StatelessWidget {
                   : 'Consulta también la web oficial de guardias de esta provincia.',
             ),
             const SizedBox(height: 12),
-            BotonWebColegio(
-              provincia: provincia,
-              poblacion: poblacion,
-              reloj: reloj,
-              enlaces: enlaces,
-              verificarConexion: verificarConexion,
-            ),
+            for (var i = 0; i < plan.acciones.length; i++) ...[
+              if (i > 0) const SizedBox(height: 8),
+              BotonWebColegio(
+                provincia: provincia,
+                poblacion: poblacion,
+                reloj: reloj,
+                diaElegido: diaElegido,
+                enlaces: catalogo,
+                accion: plan.acciones[i],
+                destacado: plan.acciones[i].destacada,
+                verificarConexion: verificarConexion,
+              ),
+            ],
+            if (plan.aviso case final aviso?) ...[
+              const SizedBox(height: 8),
+              Semantics(
+                container: true,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Icon(
+                        Icons.schedule,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        aviso,
+                        style: Theme.of(context).textTheme.bodySmall,
+                        softWrap: true,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             if (poblacion == null &&
                 provincia.modo == ModoProvincia.enlace &&
                 alElegirPoblacion != null) ...[
@@ -236,6 +310,22 @@ class PanelColegio extends StatelessWidget {
       ),
     );
   }
+
+  @override
+  Widget build(BuildContext context) {
+    final catalogo = enlaces ?? EnlacesPoblacion.enCache;
+    if (catalogo != null) {
+      return _construirTarjeta(context, catalogo);
+    }
+    if (poblacion == null || provincia.claseEnlace != ClaseEnlace.a) {
+      return _construirTarjeta(context, EnlacesPoblacion.vacio);
+    }
+    return FutureBuilder<EnlacesPoblacion>(
+      future: EnlacesPoblacion.cargar(),
+      builder: (context, snap) =>
+          _construirTarjeta(context, snap.data ?? EnlacesPoblacion.vacio),
+    );
+  }
 }
 
 /// Una provincia elegida a mano: su colegio y, si hay turnos en la app, cómo llegar a ellos.
@@ -244,6 +334,7 @@ class FichaProvincia extends StatelessWidget {
   final Provincias provincias;
   final Localidad? poblacion;
   final DateTime Function()? reloj;
+  final DateTime? diaElegido;
   final EnlacesPoblacion? enlaces;
   final Future<bool> Function(Uri)? verificarConexion;
 
@@ -257,6 +348,7 @@ class FichaProvincia extends StatelessWidget {
     required this.provincias,
     this.poblacion,
     this.reloj,
+    this.diaElegido,
     this.enlaces,
     this.verificarConexion,
     this.alElegirLugar,
@@ -281,6 +373,7 @@ class FichaProvincia extends StatelessWidget {
             provincia: provincia,
             poblacion: poblacion,
             reloj: reloj,
+            diaElegido: diaElegido,
             enlaces: enlaces,
             verificarConexion: verificarConexion,
             alElegirPoblacion:
@@ -311,6 +404,7 @@ class ProvinciaPage extends StatelessWidget {
   final Provincias provincias;
   final Localidad? poblacion;
   final DateTime Function()? reloj;
+  final DateTime? diaElegido;
   final EnlacesPoblacion? enlaces;
   final Future<bool> Function(Uri)? verificarConexion;
   final ValueChanged<Ubicacion>? alElegirLugar;
@@ -321,6 +415,7 @@ class ProvinciaPage extends StatelessWidget {
     required this.provincias,
     this.poblacion,
     this.reloj,
+    this.diaElegido,
     this.enlaces,
     this.verificarConexion,
     this.alElegirLugar,
@@ -334,6 +429,7 @@ class ProvinciaPage extends StatelessWidget {
           provincias: provincias,
           poblacion: poblacion,
           reloj: reloj,
+          diaElegido: diaElegido,
           enlaces: enlaces,
           verificarConexion: verificarConexion,
           alElegirLugar: alElegirLugar,

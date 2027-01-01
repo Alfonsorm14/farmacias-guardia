@@ -64,6 +64,20 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   DateTime _ahora() => (widget.reloj ?? DateTime.now)();
 
+  /// Día elegido para el enlace al colegio en la hora oficial de [provincia], o `null` en «Ahora».
+  DateTime? _diaParaProvincia(Provincia? provincia) {
+    if (_vista == Vista.ahora) return null;
+    final local = enZona(_ahora(), ine: provincia?.ine);
+    final hoy = DateTime(local.year, local.month, local.day);
+    return switch (_vista) {
+      Vista.ahora => null,
+      Vista.hoy => hoy,
+      Vista.manana => DateTime(hoy.year, hoy.month, hoy.day + 1),
+      Vista.pasado => DateTime(hoy.year, hoy.month, hoy.day + 2),
+      Vista.fecha => _fechaElegida ?? hoy,
+    };
+  }
+
   @override
   void initState() {
     super.initState();
@@ -526,6 +540,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 PanelColegio(
                   provincia: elegida,
                   reloj: _ahora,
+                  diaElegido: _diaParaProvincia(elegida),
                   verificarConexion: widget.verificarConexion,
                 ),
             ],
@@ -581,6 +596,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           poblacion: poblacionColegio,
                           etiqueta: 'Ver colegio',
                           reloj: _ahora,
+                          diaElegido: _diaParaProvincia(colegio),
                           enlaces: enlaces,
                           verificarConexion: widget.verificarConexion,
                         ),
@@ -603,6 +619,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 provincia: colegio!,
                 poblacion: poblacionColegio,
                 reloj: _ahora,
+                diaElegido: _diaParaProvincia(colegio),
                 enlaces: enlaces,
                 verificarConexion: widget.verificarConexion,
               ),
@@ -629,6 +646,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 provincia: colegio,
                 poblacion: poblacionColegio,
                 reloj: _ahora,
+                diaElegido: _diaParaProvincia(colegio),
                 enlaces: enlaces,
                 verificarConexion: widget.verificarConexion,
               ),
@@ -711,6 +729,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             provincia: provincia,
             poblacion: poblacion,
             reloj: _ahora,
+            diaElegido: _diaParaProvincia(provincia),
             enlaces: enlaces,
             verificarConexion: widget.verificarConexion,
           );
@@ -732,6 +751,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             poblacion: poblacion,
             etiqueta: 'Ver colegio',
             reloj: _ahora,
+            diaElegido: _diaParaProvincia(provincia),
             enlaces: enlaces,
             verificarConexion: widget.verificarConexion,
           ),

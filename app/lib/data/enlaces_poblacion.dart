@@ -15,24 +15,63 @@ import 'catalogo_lugares.dart';
 import 'guardias_engine.dart';
 import 'provincias.dart';
 
+/// Aviso corto en vista «Ahora» cuando la guardia vigente puede ser la iniciada el día anterior.
+const avisoCambioTurno =
+    'Mira la hora: hasta el cambio de turno sigue de guardia la farmacia del día anterior';
+
+/// Aviso cuando el usuario elige un día pero la web del colegio no admite fecha en el enlace.
+const avisoSinFechaEnlace =
+    'Esta web no admite fecha en el enlace: enseña la guardia de hoy.';
+
+/// Formatea una fecha como `d/M/yyyy`, en línea con el resto de la app.
+String formatoFechaEnlace(DateTime fecha) =>
+    '${fecha.day}/${fecha.month}/${fecha.year}';
+
+/// Indica si [plantilla] incluye marcadores de fecha que cambian con el día consultado.
+bool plantillaAdmiteFecha(String plantilla) =>
+    plantilla.contains('{yyyy}') ||
+    plantilla.contains('{MM}') ||
+    plantilla.contains('{m}') ||
+    plantilla.contains('{dd}') ||
+    plantilla.contains('{d}');
+
 /// Resultado de resolver qué enlace abrir y si hay que copiar la población al portapapeles.
 class AccionEnlace {
   final Uri uri;
   final bool copiarPoblacion;
   final String? textoCopiar;
   final bool esDirecto;
+  final bool admiteFecha;
+  final DateTime? fecha;
+  final String? etiqueta;
+  final bool destacada;
 
   const AccionEnlace({
     required this.uri,
     this.copiarPoblacion = false,
     this.textoCopiar,
     this.esDirecto = false,
+    this.admiteFecha = false,
+    this.fecha,
+    this.etiqueta,
+    this.destacada = true,
   });
+}
+
+/// Conjunto ordenado de acciones y aviso para el panel de enlace al colegio.
+class PlanEnlace {
+  final List<AccionEnlace> acciones;
+  final String? aviso;
+
+  const PlanEnlace({required this.acciones, this.aviso});
+
+  AccionEnlace get principal => acciones.first;
 }
 
 class _ConfigProvinciaEnlace {
   final String? plantilla;
   final bool sinCodigoPoblacion;
+  final bool muestraVigenteAhora;
   final Map<String, String> codigos;
   final Map<String, String> plantillasEspeciales;
   final Map<String, String> pdfs;
@@ -40,6 +79,7 @@ class _ConfigProvinciaEnlace {
   const _ConfigProvinciaEnlace({
     this.plantilla,
     this.sinCodigoPoblacion = false,
+    this.muestraVigenteAhora = false,
     this.codigos = const {},
     this.plantillasEspeciales = const {},
     this.pdfs = const {},
@@ -49,6 +89,7 @@ class _ConfigProvinciaEnlace {
       _ConfigProvinciaEnlace(
         plantilla: j['plantilla'] as String?,
         sinCodigoPoblacion: j['sin_codigo_poblacion'] as bool? ?? false,
+        muestraVigenteAhora: j['muestra_vigente_ahora'] as bool? ?? false,
         codigos: (j['codigos'] as Map<String, dynamic>? ?? const {})
             .map((k, v) => MapEntry(k, v as String)),
         plantillasEspeciales:
@@ -57,6 +98,18 @@ class _ConfigProvinciaEnlace {
         pdfs: (j['pdfs'] as Map<String, dynamic>? ?? const {})
             .map((k, v) => MapEntry(k, v as String)),
       );
+}
+
+class _PlantillaDirecta {
+  final String plantilla;
+  final String? codigo;
+  final bool muestraVigenteAhora;
+
+  const _PlantillaDirecta(
+    this.plantilla, {
+    this.codigo,
+    this.muestraVigenteAhora = false,
+  });
 }
 
 class EnlacesPoblacion {
@@ -83,6 +136,9 @@ class EnlacesPoblacion {
 
   static EnlacesPoblacion? _cargados;
 
+  /// Versión en caché si ya se ha cargado el asset.
+  static EnlacesPoblacion? get enCache => _cargados;
+
   /// Lee `assets/enlaces_poblacion.json` una sola vez.
   static Future<EnlacesPoblacion> cargar() async => _cargados ??=
       EnlacesPoblacion.desdeJson(
@@ -93,11 +149,163 @@ class EnlacesPoblacion {
         ),
       );
 
-  /// Resuelve el enlace final para [provincia] y [poblacion] en la hora local de la provincia.
+  /// Resuelve el plan completo (uno o dos botones y aviso) para [provincia] y [poblacion].
+  ///
+  /// - Si [diaElegido] es `null`, corresponde a la vista «Ahora» (C1): en webs de clase A
+  ///   que admiten fecha y ordenan por día de inicio ofrece hoy y ayer; entre las 00:00 y
+  ///   las 10:00 (hora local de la provincia) destaca primero la de ayer.
+  /// - Si [diaElegido] no es `null`, corresponde a un día elegido (C2: Hoy, Mañana, Pasado
+  ///   o calendario): ofrece un único botón con esa fecha si la web la admite, o avisa de
+  ///   que la web enseña la de hoy si no admite fecha.
+  PlanEnlace resolverPlan(
+    Provincia provincia, {
+    Localidad? poblacion,
+    required DateTime ahora,
+    DateTime? diaElegido,
+  }) {
+    final local = enZona(ahora, ine: provincia.ine);
+    final hoyLocal = DateTime(local.year, local.month, local.day);
+    final ayerLocal = DateTime(local.year, local.month, local.day - 1);
+
+    // Vista de un día concreto elegido por el usuario (C2).
+    if (diaElegido != null) {
+      final fecha = DateTime(diaElegido.year, diaElegido.month, diaElegido.day);
+      final accion = resolver(
+        provincia,
+        poblacion: poblacion,
+        ahora: ahora,
+        diaElegido: fecha,
+      );
+      if (accion.admiteFecha) {
+        final texto = poblacion != null
+            ? 'Ver la guardia de ${poblacion.nombre} del ${formatoFechaEnlace(fecha)} en la web del colegio'
+            : 'Ver la guardia del ${formatoFechaEnlace(fecha)} en la web del colegio';
+        return PlanEnlace(
+          acciones: [
+            AccionEnlace(
+              uri: accion.uri,
+              copiarPoblacion: accion.copiarPoblacion,
+              textoCopiar: accion.textoCopiar,
+              esDirecto: accion.esDirecto,
+              admiteFecha: true,
+              fecha: fecha,
+              etiqueta: texto,
+              destacada: true,
+            ),
+          ],
+        );
+      }
+      return PlanEnlace(
+        acciones: [
+          AccionEnlace(
+            uri: accion.uri,
+            copiarPoblacion: accion.copiarPoblacion,
+            textoCopiar: accion.textoCopiar,
+            esDirecto: accion.esDirecto,
+            admiteFecha: false,
+            etiqueta: _etiquetaBase(poblacion),
+            destacada: true,
+          ),
+        ],
+        aviso: avisoSinFechaEnlace,
+      );
+    }
+
+    // Vista «Ahora» (C1).
+    if (poblacion != null && provincia.claseEnlace == ClaseEnlace.a) {
+      final directo = _buscarDirectoClaseA(provincia, poblacion);
+      if (directo != null) {
+        final admiteFecha = plantillaAdmiteFecha(directo.plantilla);
+        if (admiteFecha && !directo.muestraVigenteAhora) {
+          final ayerPrimero = local.hour < 10;
+          final nombre = poblacion.nombre;
+          final accionHoy = AccionEnlace(
+            uri: Uri.parse(
+              _aplicarPlantilla(
+                directo.plantilla,
+                hoyLocal,
+                codigo: directo.codigo,
+              ),
+            ),
+            esDirecto: true,
+            admiteFecha: true,
+            fecha: hoyLocal,
+            etiqueta:
+                'Ver la que empieza hoy, ${formatoFechaEnlace(hoyLocal)}, en $nombre',
+            destacada: !ayerPrimero,
+          );
+          final accionAyer = AccionEnlace(
+            uri: Uri.parse(
+              _aplicarPlantilla(
+                directo.plantilla,
+                ayerLocal,
+                codigo: directo.codigo,
+              ),
+            ),
+            esDirecto: true,
+            admiteFecha: true,
+            fecha: ayerLocal,
+            etiqueta:
+                'Ver la que empezó ayer, ${formatoFechaEnlace(ayerLocal)}, en $nombre',
+            destacada: ayerPrimero,
+          );
+          return PlanEnlace(
+            acciones: ayerPrimero
+                ? [accionAyer, accionHoy]
+                : [accionHoy, accionAyer],
+            aviso: avisoCambioTurno,
+          );
+        }
+        // Web directa que ya enseña la guardia vigente o no admite fecha (p. ej. Tarragona).
+        final accion = AccionEnlace(
+          uri: Uri.parse(
+            _aplicarPlantilla(
+              directo.plantilla,
+              hoyLocal,
+              codigo: directo.codigo,
+            ),
+          ),
+          esDirecto: true,
+          admiteFecha: admiteFecha,
+          fecha: admiteFecha ? hoyLocal : null,
+          etiqueta: _etiquetaBase(poblacion),
+          destacada: true,
+        );
+        return PlanEnlace(
+          acciones: [accion],
+          aviso: admiteFecha ? null : avisoCambioTurno,
+        );
+      }
+    }
+
+    final accion = resolver(
+      provincia,
+      poblacion: poblacion,
+      ahora: ahora,
+    );
+    return PlanEnlace(
+      acciones: [
+        AccionEnlace(
+          uri: accion.uri,
+          copiarPoblacion: accion.copiarPoblacion,
+          textoCopiar: accion.textoCopiar,
+          esDirecto: accion.esDirecto,
+          admiteFecha: accion.admiteFecha,
+          fecha: accion.fecha,
+          etiqueta: _etiquetaBase(poblacion),
+          destacada: true,
+        ),
+      ],
+    );
+  }
+
+  /// Resuelve el enlace final para [provincia] y [poblacion] en la fecha indicada
+  /// (o en la fecha local de la provincia para [ahora] si [diaElegido] es `null`).
   AccionEnlace resolver(
     Provincia provincia, {
     Localidad? poblacion,
     required DateTime ahora,
+    DateTime? diaElegido,
   }) {
     final baseUri = Uri.parse(provincia.web);
     if (poblacion == null) {
@@ -108,39 +316,27 @@ class EnlacesPoblacion {
     final clase = provincia.claseEnlace;
     final cfg = _porProvincia[provincia.ine];
     final local = enZona(ahora, ine: provincia.ine);
+    final fechaObjetivo = diaElegido != null
+        ? DateTime(diaElegido.year, diaElegido.month, diaElegido.day)
+        : DateTime(local.year, local.month, local.day);
 
     switch (clase) {
       case ClaseEnlace.a:
-        if (cfg != null) {
-          final claves = _clavesDe(poblacion);
-          for (final clave in claves) {
-            final especial = cfg.plantillasEspeciales[clave];
-            if (especial != null) {
-              return AccionEnlace(
-                uri: Uri.parse(_aplicarPlantilla(especial, local)),
-                esDirecto: true,
-              );
-            }
-          }
-          if (cfg.sinCodigoPoblacion && cfg.plantilla != null) {
-            return AccionEnlace(
-              uri: Uri.parse(_aplicarPlantilla(cfg.plantilla!, local)),
-              esDirecto: true,
-            );
-          }
-          if (cfg.plantilla != null) {
-            for (final clave in claves) {
-              final codigo = cfg.codigos[clave];
-              if (codigo != null) {
-                return AccionEnlace(
-                  uri: Uri.parse(
-                    _aplicarPlantilla(cfg.plantilla!, local, codigo: codigo),
-                  ),
-                  esDirecto: true,
-                );
-              }
-            }
-          }
+        final directo = _buscarDirectoClaseA(provincia, poblacion);
+        if (directo != null) {
+          final admiteFecha = plantillaAdmiteFecha(directo.plantilla);
+          return AccionEnlace(
+            uri: Uri.parse(
+              _aplicarPlantilla(
+                directo.plantilla,
+                fechaObjetivo,
+                codigo: directo.codigo,
+              ),
+            ),
+            esDirecto: true,
+            admiteFecha: admiteFecha,
+            fecha: admiteFecha ? fechaObjetivo : null,
+          );
         }
         // Si la población no tiene código verificado, se comporta como B: nunca abre otra población.
         return AccionEnlace(
@@ -161,9 +357,12 @@ class EnlacesPoblacion {
           for (final clave in _clavesDe(poblacion)) {
             final pdf = cfg.pdfs[clave];
             if (pdf != null) {
+              final admiteFecha = plantillaAdmiteFecha(pdf);
               return AccionEnlace(
-                uri: Uri.parse(_aplicarPlantilla(pdf, local)),
+                uri: Uri.parse(_aplicarPlantilla(pdf, fechaObjetivo)),
                 esDirecto: true,
+                admiteFecha: admiteFecha,
+                fecha: admiteFecha ? fechaObjetivo : null,
               );
             }
           }
@@ -182,6 +381,47 @@ class EnlacesPoblacion {
         return AccionEnlace(uri: baseUri);
     }
   }
+
+  _PlantillaDirecta? _buscarDirectoClaseA(
+    Provincia provincia,
+    Localidad poblacion,
+  ) {
+    final cfg = _porProvincia[provincia.ine];
+    if (cfg == null) return null;
+    final claves = _clavesDe(poblacion);
+    for (final clave in claves) {
+      final especial = cfg.plantillasEspeciales[clave];
+      if (especial != null) {
+        return _PlantillaDirecta(
+          especial,
+          muestraVigenteAhora: cfg.muestraVigenteAhora,
+        );
+      }
+    }
+    if (cfg.sinCodigoPoblacion && cfg.plantilla != null) {
+      return _PlantillaDirecta(
+        cfg.plantilla!,
+        muestraVigenteAhora: cfg.muestraVigenteAhora,
+      );
+    }
+    if (cfg.plantilla != null) {
+      for (final clave in claves) {
+        final codigo = cfg.codigos[clave];
+        if (codigo != null) {
+          return _PlantillaDirecta(
+            cfg.plantilla!,
+            codigo: codigo,
+            muestraVigenteAhora: cfg.muestraVigenteAhora,
+          );
+        }
+      }
+    }
+    return null;
+  }
+
+  static String _etiquetaBase(Localidad? poblacion) => poblacion != null
+      ? 'Ver la guardia de ${poblacion.nombre} en la web del colegio'
+      : 'Ver farmacias de guardia';
 
   static List<String> _clavesDe(Localidad poblacion) {
     final out = <String>[];
