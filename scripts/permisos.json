@@ -39,6 +39,14 @@
     "publicar": true,
     "carpeta": "zaragoza"
   },
+  "COF-CANTABRIA": {
+    "autorizada": true,
+    "documento": "Resolución PI-SAN-DGFH/2026/0004 (Consejería de Salud del Gobierno de Cantabria)",
+    "fecha": "2026-11-30",
+    "condiciones": "Reutilización autorizada (art. 8 de la Ley 37/2007) para los calendarios de 2026 y 2027. Puede haber permutas (art. 6.8 Orden SAN/30/2012)",
+    "publicar": true,
+    "carpeta": "cantabria"
+  },
   "COF-ALICANTE": {
     "autorizada": false,
     "documento": "SS2026-3779",

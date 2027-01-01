@@ -24,6 +24,7 @@ SOURCE_AREAS: dict[str, str] = {
     "MAD-AYTO-DATOSABIERTOS": "Madrid (ciudad)",
     "ZGZ-AYTO": "Zaragoza (ciudad)",
     "COF-ALICANTE": "Provincia de Alicante",
+    "COF-CANTABRIA": "Cantabria",
 }
 
 # Fuentes que solo cubren un término municipal.

@@ -19,9 +19,13 @@ import 'provincias.dart';
 const avisoCambioTurno =
     'Mira la hora: hasta el cambio de turno sigue de guardia la farmacia del día anterior';
 
-/// Aviso cuando el usuario elige un día pero la web del colegio no admite fecha en el enlace.
+/// Aviso cuando el usuario elige un día en una web comprobada que siempre enseña hoy (Tarragona).
 const avisoSinFechaEnlace =
     'Esta web no admite fecha en el enlace: enseña la guardia de hoy.';
+
+/// Aviso cuando el usuario elige un día en una web que no admite fecha en el enlace (C3).
+String avisoElegirDiaEnWeb(DateTime fecha) =>
+    'Elige el día ${formatoFechaEnlace(fecha)} en la web del colegio';
 
 /// Formatea una fecha como `d/M/yyyy`, en línea con el resto de la app.
 String formatoFechaEnlace(DateTime fecha) =>
@@ -195,6 +199,10 @@ class EnlacesPoblacion {
           ],
         );
       }
+      // C3: solo en webs directas de clase A sin fecha comprobadas como «enseña hoy»
+      // (Tarragona) se afirma que enseña la guardia de hoy; en el resto se pide elegir el día.
+      final muestraHoyComprobado =
+          accion.esDirecto && provincia.claseEnlace == ClaseEnlace.a;
       return PlanEnlace(
         acciones: [
           AccionEnlace(
@@ -207,7 +215,9 @@ class EnlacesPoblacion {
             destacada: true,
           ),
         ],
-        aviso: avisoSinFechaEnlace,
+        aviso: muestraHoyComprobado
+            ? avisoSinFechaEnlace
+            : avisoElegirDiaEnWeb(fecha),
       );
     }
 

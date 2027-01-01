@@ -6669,6 +6669,2176 @@
 "lon": 0.21221,
 "precision": "portal"
 },
+"CB:1": {
+"consulta": "CALLE LOS FORAMONTANOS, 1 | San Román de la Llanilla, Santander",
+"cp": null,
+"direccion": "CL. LOS FORAMONTANOS, 1",
+"fuente": "cartociudad",
+"lat": 43.4642646,
+"localidad": "San Roman de la Llanilla",
+"lon": -3.8411197,
+"precision": "portal"
+},
+"CB:10": {
+"consulta": "CALLE JUAN DE HERRERA, 19 | Santander, Santander",
+"cp": null,
+"direccion": "CL. JUAN DE HERRERA, 19 (ED. PÉREZ DEL MOLINO)",
+"fuente": "cartociudad",
+"lat": 43.4622218,
+"localidad": "Santander",
+"lon": -3.8072225,
+"precision": "portal"
+},
+"CB:102": {
+"consulta": "AVENIDA DE ESPAÑA, 20 | Laredo, Laredo",
+"cp": null,
+"direccion": "AV. DE ESPAÑA, 20",
+"fuente": "cartociudad",
+"lat": 43.4076451,
+"localidad": "Laredo",
+"lon": -3.4177471,
+"precision": "portal"
+},
+"CB:104": {
+"consulta": "CALLE ANDALUCIA | Los Corrales de Buelna, Los Corrales de Buelna",
+"cp": null,
+"direccion": "CL. ANDALUCIA, S/N",
+"fuente": "cartociudad",
+"lat": 43.2579221,
+"localidad": "Los Corrales de Buelna",
+"lon": -4.0690279,
+"precision": "calle"
+},
+"CB:105": {
+"consulta": "CALLE VIA CORNELIA, 1 | Santander, Santander",
+"cp": null,
+"direccion": "CL. VIA CORNELIA, 1",
+"fuente": "cartociudad",
+"lat": 43.4650968,
+"localidad": "Santander",
+"lon": -3.8114844,
+"precision": "calle"
+},
+"CB:107": {
+"consulta": "PASEO CANALEJAS, 71 | Santander, Santander",
+"cp": null,
+"direccion": "PS. CANALEJAS, 71-B",
+"fuente": "cartociudad",
+"lat": 43.4652513,
+"localidad": "Santander",
+"lon": -3.7892126,
+"precision": "calle"
+},
+"CB:108": {
+"consulta": "CARRETERA GENERAL, - Bº LIANDRES | Ruiloba, Ruiloba",
+"cp": null,
+"direccion": "CR. GENERAL, S/N - Bº LIANDRES",
+"fuente": null,
+"lat": null,
+"localidad": "Ruiloba",
+"lon": null,
+"precision": null
+},
+"CB:109": {
+"consulta": "PLAZA DE NUMANCIA, 2 | Santander, Santander",
+"cp": null,
+"direccion": "PZ. DE NUMANCIA, 2",
+"fuente": "cartociudad",
+"lat": 43.4797496,
+"localidad": "Santander",
+"lon": -3.810253,
+"precision": "portal"
+},
+"CB:11": {
+"consulta": "CALLE JESÚS DE MONASTERIO, 6 | Santander, Santander",
+"cp": null,
+"direccion": "CL. JESÚS DE MONASTERIO, 6",
+"fuente": "cartociudad",
+"lat": 43.4619793,
+"localidad": "Santander",
+"lon": -3.8122258,
+"precision": "portal"
+},
+"CB:110": {
+"consulta": "AVENIDA DE CANTABRIA, 2 | Los Corrales de Buelna, Los Corrales de Buelna",
+"cp": null,
+"direccion": "AV. DE CANTABRIA, 2",
+"fuente": "cartociudad",
+"lat": 43.2554324,
+"localidad": "Los Corrales de Buelna",
+"lon": -4.0669646,
+"precision": "portal"
+},
+"CB:111": {
+"consulta": "CALLE SAN FERNANDO, 36 | Santander, Santander",
+"cp": null,
+"direccion": "CL. SAN FERNANDO, 36 (ESQUINA PERINES)",
+"fuente": "cartociudad",
+"lat": 43.4599763,
+"localidad": "Santander",
+"lon": -3.8216117,
+"precision": "portal"
+},
+"CB:113": {
+"consulta": "CALLE SAN FRANCISCO, 25 | Santander, Santander",
+"cp": null,
+"direccion": "CL. SAN FRANCISCO, 25",
+"fuente": "cartociudad",
+"lat": 43.4617548,
+"localidad": "Santander",
+"lon": -3.8076795,
+"precision": "calle"
+},
+"CB:114": {
+"consulta": "CALLE REPUENTE, 15 | Monte, Santander",
+"cp": null,
+"direccion": "CALLE REPUENTE 15 Local 3",
+"fuente": "cartociudad",
+"lat": 43.4688826,
+"localidad": "Monte",
+"lon": -3.8283241,
+"precision": "portal"
+},
+"CB:115": {
+"consulta": "CALLE CISNEROS, 87 | Santander, Santander",
+"cp": null,
+"direccion": "CL. CISNEROS, 87",
+"fuente": "cartociudad",
+"lat": 43.4625625,
+"localidad": "Santander",
+"lon": -3.8166993,
+"precision": "calle"
+},
+"CB:116": {
+"consulta": "CALLE MAYOR, 16 | Reinosa, Reinosa",
+"cp": null,
+"direccion": "CL. MAYOR, 16",
+"fuente": "cartociudad",
+"lat": 43.0006924,
+"localidad": "Reinosa",
+"lon": -4.1378119,
+"precision": "portal"
+},
+"CB:117": {
+"consulta": "CALLE JOSÉ MARÍA GONZÁLEZ TREVILLA, 2 | Cueto, Santander",
+"cp": null,
+"direccion": "CALLE JOSÉ MARÍA GONZÁLEZ TREVILLA, 2",
+"fuente": "cartociudad",
+"lat": 43.4816545,
+"localidad": "Cueto",
+"lon": -3.7960749,
+"precision": "portal"
+},
+"CB:118": {
+"consulta": "CALLE ALTA, 62 | Santander, Santander",
+"cp": null,
+"direccion": "CL. ALTA, 62 (COLONIA SAN JAVIER)",
+"fuente": "cartociudad",
+"lat": 43.4596025,
+"localidad": "Santander",
+"lon": -3.8165969,
+"precision": "calle"
+},
+"CB:119": {
+"consulta": "Bº LA VALLEJA, 8 | Viveda, Santillana del Mar",
+"cp": null,
+"direccion": "Bº LA VALLEJA, 8",
+"fuente": "nucleus_centroid",
+"lat": 43.3800484,
+"localidad": "Viveda",
+"lon": -4.0539036,
+"precision": "localidad"
+},
+"CB:12": {
+"consulta": "CARRETERA TINA MENOR-PALENCIA | Puentenansa, Rionansa",
+"cp": null,
+"direccion": "CR. TINA MENOR-PALENCIA, S/N",
+"fuente": "nucleus_centroid",
+"lat": 43.2540013,
+"localidad": "Puentenansa",
+"lon": -4.4059849,
+"precision": "localidad"
+},
+"CB:121": {
+"consulta": "CALLE CALVO SOTELO, 2 | Santander, Santander",
+"cp": null,
+"direccion": "CL. CALVO SOTELO, 2",
+"fuente": "cartociudad",
+"lat": 43.4615332,
+"localidad": "Santander",
+"lon": -3.8090954,
+"precision": "calle"
+},
+"CB:123": {
+"consulta": "CALLE VARGAS, 49 | Santander, Santander",
+"cp": null,
+"direccion": "CL. VARGAS, 49",
+"fuente": "cartociudad",
+"lat": 43.4599632,
+"localidad": "Santander",
+"lon": -3.8196693,
+"precision": "portal"
+},
+"CB:124": {
+"consulta": "AVENIDA LOS CIRUELOS, 25 | Santander, Santander",
+"cp": null,
+"direccion": "AV. LOS CIRUELOS, 25-27",
+"fuente": "cartociudad",
+"lat": 43.4584951,
+"localidad": "Santander",
+"lon": -3.8523852,
+"precision": "calle"
+},
+"CB:125": {
+"consulta": "CALLE NAVEDA, 30 | Suesa, Ribamontán al Mar",
+"cp": null,
+"direccion": "CL. NAVEDA, 30",
+"fuente": "cartociudad",
+"lat": 43.4406082,
+"localidad": "Suesa",
+"lon": -3.7143811,
+"precision": "portal"
+},
+"CB:127": {
+"consulta": "PASEO MENENDEZ PELAYO, 47 | Santander, Santander",
+"cp": null,
+"direccion": "PS. MENENDEZ PELAYO, 47",
+"fuente": "cartociudad",
+"lat": 43.4664504,
+"localidad": "Santander",
+"lon": -3.7967841,
+"precision": "calle"
+},
+"CB:129": {
+"consulta": "CR, 2 | Pedreña, Marina de Cudeyo",
+"cp": null,
+"direccion": "CR-BLOQUE CABARGA, 2",
+"fuente": "nucleus_centroid",
+"lat": 43.4412764,
+"localidad": "Pedreña",
+"lon": -3.766242,
+"precision": "localidad"
+},
+"CB:13": {
+"consulta": "CALLE JERONIMO SAINZ DE LA MAZA, 5 | Santander, Santander",
+"cp": null,
+"direccion": "CL. JERONIMO SAINZ DE LA MAZA, 5",
+"fuente": "cartociudad",
+"lat": 43.4564499,
+"localidad": "Santander",
+"lon": -3.8267898,
+"precision": "portal"
+},
+"CB:130": {
+"consulta": "CALLE ALTA, 80 | Santander, Santander",
+"cp": null,
+"direccion": "CL. ALTA, 80",
+"fuente": "cartociudad",
+"lat": 43.4585269,
+"localidad": "Santander",
+"lon": -3.8215809,
+"precision": "portal"
+},
+"CB:131": {
+"consulta": "CALLE GUEVARA, 21 | Santander, Santander",
+"cp": null,
+"direccion": "CL. GUEVARA, 21",
+"fuente": "cartociudad",
+"lat": 43.4637241,
+"localidad": "Santander",
+"lon": -3.8080623,
+"precision": "calle"
+},
+"CB:132": {
+"consulta": "UR. LA TORRE, 136 | Pomaluengo, Castañeda",
+"cp": null,
+"direccion": "UR. LA TORRE, 136-A P.5 BAJO C",
+"fuente": "nucleus_centroid",
+"lat": 43.3070532,
+"localidad": "Pomaluengo",
+"lon": -3.9293708,
+"precision": "localidad"
+},
+"CB:133": {
+"consulta": "CALLE EL SOMO, 55 | San Román de la Llanilla, Santander",
+"cp": null,
+"direccion": "CL. EL SOMO, 55 -SAN ROMÁN DE LA LLANILLA",
+"fuente": "cartociudad",
+"lat": 43.4664116,
+"localidad": "San Roman de la Llanilla",
+"lon": -3.8593684,
+"precision": "portal"
+},
+"CB:134": {
+"consulta": "13 | San Felices de Buelna, San Felices de Buelna",
+"cp": null,
+"direccion": "BARRIO JAIN, 13",
+"fuente": null,
+"lat": null,
+"localidad": "San Felices de Buelna",
+"lon": null,
+"precision": null
+},
+"CB:135": {
+"consulta": "PASEO DE LA BARQUERA, 5 | San Vicente de la Barquera, San Vicente de la Barquera",
+"cp": null,
+"direccion": "PS. DE LA BARQUERA, 5",
+"fuente": "cartociudad",
+"lat": 43.3879272,
+"localidad": "San Vicente de la Barquera",
+"lon": -4.3982397,
+"precision": "portal"
+},
+"CB:136": {
+"consulta": "Bº LAS TORCAS, 49 | Pontejos, Marina de Cudeyo",
+"cp": null,
+"direccion": "Bº LAS TORCAS, 49 B",
+"fuente": "nominatim",
+"lat": 43.4068307,
+"localidad": "Pontejos",
+"lon": -3.8017835,
+"precision": "calle"
+},
+"CB:137": {
+"consulta": "CALLE R. EGUILIOR, 4 | Laredo, Laredo",
+"cp": null,
+"direccion": "CL. R. EGUILIOR, 4",
+"fuente": "nucleus_centroid",
+"lat": 43.4134435,
+"localidad": "Laredo",
+"lon": -3.4309089,
+"precision": "localidad"
+},
+"CB:138": {
+"consulta": "PLAZA DE LA FUENTE, 14 | Solórzano, Solórzano",
+"cp": null,
+"direccion": "PZ. DE LA FUENTE, 14",
+"fuente": "nucleus_centroid",
+"lat": 43.3804039,
+"localidad": "Solórzano",
+"lon": -3.5873601,
+"precision": "localidad"
+},
+"CB:139": {
+"consulta": "PASEO ALTAMIRA, 326 | Santander, Santander",
+"cp": null,
+"direccion": "PS. ALTAMIRA, 326 (PS. GENERAL DÁVILA) (GLORIETA LOS",
+"fuente": "cartociudad",
+"lat": 43.4616398,
+"localidad": "Santander",
+"lon": -3.8300197,
+"precision": "portal"
+},
+"CB:140": {
+"consulta": "CALLE RVDO. PADRE GÓMEZ, 8 | Cabezón de la Sal, Cabezón de la Sal",
+"cp": null,
+"direccion": "CL. RVDO. PADRE GÓMEZ, 8",
+"fuente": "nucleus_centroid",
+"lat": 43.308594,
+"localidad": "Cabezon de la Sal",
+"lon": -4.2343598,
+"precision": "localidad"
+},
+"CB:142": {
+"consulta": "CALLE VARGAS, 63 | Santander, Santander",
+"cp": null,
+"direccion": "CL. VARGAS, 63",
+"fuente": "cartociudad",
+"lat": 43.4588621,
+"localidad": "Santander",
+"lon": -3.8237915,
+"precision": "portal"
+},
+"CB:143": {
+"consulta": "PASEO DE ALTAMIRA, 142 | Santander, Santander",
+"cp": null,
+"direccion": "PS. DE ALTAMIRA 142 (PS. GENERAL DÁVILA)",
+"fuente": "cartociudad",
+"lat": 43.4674532,
+"localidad": "Santander",
+"lon": -3.8081535,
+"precision": "calle"
+},
+"CB:144": {
+"consulta": "PLAZA DE LA VILLA, 3 | Noja, Noja",
+"cp": null,
+"direccion": "PZ. DE LA VILLA, 3 - BLOQUE 3 - BAJO 2",
+"fuente": "cartociudad",
+"lat": 43.4793572,
+"localidad": "Noja",
+"lon": -3.5200517,
+"precision": "portal"
+},
+"CB:145": {
+"consulta": "AVENIDA REINA VICTORIA, 2 | Santander, Santander",
+"cp": null,
+"direccion": "AV. REINA VICTORIA, 2 (FINAL CL. JUAN DE LA COSA)",
+"fuente": "cartociudad",
+"lat": 43.4633746,
+"localidad": "Santander",
+"lon": -3.7917209,
+"precision": "calle"
+},
+"CB:147": {
+"consulta": "CALLE DEL MONTE, 71 | Santander, Santander",
+"cp": null,
+"direccion": "CL. DEL MONTE, 71 (ESQUINA PASEO ALTAMIRA)",
+"fuente": "cartociudad",
+"lat": 43.4647233,
+"localidad": "Santander",
+"lon": -3.8182273,
+"precision": "calle"
+},
+"CB:148": {
+"consulta": "CENTRO COMERCIAL CARREFOUR | Peñacastillo, Santander",
+"cp": null,
+"direccion": "CENTRO COMERCIAL CARREFOUR",
+"fuente": "nucleus_centroid",
+"lat": 43.4459298,
+"localidad": "Peñacastillo",
+"lon": -3.8562747,
+"precision": "localidad"
+},
+"CB:149": {
+"consulta": "CALLE GUILLERMO ARCE, 1 | Santander, Santander",
+"cp": null,
+"direccion": "CL. GUILLERMO ARCE, 1 (GENERAL DÁVILA, 84)",
+"fuente": "cartociudad",
+"lat": 43.4679903,
+"localidad": "Santander",
+"lon": -3.8019237,
+"precision": "calle"
+},
+"CB:15": {
+"consulta": "CALLE BURGOS, 24 | Santander, Santander",
+"cp": null,
+"direccion": "CL. BURGOS, 24",
+"fuente": "cartociudad",
+"lat": 43.461334,
+"localidad": "Santander",
+"lon": -3.816225,
+"precision": "portal"
+},
+"CB:150": {
+"consulta": "CALLE VILLANOSA, 67 | Miengo, Miengo",
+"cp": null,
+"direccion": "CL. VILLANOSA, 67 - LOCAL 1B",
+"fuente": "nominatim",
+"lat": 43.427096,
+"localidad": "Miengo",
+"lon": -3.9941751,
+"precision": "calle"
+},
+"CB:151": {
+"consulta": "CALLE SANTA TERESA DE JESÚS, 2 | Maliaño, Camargo",
+"cp": null,
+"direccion": "CL. SANTA TERESA DE JESÚS, 2 (RTDA. MONUMENTO PUEBLOS)",
+"fuente": "nucleus_centroid",
+"lat": 43.4217117,
+"localidad": "Maliaño",
+"lon": -3.8274463,
+"precision": "localidad"
+},
+"CB:152": {
+"consulta": "CALLE TETUAN, 54 | Santander, Santander",
+"cp": null,
+"direccion": "CL. TETUAN, 54",
+"fuente": "cartociudad",
+"lat": 43.4660886,
+"localidad": "Santander",
+"lon": -3.7918367,
+"precision": "calle"
+},
+"CB:153": {
+"consulta": "Bº LA HAYUELA, 82 | La Hayuela, Udías",
+"cp": null,
+"direccion": "Bº LA HAYUELA, 82",
+"fuente": "cartociudad",
+"lat": 43.338792,
+"localidad": "La Hayuela",
+"lon": -4.2698609,
+"precision": "portal"
+},
+"CB:154": {
+"consulta": "ED. EL SOLEADO | Cantabria",
+"cp": null,
+"direccion": "ED. EL SOLEADO - BAJO",
+"fuente": null,
+"lat": null,
+"localidad": "La Penilla de Cayon",
+"lon": null,
+"precision": null
+},
+"CB:155": {
+"consulta": "CALLE NAVARRA, 1 | El Astillero, El Astillero",
+"cp": null,
+"direccion": "CL. NAVARRA, 1",
+"fuente": "cartociudad",
+"lat": 43.3998401,
+"localidad": "El Astillero",
+"lon": -3.8216728,
+"precision": "portal"
+},
+"CB:156": {
+"consulta": "CALLE CASTILLA, 35 | Santander, Santander",
+"cp": null,
+"direccion": "CL. CASTILLA, 35",
+"fuente": "cartociudad",
+"lat": 43.4566138,
+"localidad": "Santander",
+"lon": -3.8152384,
+"precision": "portal"
+},
+"CB:157": {
+"consulta": "CALLE MENENDEZ PELAYO, 25 | Maliaño, Camargo",
+"cp": null,
+"direccion": "CL. MENENDEZ PELAYO, 25 (PARQUE LORENZO CAGIGAS)",
+"fuente": "cartociudad",
+"lat": 43.4186128,
+"localidad": "Maliaño",
+"lon": -3.8443607,
+"precision": "portal"
+},
+"CB:16": {
+"consulta": "AVENIDA REINA VICTORIA, 35 | Santander, Santander",
+"cp": null,
+"direccion": "AV. REINA VICTORIA, 35 (SAN MARTÍN)",
+"fuente": "cartociudad",
+"lat": 43.4636343,
+"localidad": "Santander",
+"lon": -3.7886647,
+"precision": "calle"
+},
+"CB:162": {
+"consulta": "PASEO DE ALTAMIRA, 208 | Santander, Santander",
+"cp": null,
+"direccion": "PS. DE ALTAMIRA, 208 (CL. GENERAL DÁVILA) (URB. DÁVILA",
+"fuente": "cartociudad",
+"lat": 43.4677519,
+"localidad": "Santander",
+"lon": -3.8125714,
+"precision": "calle"
+},
+"CB:163": {
+"consulta": "PASEO CANALEJAS, 91 | Santander, Santander",
+"cp": null,
+"direccion": "PS. CANALEJAS, 91 (ALTO MIRANDA)",
+"fuente": "cartociudad",
+"lat": 43.4671678,
+"localidad": "Santander",
+"lon": -3.7874554,
+"precision": "calle"
+},
+"CB:164": {
+"consulta": "AVENIDA DE PONTEJOS, 29 | Santander, Santander",
+"cp": null,
+"direccion": "AV. DE PONTEJOS, 29 5H (SARDINERO)",
+"fuente": "cartociudad",
+"lat": 43.4787325,
+"localidad": "Santander",
+"lon": -3.7928491,
+"precision": "portal"
+},
+"CB:166": {
+"consulta": "AVENIDA DE LOS CASTROS, 75 | Santander, Santander",
+"cp": null,
+"direccion": "AV. DE LOS CASTROS, 75 BAJO (UR. LOS RIOS)",
+"fuente": "cartociudad",
+"lat": 43.4696744,
+"localidad": "Santander",
+"lon": -3.8063597,
+"precision": "calle"
+},
+"CB:167": {
+"consulta": "CALLE HERMANOS SALAS, 1 | Los Corrales de Buelna, Los Corrales de Buelna",
+"cp": null,
+"direccion": "CL. HERMANOS SALAS, 1",
+"fuente": "cartociudad",
+"lat": 43.2595141,
+"localidad": "Los Corrales de Buelna",
+"lon": -4.0672203,
+"precision": "portal"
+},
+"CB:168": {
+"consulta": "CALLE HONDAL, 101 | Villanueva de la Peña, Mazcuerras",
+"cp": null,
+"direccion": "CL. HONDAL, 101",
+"fuente": "nucleus_centroid",
+"lat": 43.3168254,
+"localidad": "Villanueva de la Peña",
+"lon": -4.1911908,
+"precision": "localidad"
+},
+"CB:169": {
+"consulta": "AVENIDA DE SANTANDER, 36 | Noja, Noja",
+"cp": null,
+"direccion": "AV. DE SANTANDER, 36",
+"fuente": "cartociudad",
+"lat": 43.4796565,
+"localidad": "Noja",
+"lon": -3.5288661,
+"precision": "portal"
+},
+"CB:17": {
+"consulta": "CALLE RAMÓN PELAYO, 15 | Colindres, Colindres",
+"cp": null,
+"direccion": "CL. RAMÓN PELAYO, 15",
+"fuente": "cartociudad",
+"lat": 43.3959746,
+"localidad": "Colindres",
+"lon": -3.4483725,
+"precision": "portal"
+},
+"CB:171": {
+"consulta": "AVENIDA CANTABRIA, 11 | Santander, Santander",
+"cp": null,
+"direccion": "AV. CANTABRIA, 11 (Bº LA PEREDA-VALDENOJA)",
+"fuente": "cartociudad",
+"lat": 43.4773391,
+"localidad": "Santander",
+"lon": -3.7977088,
+"precision": "portal"
+},
+"CB:172": {
+"consulta": "AVENIDA DEL DEPORTE, 9 | Santander, Santander",
+"cp": null,
+"direccion": "AV. DEL DEPORTE, 9 - BL. 5 (LA ALBERICIA)",
+"fuente": "cartociudad",
+"lat": 43.4608782,
+"localidad": "Santander",
+"lon": -3.8497902,
+"precision": "calle"
+},
+"CB:173": {
+"consulta": "PASEO ALTAMIRA, 240 | Santander, Santander",
+"cp": null,
+"direccion": "PS. ALTAMIRA, 240 (PS. GENERAL DÁVILA) (FRENTE NUEVO",
+"fuente": "cartociudad",
+"lat": 43.4665156,
+"localidad": "Santander",
+"lon": -3.8163276,
+"precision": "calle"
+},
+"CB:175": {
+"consulta": "CALLE NICOLAS SALMERÓN, 4 | Santander, Santander",
+"cp": null,
+"direccion": "CL. NICOLAS SALMERÓN, 4",
+"fuente": "cartociudad",
+"lat": 43.4570618,
+"localidad": "Santander",
+"lon": -3.8123921,
+"precision": "portal"
+},
+"CB:176": {
+"consulta": "CALLE INÉS DIEGO DEL NOVAL, 62 | Cueto, Santander",
+"cp": null,
+"direccion": "CL. INÉS DIEGO DEL NOVAL, 62",
+"fuente": "cartociudad",
+"lat": 43.4829016,
+"localidad": "Cueto",
+"lon": -3.8010273,
+"precision": "portal"
+},
+"CB:177": {
+"consulta": "CALLE LOS MARTIRES, 17 | Torrelavega, Torrelavega",
+"cp": null,
+"direccion": "CL. LOS MARTIRES, 17",
+"fuente": "cartociudad",
+"lat": 43.3525096,
+"localidad": "Torrelavega",
+"lon": -4.048372,
+"precision": "portal"
+},
+"CB:178": {
+"consulta": "CALLE HELIODORO A. FERNÁNDEZ, 8 | Colindres, Colindres",
+"cp": null,
+"direccion": "CL. HELIODORO A. FERNÁNDEZ, 8",
+"fuente": "cartociudad",
+"lat": 43.3963443,
+"localidad": "Colindres",
+"lon": -3.4521706,
+"precision": "portal"
+},
+"CB:179": {
+"consulta": "4 | Puente San Miguel, Reocín",
+"cp": null,
+"direccion": "Barrio Puente San Miguel, 4",
+"fuente": "nucleus_centroid",
+"lat": 43.3603564,
+"localidad": "Puente San Miguel",
+"lon": -4.0872494,
+"precision": "localidad"
+},
+"CB:18": {
+"consulta": "CALLE RUFINO RUIZ CEBALLOS, 7 | Maliaño, Camargo",
+"cp": null,
+"direccion": "CL. RUFINO RUIZ CEBALLOS, 7 (FRENTE A LA TOBA)",
+"fuente": "cartociudad",
+"lat": 43.4232019,
+"localidad": "Maliaño",
+"lon": -3.8427893,
+"precision": "portal"
+},
+"CB:180": {
+"consulta": "AVENIDA CARDENAL HERRERA ORIA, 31 | Santander, Santander",
+"cp": null,
+"direccion": "AV. CARDENAL HERRERA ORIA, 31 (FRENTE GASOLINERA",
+"fuente": "cartociudad",
+"lat": 43.4600858,
+"localidad": "Santander",
+"lon": -3.8326175,
+"precision": "calle"
+},
+"CB:181": {
+"consulta": "CALLE JOSÉ Mª DE COSSIO, 68 | Santander, Santander",
+"cp": null,
+"direccion": "CL. JOSÉ Mª DE COSSIO, 68 (FRENTE SEDE CRUZ ROJA)",
+"fuente": "cartociudad",
+"lat": 43.4574621,
+"localidad": "Santander",
+"lon": -3.8484055,
+"precision": "calle"
+},
+"CB:182": {
+"consulta": "AVENIDA DE VALDECILLA, 31 | Santander, Santander",
+"cp": null,
+"direccion": "AV. DE VALDECILLA, 31 (FRENTE ANTIGUO PARQUE BOMBEROS)",
+"fuente": "cartociudad",
+"lat": 43.4551001,
+"localidad": "Santander",
+"lon": -3.8328758,
+"precision": "calle"
+},
+"CB:183": {
+"consulta": "PASEO ALTAMIRA, 34 | Santander, Santander",
+"cp": null,
+"direccion": "PS. ALTAMIRA, 34 (PS. GENERAL DÁVILA)",
+"fuente": "cartociudad",
+"lat": 43.4690098,
+"localidad": "Santander",
+"lon": -3.794136,
+"precision": "calle"
+},
+"CB:184": {
+"consulta": "CALLE FLORANES, 51 | Santander, Santander",
+"cp": null,
+"direccion": "CL. FLORANES, 51",
+"fuente": "cartociudad",
+"lat": 43.4599993,
+"localidad": "Santander",
+"lon": -3.824048,
+"precision": "portal"
+},
+"CB:185": {
+"consulta": "PLAZA DEL SOL | Villaverde de Pontones, Ribamontán al Monte",
+"cp": null,
+"direccion": "PZ. DEL SOL, S/N",
+"fuente": "cartociudad",
+"lat": 43.4126125,
+"localidad": "Villaverde de Pontones",
+"lon": -3.6980181,
+"precision": "calle"
+},
+"CB:186": {
+"consulta": "Bº CASTAÑERÓN, 112 | Novales, Alfoz de Lloredo",
+"cp": null,
+"direccion": "Bº CASTAÑERÓN, 112",
+"fuente": "cartociudad",
+"lat": 43.3779683,
+"localidad": "Novales",
+"lon": -4.1799081,
+"precision": "calle"
+},
+"CB:187": {
+"consulta": "Bº LA PLAZA, 38 | Treceño, Valdáliga",
+"cp": null,
+"direccion": "Bº LA PLAZA, 38",
+"fuente": "nucleus_centroid",
+"lat": 43.3174264,
+"localidad": "Treceño",
+"lon": -4.3034376,
+"precision": "localidad"
+},
+"CB:19": {
+"consulta": "CALLE SANTA LUCIA, 32 | Santander, Santander",
+"cp": null,
+"direccion": "CL. SANTA LUCIA, 32",
+"fuente": "cartociudad",
+"lat": 43.4642805,
+"localidad": "Santander",
+"lon": -3.7993528,
+"precision": "calle"
+},
+"CB:190": {
+"consulta": "CALLE LA ATALAYA, 10 | Limpias, Limpias",
+"cp": null,
+"direccion": "CL. LA ATALAYA, 10 (UR. PTO. RIVERO) BL. 1 BAJO",
+"fuente": "cartociudad",
+"lat": 43.3609783,
+"localidad": "Limpias",
+"lon": -3.4271227,
+"precision": "portal"
+},
+"CB:191": {
+"consulta": "CALLE MARQUES DE COMILLAS, 13 | Laredo, Laredo",
+"cp": null,
+"direccion": "CL. MARQUES DE COMILLAS, 13",
+"fuente": "cartociudad",
+"lat": 43.4099538,
+"localidad": "Laredo",
+"lon": -3.4171086,
+"precision": "portal"
+},
+"CB:194": {
+"consulta": "CALLE MAYOR, 9 | Reinosa, Reinosa",
+"cp": null,
+"direccion": "CL. MAYOR, 9",
+"fuente": "cartociudad",
+"lat": 43.0011991,
+"localidad": "Reinosa",
+"lon": -4.1369577,
+"precision": "portal"
+},
+"CB:196": {
+"consulta": "CALLE MENENDEZ PELAYO, 54 | Muriedas, Camargo",
+"cp": null,
+"direccion": "CL. MENENDEZ PELAYO, 54-56 INT. (ESQUINA CL. CARMEN)",
+"fuente": "cartociudad",
+"lat": 43.4206063,
+"localidad": "Muriedas",
+"lon": -3.8452326,
+"precision": "portal"
+},
+"CB:197": {
+"consulta": "AVENIDA DEL DEVA | Ojedo, Cillorigo de Liébana",
+"cp": null,
+"direccion": "AV. DEL DEVA, S/N",
+"fuente": "nucleus_centroid",
+"lat": 43.1626817,
+"localidad": "Ojedo",
+"lon": -4.6083763,
+"precision": "localidad"
+},
+"CB:198": {
+"consulta": "CARRETERA GENERAL, 25 | Vega de Villafufre, Villafufre",
+"cp": null,
+"direccion": "CARRETERA GENERAL, 25",
+"fuente": "nucleus_centroid",
+"lat": 43.2562601,
+"localidad": "Vega de Villafufre",
+"lon": -3.8493433,
+"precision": "localidad"
+},
+"CB:2": {
+"consulta": "CALLE AMOS DE ESCALANTE, 4 | Santander, Santander",
+"cp": null,
+"direccion": "CL. AMOS DE ESCALANTE, 4",
+"fuente": "cartociudad",
+"lat": 43.4620294,
+"localidad": "Santander",
+"lon": -3.8108667,
+"precision": "portal"
+},
+"CB:20": {
+"consulta": "CALLE LOPE DE VEGA, 7 | Santander, Santander",
+"cp": null,
+"direccion": "CL. LOPE DE VEGA, 7 (ESQUINA PEÑA HERBOSA)",
+"fuente": "cartociudad",
+"lat": 43.4631581,
+"localidad": "Santander",
+"lon": -3.7995455,
+"precision": "calle"
+},
+"CB:200": {
+"consulta": "UR. EL CONCEJERO, 13 | Cabezón de la Sal, Cabezón de la Sal",
+"cp": null,
+"direccion": "UR. EL CONCEJERO, 13",
+"fuente": "nucleus_centroid",
+"lat": 43.308594,
+"localidad": "Cabezon de la Sal",
+"lon": -4.2343598,
+"precision": "localidad"
+},
+"CB:201": {
+"consulta": "CALLE GUTIERREZ SOLANA | Santander, Santander",
+"cp": null,
+"direccion": "CL. GUTIERREZ SOLANA, S/N (ED. EUROPA)",
+"fuente": "cartociudad",
+"lat": 43.4602867,
+"localidad": "Santander",
+"lon": -3.8378411,
+"precision": "calle"
+},
+"CB:202": {
+"consulta": "CALLE FRANCISCO TOMÁS Y VALIENTE, 11 | Santander, Santander",
+"cp": null,
+"direccion": "CL. FRANCISCO TOMÁS Y VALIENTE, 11-C (PRÓXIMO A EL CORTE",
+"fuente": "cartociudad",
+"lat": 43.4391135,
+"localidad": "Santander",
+"lon": -3.8420267,
+"precision": "calle"
+},
+"CB:204": {
+"consulta": "CALLE FUENTELLOROS, 7 | Argoños, Argoños",
+"cp": null,
+"direccion": "CL. FUENTELLOROS, 7",
+"fuente": "cartociudad",
+"lat": 43.4564931,
+"localidad": "Argoños",
+"lon": -3.4873466,
+"precision": "portal"
+},
+"CB:207": {
+"consulta": "AVENIDA DE LA LIBERTAD, 25 | Laredo, Laredo",
+"cp": null,
+"direccion": "AV. DE LA LIBERTAD, 25",
+"fuente": "cartociudad",
+"lat": 43.4102563,
+"localidad": "Laredo",
+"lon": -3.4326411,
+"precision": "portal"
+},
+"CB:208": {
+"consulta": "PLAZA DE LA NOGALERA | Bielva, Herrerías",
+"cp": null,
+"direccion": "PZ. DE LA NOGALERA, S/N",
+"fuente": "nucleus_centroid",
+"lat": 43.3150007,
+"localidad": "Bielva",
+"lon": -4.4640122,
+"precision": "localidad"
+},
+"CB:209": {
+"consulta": "Bº PALACIO, 1 | Arnuero, Arnuero",
+"cp": null,
+"direccion": "Bº PALACIO, 1",
+"fuente": "nominatim",
+"lat": 43.4729907,
+"localidad": "Arnuero",
+"lon": -3.563182,
+"precision": "calle"
+},
+"CB:21": {
+"consulta": "CALLE SAN FRANCISCO, 14 | Santander, Santander",
+"cp": null,
+"direccion": "CL. SAN FRANCISCO, 14",
+"fuente": "cartociudad",
+"lat": 43.4617548,
+"localidad": "Santander",
+"lon": -3.8076795,
+"precision": "portal"
+},
+"CB:210": {
+"consulta": "CALLE JOSÉ DE BUSTAMANTE Y GUERRA, 4 | Santander, Santander",
+"cp": null,
+"direccion": "CL. JOSÉ DE BUSTAMANTE Y GUERRA, 4 (CL. DÍAZ DE VILLEGAS)",
+"fuente": "cartociudad",
+"lat": 43.4544644,
+"localidad": "Santander",
+"lon": -3.8193837,
+"precision": "calle"
+},
+"CB:211": {
+"consulta": "CARRETERA GENERAL, SIN NÚMERO | Villanueva de Villaescusa, Villaescusa",
+"cp": null,
+"direccion": "CARRETERA GENERAL, SIN NÚMERO",
+"fuente": "nucleus_centroid",
+"lat": 43.3679354,
+"localidad": "Villanueva de Villaescusa",
+"lon": -3.8613504,
+"precision": "localidad"
+},
+"CB:212": {
+"consulta": "PASEO DE PEREDA, 4 | Santander, Santander",
+"cp": null,
+"direccion": "PS. DE PEREDA, 4",
+"fuente": "cartociudad",
+"lat": 43.4813901,
+"localidad": "Santander",
+"lon": -3.7965456,
+"precision": "portal"
+},
+"CB:213": {
+"consulta": "CALLE JUAN DE LA COSA, 2 | Santander, Santander",
+"cp": null,
+"direccion": "CL. JUAN DE LA COSA, 2",
+"fuente": "cartociudad",
+"lat": 43.4636333,
+"localidad": "Santander",
+"lon": -3.7959285,
+"precision": "calle"
+},
+"CB:215": {
+"consulta": "CALLE CADIZ, 11 | Santander, Santander",
+"cp": null,
+"direccion": "CL. CADIZ, 11",
+"fuente": "cartociudad",
+"lat": 43.4598778,
+"localidad": "Santander",
+"lon": -3.8095466,
+"precision": "portal"
+},
+"CB:216": {
+"consulta": "CALLE SILVESTRE OCHOA, 9 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. SILVESTRE OCHOA, 9 - A",
+"fuente": "cartociudad",
+"lat": 43.3837987,
+"localidad": "Castro Urdiales",
+"lon": -3.2244569,
+"precision": "portal"
+},
+"CB:217": {
+"consulta": "CALLE JARDINES, 2 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. JARDINES, 2",
+"fuente": "cartociudad",
+"lat": 43.3807001,
+"localidad": "Castro Urdiales",
+"lon": -3.217611,
+"precision": "portal"
+},
+"CB:219": {
+"consulta": "CALLE MARCELINO SAN DE SAUTUOLA, 6 | Santander, Santander",
+"cp": null,
+"direccion": "CL. MARCELINO S. DE SAUTUOLA, 6 (MARTILLO)",
+"fuente": "nucleus_centroid",
+"lat": 43.4595599,
+"localidad": "Santander",
+"lon": -3.8198455,
+"precision": "localidad"
+},
+"CB:22": {
+"consulta": "AVENIDA DE CALVO SOTELO, 15 | Santander, Santander",
+"cp": null,
+"direccion": "AV. DE CALVO SOTELO, 15",
+"fuente": "cartociudad",
+"lat": 43.4615688,
+"localidad": "Santander",
+"lon": -3.8078798,
+"precision": "portal"
+},
+"CB:220": {
+"consulta": "PLAZA RUBEN DARIO, 1 | Santander, Santander",
+"cp": null,
+"direccion": "PZ. RUBEN DARIO, 1 (SARDINERO)",
+"fuente": "cartociudad",
+"lat": 43.4778835,
+"localidad": "Santander",
+"lon": -3.7899798,
+"precision": "calle"
+},
+"CB:221": {
+"consulta": "CALLE CONCHA ESPINA, 8 | Santander, Santander",
+"cp": null,
+"direccion": "CL. CONCHA ESPINA, 8-F (VALDENOJA)",
+"fuente": "cartociudad",
+"lat": 43.4784492,
+"localidad": "Santander",
+"lon": -3.7992717,
+"precision": "portal"
+},
+"CB:222": {
+"consulta": "CALLE LA MOLINA, 142 | Camaleño, Camaleño",
+"cp": null,
+"direccion": "CALLE LA MOLINA 142 BAJO DERECHA.",
+"fuente": "nucleus_centroid",
+"lat": 43.1504236,
+"localidad": "Camaleño",
+"lon": -4.6950798,
+"precision": "localidad"
+},
+"CB:223": {
+"consulta": "AVENIDA DE LA NAVAL, 36 | Reinosa, Reinosa",
+"cp": null,
+"direccion": "AV. DE LA NAVAL, 36",
+"fuente": "cartociudad",
+"lat": 42.9968575,
+"localidad": "Reinosa",
+"lon": -4.1369021,
+"precision": "portal"
+},
+"CB:224": {
+"consulta": "Bº SARO DE ABAJO | Saro, Saro",
+"cp": null,
+"direccion": "Bº SARO DE ABAJO, S/N",
+"fuente": "cartociudad",
+"lat": 43.2598916,
+"localidad": "Saro",
+"lon": -3.8235836,
+"precision": "calle"
+},
+"CB:225": {
+"consulta": "AVENIDA DE SANTANDER, 14 | Noja, Noja",
+"cp": null,
+"direccion": "AV. DE SANTANDER, 14",
+"fuente": "cartociudad",
+"lat": 43.4798239,
+"localidad": "Noja",
+"lon": -3.524669,
+"precision": "portal"
+},
+"CB:226": {
+"consulta": "CALLE 1º DE MAYO, 62 | Peñacastillo, Santander",
+"cp": null,
+"direccion": "CL. 1º DE MAYO, 62 - B - JUNTO ZOCO GRAN SANTANDER",
+"fuente": "cartociudad",
+"lat": 43.4410493,
+"localidad": "Peñacastillo",
+"lon": -3.8597616,
+"precision": "calle"
+},
+"CB:227": {
+"consulta": "CALLE BALDOMERO FDEZ. MORENO, 14 | Gama, Bárcena de Cicero",
+"cp": null,
+"direccion": "CL. BALDOMERO FDEZ. MORENO Nº 14 BJ 1",
+"fuente": "nucleus_centroid",
+"lat": 43.4234246,
+"localidad": "Gama",
+"lon": -3.5215634,
+"precision": "localidad"
+},
+"CB:228": {
+"consulta": "AVENIDA DE BILBAO, 95 | Muriedas, Camargo",
+"cp": null,
+"direccion": "AV. DE BILBAO, 95 (LA TORRE)",
+"fuente": "cartociudad",
+"lat": 43.4160899,
+"localidad": "Muriedas",
+"lon": -3.844746,
+"precision": "portal"
+},
+"CB:229": {
+"consulta": "AVENIDA SAN MIGUEL, 3 | San Miguel de Meruelo, Meruelo",
+"cp": null,
+"direccion": "AV. SAN MIGUEL, 3 - BAJO",
+"fuente": "cartociudad",
+"lat": 43.4544101,
+"localidad": "San Miguel de Meruelo",
+"lon": -3.5717499,
+"precision": "portal"
+},
+"CB:23": {
+"consulta": "CALLE CASTILLA, 15 | Santander, Santander",
+"cp": null,
+"direccion": "CL. CASTILLA, 15",
+"fuente": "cartociudad",
+"lat": 43.4578704,
+"localidad": "Santander",
+"lon": -3.8107339,
+"precision": "portal"
+},
+"CB:232": {
+"consulta": "CALLE RENTERIA REYES, 15 | Santoña, Santoña",
+"cp": null,
+"direccion": "CL. RENTERIA REYES, 15",
+"fuente": "cartociudad",
+"lat": 43.4419479,
+"localidad": "Santoña",
+"lon": -3.4571886,
+"precision": "calle"
+},
+"CB:233": {
+"consulta": "CALLE VILLA DE FOZ, 1 | Laredo, Laredo",
+"cp": null,
+"direccion": "CL. VILLA DE FOZ, 1",
+"fuente": "cartociudad",
+"lat": 43.4102314,
+"localidad": "Laredo",
+"lon": -3.4145514,
+"precision": "portal"
+},
+"CB:235": {
+"consulta": "CARRETERA GUARNIZO-VILLACARRIEDO, 9 | Sarón, Santa María de Cayón",
+"cp": null,
+"direccion": "CR. GUARNIZO-VILLACARRIEDO, 9",
+"fuente": "cartociudad",
+"lat": 43.3138388,
+"localidad": "Sarón",
+"lon": -3.8541654,
+"precision": "calle"
+},
+"CB:236": {
+"consulta": "20 | Cantabria",
+"cp": null,
+"direccion": "BARRIO LA HELGUERA, 20",
+"fuente": null,
+"lat": null,
+"localidad": "La Helguera de Penagos",
+"lon": null,
+"precision": null
+},
+"CB:237": {
+"consulta": "CUESTA DE LA ATALAYA, 20 | Santander, Santander",
+"cp": null,
+"direccion": "CUESTA DE LA ATALAYA, 20",
+"fuente": "cartociudad",
+"lat": 43.4648475,
+"localidad": "Santander",
+"lon": -3.8077183,
+"precision": "calle"
+},
+"CB:238": {
+"consulta": "PASEO DE ALTAMIRA, 294 | Santander, Santander",
+"cp": null,
+"direccion": "PS. DE ALTAMIRA, 294 (PS. GENERAL DÁVILA)-(Gº SAN",
+"fuente": "cartociudad",
+"lat": 43.4635636,
+"localidad": "Santander",
+"lon": -3.8241587,
+"precision": "calle"
+},
+"CB:24": {
+"consulta": "PLAZA DE ITALIA, 1 | Santander, Santander",
+"cp": null,
+"direccion": "PZ. DE ITALIA, 1 (ED. GRAN CASINO)",
+"fuente": "cartociudad",
+"lat": 43.4717788,
+"localidad": "Santander",
+"lon": -3.7827533,
+"precision": "calle"
+},
+"CB:240": {
+"consulta": "AVENIDA PUENTE CARLOS III, 39 | Reinosa, Reinosa",
+"cp": null,
+"direccion": "AV. PUENTE CARLOS III, 39",
+"fuente": "cartociudad",
+"lat": 42.9976139,
+"localidad": "Reinosa",
+"lon": -4.1392365,
+"precision": "portal"
+},
+"CB:241": {
+"consulta": "CALLE ATAULFO ARGENTA, 5 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. ATAULFO ARGENTA, 5",
+"fuente": "cartociudad",
+"lat": 43.3719978,
+"localidad": "Castro Urdiales",
+"lon": -3.2076764,
+"precision": "portal"
+},
+"CB:242": {
+"consulta": "CALLE HERNAN CORTÉS, 2 | Santander, Santander",
+"cp": null,
+"direccion": "CL. HERNAN CORTÉS, 2",
+"fuente": "cartociudad",
+"lat": 43.4623945,
+"localidad": "Santander",
+"lon": -3.8050754,
+"precision": "calle"
+},
+"CB:243": {
+"consulta": "AVENIDA DEL GENERALISIMO, 19 | Alceda, Corvera de Toranzo",
+"cp": null,
+"direccion": "AV. DEL GENERALISIMO, 19",
+"fuente": "nucleus_centroid",
+"lat": 43.1935147,
+"localidad": "Alceda",
+"lon": -3.9170748,
+"precision": "localidad"
+},
+"CB:244": {
+"consulta": "CARRETERA GENERAL, 8 | Unquera, Val de San Vicente",
+"cp": null,
+"direccion": "CR. GENERAL, 8",
+"fuente": "nucleus_centroid",
+"lat": 43.3742312,
+"localidad": "Unquera",
+"lon": -4.5111364,
+"precision": "localidad"
+},
+"CB:245": {
+"consulta": "PLAZA DE LOS CABILDOS, 9 | Santander, Santander",
+"cp": null,
+"direccion": "PZ. DE LOS CABILDOS, 9 (Bº PESQUERO)",
+"fuente": "cartociudad",
+"lat": 43.4509027,
+"localidad": "Santander",
+"lon": -3.819983,
+"precision": "portal"
+},
+"CB:246": {
+"consulta": "AVENIDA DE LOS CASTROS, 153 | Santander, Santander",
+"cp": null,
+"direccion": "AV. DE LOS CASTROS, 153",
+"fuente": "cartociudad",
+"lat": 43.464467,
+"localidad": "Santander",
+"lon": -3.828197,
+"precision": "portal"
+},
+"CB:247": {
+"consulta": "CALLE LEONARDO RUCABADO, 21 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. LEONARDO RUCABADO, 21",
+"fuente": "cartociudad",
+"lat": 43.3797893,
+"localidad": "Castro Urdiales",
+"lon": -3.2201082,
+"precision": "portal"
+},
+"CB:248": {
+"consulta": "AVENIDA PROLONGACIÓN VIRGEN DEL PUERTO, 10 | Santoña, Santoña",
+"cp": null,
+"direccion": "AV. PROLONGACIÓN VIRGEN DEL PUERTO, 10",
+"fuente": "cartociudad",
+"lat": 43.4460643,
+"localidad": "Santoña",
+"lon": -3.454385,
+"precision": "portal"
+},
+"CB:249": {
+"consulta": "CALLE JUAN DE MENA, 5 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. JUAN DE MENA, 5 (Bº MARINEROS)",
+"fuente": "cartociudad",
+"lat": 43.3848323,
+"localidad": "Castro Urdiales",
+"lon": -3.2204774,
+"precision": "portal"
+},
+"CB:25": {
+"consulta": "PLAZA DE LA ESPERANZA, 7 | Santander, Santander",
+"cp": null,
+"direccion": "PZ. DE LA ESPERANZA, 7",
+"fuente": "cartociudad",
+"lat": 43.4632704,
+"localidad": "Santander",
+"lon": -3.8104618,
+"precision": "portal"
+},
+"CB:251": {
+"consulta": "CALLE CAMARREAL, 28 | Peñacastillo, Santander",
+"cp": null,
+"direccion": "CL. CAMARREAL, 28",
+"fuente": "cartociudad",
+"lat": 43.4480229,
+"localidad": "Peñacastillo",
+"lon": -3.8650075,
+"precision": "portal"
+},
+"CB:253": {
+"consulta": "CALLE TORRES QUEVEDO, 8 | Santander, Santander",
+"cp": null,
+"direccion": "CL. TORRES QUEVEDO, 8",
+"fuente": "cartociudad",
+"lat": 43.4567483,
+"localidad": "Santander",
+"lon": -3.8356451,
+"precision": "calle"
+},
+"CB:254": {
+"consulta": "AVENIDA DE OVIEDO, 1 | Solares, Medio Cudeyo",
+"cp": null,
+"direccion": "AV. DE OVIEDO, 1",
+"fuente": "cartociudad",
+"lat": 43.3827375,
+"localidad": "Solares",
+"lon": -3.7381996,
+"precision": "portal"
+},
+"CB:256": {
+"consulta": "AVENIDA DE LA LIBERTAD, 25 | Muriedas, Camargo",
+"cp": null,
+"direccion": "AV. DE LA LIBERTAD, 25 (JUNTO CUARTEL GUARDIA CIVIL)",
+"fuente": "cartociudad",
+"lat": 43.4152557,
+"localidad": "Muriedas",
+"lon": -3.8506346,
+"precision": "portal"
+},
+"CB:257": {
+"consulta": "CALLE TUDANCA, 2 | Tudanca, Tudanca",
+"cp": null,
+"direccion": "CL. TUDANCA, 2",
+"fuente": "cartociudad",
+"lat": 43.1528812,
+"localidad": "Tudanca",
+"lon": -4.3730555,
+"precision": "calle"
+},
+"CB:258": {
+"consulta": "CALLE LOS ESTUDIANTES, 2 | Santander, Santander",
+"cp": null,
+"direccion": "CL. LOS ESTUDIANTES, 2 - BAJO (ANTIGUA BJDA. LA GÁNDARA)",
+"fuente": "cartociudad",
+"lat": 43.4702023,
+"localidad": "Santander",
+"lon": -3.7965548,
+"precision": "calle"
+},
+"CB:259": {
+"consulta": "CALLE PALAZUELOS, 2 | Muriedas, Camargo",
+"cp": null,
+"direccion": "CL. PALAZUELOS, 2 - BJ (DETRÁS C. SALUD AV. BILBAO)",
+"fuente": "cartociudad",
+"lat": 43.4183836,
+"localidad": "Muriedas",
+"lon": -3.848012,
+"precision": "portal"
+},
+"CB:26": {
+"consulta": "CALLE RUALASAL, 1 | Santander, Santander",
+"cp": null,
+"direccion": "CL. RUALASAL, 1",
+"fuente": "cartociudad",
+"lat": 43.4627693,
+"localidad": "Santander",
+"lon": -3.8081087,
+"precision": "calle"
+},
+"CB:260": {
+"consulta": "CALLE LA CENTRAL, 10 | Cantabria",
+"cp": null,
+"direccion": "CL. LA CENTRAL, 10 (JUNTO COLEGIO PÚBLICO",
+"fuente": null,
+"lat": null,
+"localidad": "Cacicedo de Camargo",
+"lon": null,
+"precision": null
+},
+"CB:261": {
+"consulta": "CALLE CASTILLA, 53 | Santander, Santander",
+"cp": null,
+"direccion": "CL. CASTILLA, 53",
+"fuente": "cartociudad",
+"lat": 43.4554995,
+"localidad": "Santander",
+"lon": -3.8174456,
+"precision": "portal"
+},
+"CB:262": {
+"consulta": "CALLE MARQUÉS DE LA HERMIDA, 54 | Santander, Santander",
+"cp": null,
+"direccion": "CL. MARQUÉS DE LA HERMIDA, 54",
+"fuente": "cartociudad",
+"lat": 43.4533735,
+"localidad": "Santander",
+"lon": -3.8213648,
+"precision": "portal"
+},
+"CB:263": {
+"consulta": "AVENIDA CAMPOGIRO, 64 | Peñacastillo, Santander",
+"cp": null,
+"direccion": "AV. CAMPOGIRO, 64 - FRENTE LA REMONTA",
+"fuente": "cartociudad",
+"lat": 43.4539727,
+"localidad": "Peñacastillo",
+"lon": -3.8460119,
+"precision": "portal"
+},
+"CB:264": {
+"consulta": "Bº IRUZ, 84 | Iruz, Santiurde de Toranzo",
+"cp": null,
+"direccion": "Bº IRUZ, 84",
+"fuente": "cartociudad",
+"lat": 43.2744987,
+"localidad": "Iruz",
+"lon": -3.9380867,
+"precision": "portal"
+},
+"CB:265": {
+"consulta": "AVENIDA BENEDICTO RUIZ, 517 | Ajo, Bareyo",
+"cp": null,
+"direccion": "AV. BENEDICTO RUIZ, 517 - UR. LA CASUCA",
+"fuente": "cartociudad",
+"lat": 43.4805757,
+"localidad": "Ajo",
+"lon": -3.6127099,
+"precision": "portal"
+},
+"CB:267": {
+"consulta": "CALLE ALTA, 46 | Santander, Santander",
+"cp": null,
+"direccion": "CL. ALTA, 46 - A (CERCA PARLAMENTO DE CANTABRIA)",
+"fuente": "cartociudad",
+"lat": 43.4597691,
+"localidad": "Santander",
+"lon": -3.8153425,
+"precision": "portal"
+},
+"CB:268": {
+"consulta": "PLAZA DEL PESCADOR, 4 | Colindres, Colindres",
+"cp": null,
+"direccion": "PZ. DEL PESCADOR, 4",
+"fuente": "cartociudad",
+"lat": 43.3983712,
+"localidad": "Colindres",
+"lon": -3.4505071,
+"precision": "portal"
+},
+"CB:269": {
+"consulta": "Bº SORRIBERO, 15 | Renedo de Piélagos, Piélagos",
+"cp": null,
+"direccion": "Bº SORRIBERO, 15 - BAJO (LOCAL 2)",
+"fuente": "nucleus_centroid",
+"lat": 43.3538905,
+"localidad": "Renedo de Piélagos",
+"lon": -3.951932,
+"precision": "localidad"
+},
+"CB:27": {
+"consulta": "CALLE BALLESTAS, 6 | Guarnizo, El Astillero",
+"cp": null,
+"direccion": "CL. BALLESTAS, 6",
+"fuente": "nucleus_centroid",
+"lat": 43.3992334,
+"localidad": "Guarnizo",
+"lon": -3.8423379,
+"precision": "localidad"
+},
+"CB:272": {
+"consulta": "AVENIDA DE OVIEDO, 18 | Solares, Medio Cudeyo",
+"cp": null,
+"direccion": "AV. DE OVIEDO, 18 - BAJO C",
+"fuente": "cartociudad",
+"lat": 43.3817276,
+"localidad": "Solares",
+"lon": -3.7402919,
+"precision": "portal"
+},
+"CB:273": {
+"consulta": "BO. MONASTERIO, 43 | Ruente, Ruente",
+"cp": null,
+"direccion": "BO. MONASTERIO, 43 A",
+"fuente": "nucleus_centroid",
+"lat": 43.2586211,
+"localidad": "Ruente",
+"lon": -4.2678895,
+"precision": "localidad"
+},
+"CB:274": {
+"consulta": "CALLE COTOLINO, 5 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. COTOLINO, 5",
+"fuente": "cartociudad",
+"lat": 43.3717487,
+"localidad": "Castro Urdiales",
+"lon": -3.2047735,
+"precision": "portal"
+},
+"CB:275": {
+"consulta": "BO. SAN JOSÉ, 2 | Requejada, Polanco",
+"cp": null,
+"direccion": "BO. SAN JOSÉ, G-2A",
+"fuente": "nucleus_centroid",
+"lat": 43.3865442,
+"localidad": "Requejada",
+"lon": -4.0319002,
+"precision": "localidad"
+},
+"CB:276": {
+"consulta": "CALLE MANUEL URQUIJO, 2 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. MANUEL URQUIJO, 2 (POLIDEPORTIVO PERU ZABALLA)",
+"fuente": "cartociudad",
+"lat": 43.3899419,
+"localidad": "Castro Urdiales",
+"lon": -3.2275183,
+"precision": "portal"
+},
+"CB:278": {
+"consulta": "AVENIDA DE RIS, 22 | Noja, Noja",
+"cp": null,
+"direccion": "AV. DE RIS, 22",
+"fuente": "cartociudad",
+"lat": 43.4833779,
+"localidad": "Noja",
+"lon": -3.5293008,
+"precision": "portal"
+},
+"CB:279": {
+"consulta": "PASEO OCHARÁN MAZAS, 9 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "PS. OCHARÁN MAZAS, 9",
+"fuente": "cartociudad",
+"lat": 43.3724264,
+"localidad": "Castro Urdiales",
+"lon": -3.2132931,
+"precision": "portal"
+},
+"CB:29": {
+"consulta": "ED. LOS ROBLES, 73 | Sarón, Santa María de Cayón",
+"cp": null,
+"direccion": "ED. LOS ROBLES, 73-A - BAJO",
+"fuente": "nucleus_centroid",
+"lat": 43.3238909,
+"localidad": "Sarón",
+"lon": -3.8534933,
+"precision": "localidad"
+},
+"CB:3": {
+"consulta": "AVENIDA DE VALDECILLA, 9 | Santander, Santander",
+"cp": null,
+"direccion": "AV. DE VALDECILLA, 9",
+"fuente": "cartociudad",
+"lat": 43.4581168,
+"localidad": "Santander",
+"lon": -3.8272552,
+"precision": "portal"
+},
+"CB:30": {
+"consulta": "AVENIDA JUAN HORMAECHEA CAZÓN, 58 | Isla, Arnuero",
+"cp": null,
+"direccion": "AVENIDA JUAN HORMAECHEA CAZÓN, 58 BAJO",
+"fuente": "nominatim",
+"lat": 43.4956855,
+"localidad": "Isla",
+"lon": -3.5471669,
+"precision": "calle"
+},
+"CB:31": {
+"consulta": "CALLE SAN JOSE, 12 | El Astillero, El Astillero",
+"cp": null,
+"direccion": "CL. SAN JOSE, 12",
+"fuente": "cartociudad",
+"lat": 43.4002457,
+"localidad": "El Astillero",
+"lon": -3.8197556,
+"precision": "portal"
+},
+"CB:32": {
+"consulta": "PLAZA DE LA CONSTITUCIÓN, 9 | Laredo, Laredo",
+"cp": null,
+"direccion": "PZ. DE LA CONSTITUCIÓN, 9-11",
+"fuente": "cartociudad",
+"lat": 43.4112939,
+"localidad": "Laredo",
+"lon": -3.4121128,
+"precision": "calle"
+},
+"CB:33": {
+"consulta": "CALLE FRANCISCO DIAZ PIMIENTA, 11 | El Astillero, El Astillero",
+"cp": null,
+"direccion": "CL. FRANCISCO DIAZ PIMIENTA, 11",
+"fuente": "cartociudad",
+"lat": 43.399682,
+"localidad": "El Astillero",
+"lon": -3.8193679,
+"precision": "portal"
+},
+"CB:34": {
+"consulta": "CALLE DEL PROGRESO, 1 | Ampuero, Ampuero",
+"cp": null,
+"direccion": "C/ DEL PROGRESO Nº1, 39840 AMPUERO",
+"fuente": "cartociudad",
+"lat": 43.3437599,
+"localidad": "Ampuero",
+"lon": -3.4164985,
+"precision": "portal"
+},
+"CB:35": {
+"consulta": "PLAZA ANDRÉS DEL RIO, 7 | Santander, Santander",
+"cp": null,
+"direccion": "PZ. ANDRÉS DEL RIO, 7 (JUNTO MERCADO PUERTOCHICO)",
+"fuente": "cartociudad",
+"lat": 43.4646825,
+"localidad": "Santander",
+"lon": -3.7959833,
+"precision": "calle"
+},
+"CB:36": {
+"consulta": "Bº LA RAÑADA, 2 | El Bosque, Entrambasaguas",
+"cp": null,
+"direccion": "Bº LA RAÑADA, 2",
+"fuente": "nominatim",
+"lat": 43.3857124,
+"localidad": "El Bosque",
+"lon": -3.7301641,
+"precision": "portal"
+},
+"CB:37": {
+"consulta": "PLAZA CAPITAN PALACIOS, 2 | Potes, Potes",
+"cp": null,
+"direccion": "PZ. CAPITAN PALACIOS, 2",
+"fuente": "cartociudad",
+"lat": 43.1533667,
+"localidad": "Potes",
+"lon": -4.6235161,
+"precision": "portal"
+},
+"CB:4": {
+"consulta": "PLAZA DE POMBO, 4 | Santander, Santander",
+"cp": null,
+"direccion": "PZ. DE POMBO, 4",
+"fuente": "cartociudad",
+"lat": 43.4625241,
+"localidad": "Santander",
+"lon": -3.8020072,
+"precision": "calle"
+},
+"CB:41": {
+"consulta": "RINCONEDA, 2 | Polanco, Polanco",
+"cp": null,
+"direccion": "RINCONEDA, ED. J-2",
+"fuente": "cartociudad",
+"lat": 43.3780474,
+"localidad": "Polanco",
+"lon": -4.0326318,
+"precision": "portal"
+},
+"CB:45": {
+"consulta": "UR. SANTA ANA, 1 | Entrambasaguas, Entrambasaguas",
+"cp": null,
+"direccion": "UR. SANTA ANA, 1",
+"fuente": "nucleus_centroid",
+"lat": 43.3740117,
+"localidad": "Entrambasaguas",
+"lon": -3.6735171,
+"precision": "localidad"
+},
+"CB:46": {
+"consulta": "AVENIDA DE BILBAO, 7 | Muriedas, Camargo",
+"cp": null,
+"direccion": "AV. DE BILBAO, 7 (CRUCE MURIEDAS-JUNTO LIBERBANK)",
+"fuente": "cartociudad",
+"lat": 43.4257997,
+"localidad": "Muriedas",
+"lon": -3.8562776,
+"precision": "portal"
+},
+"CB:47": {
+"consulta": "AVENIDA DE BILBAO, 83 | Muriedas, Camargo",
+"cp": null,
+"direccion": "AV. DE BILBAO, 83",
+"fuente": "cartociudad",
+"lat": 43.4178789,
+"localidad": "Muriedas",
+"lon": -3.8454423,
+"precision": "portal"
+},
+"CB:48": {
+"consulta": "AVENIDA DE LOS INDIANOS, 5 | Villacarriedo, Villacarriedo",
+"cp": null,
+"direccion": "AV. DE LOS INDIANOS, 5",
+"fuente": "nominatim",
+"lat": 43.2281824,
+"localidad": "Villacarriedo",
+"lon": -3.8105053,
+"precision": "calle"
+},
+"CB:49": {
+"consulta": "CALLE LA RONDA, 12 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. LA RONDA, 12",
+"fuente": "cartociudad",
+"lat": 43.3816871,
+"localidad": "Castro Urdiales",
+"lon": -3.2202284,
+"precision": "calle"
+},
+"CB:5": {
+"consulta": "AVENIDA JESÚS DE MONASTERIO, 9 | Santander, Santander",
+"cp": null,
+"direccion": "AV. JESÚS DE MONASTERIO, 9",
+"fuente": "cartociudad",
+"lat": 43.4615925,
+"localidad": "Santander",
+"lon": -3.8108917,
+"precision": "portal"
+},
+"CB:50": {
+"consulta": "AVENIDA DE LA LIBERTAD, 15 | Mompía, Santa Cruz de Bezana",
+"cp": null,
+"direccion": "AV. DE LA LIBERTAD, 15",
+"fuente": "cartociudad",
+"lat": 43.4329177,
+"localidad": "Mompia",
+"lon": -3.9198182,
+"precision": "portal"
+},
+"CB:51": {
+"consulta": "Bº EL MESÓN, 10 | Beranga, Hazas de Cesto",
+"cp": null,
+"direccion": "Bº EL MESÓN, 10",
+"fuente": "nominatim",
+"lat": 43.413667,
+"localidad": "Beranga",
+"lon": -3.5822966,
+"precision": "calle"
+},
+"CB:54": {
+"consulta": "AVENIDA CALVO SOTELO, 34 | Solares, Medio Cudeyo",
+"cp": null,
+"direccion": "AV. CALVO SOTELO, 34",
+"fuente": "cartociudad",
+"lat": 43.3855923,
+"localidad": "Solares",
+"lon": -3.732237,
+"precision": "portal"
+},
+"CB:55": {
+"consulta": "PJ. FERNÁNDEZ ALONSO | Selaya, Selaya",
+"cp": null,
+"direccion": "PJ. FERNÁNDEZ ALONSO, S/N",
+"fuente": "cartociudad",
+"lat": 43.216088,
+"localidad": "Selaya",
+"lon": -3.8070146,
+"precision": "calle"
+},
+"CB:57": {
+"consulta": "Bº EL CRUCERO | Cantabria",
+"cp": null,
+"direccion": "Bº EL CRUCERO, S/N",
+"fuente": null,
+"lat": null,
+"localidad": "Revilla de Camargo",
+"lon": null,
+"precision": null
+},
+"CB:58": {
+"consulta": "CALLE ISLA DE MOURO, 11 | Somo, Ribamontán al Mar",
+"cp": null,
+"direccion": "CL. ISLA DE MOURO, 11",
+"fuente": "cartociudad",
+"lat": 43.455286,
+"localidad": "Somo",
+"lon": -3.7439178,
+"precision": "portal"
+},
+"CB:6": {
+"consulta": "CALLE MARQUÉS DE LA HERMIDA, 24 | Santander, Santander",
+"cp": null,
+"direccion": "CL. MARQUÉS DE LA HERMIDA, 24",
+"fuente": "cartociudad",
+"lat": 43.454941,
+"localidad": "Santander",
+"lon": -3.8155929,
+"precision": "portal"
+},
+"CB:61": {
+"consulta": "AVENIDA DE CALVO SOTELO, 4 | Santoña, Santoña",
+"cp": null,
+"direccion": "AV. DE CALVO SOTELO, 4",
+"fuente": "cartociudad",
+"lat": 43.4435309,
+"localidad": "Santoña",
+"lon": -3.4570673,
+"precision": "portal"
+},
+"CB:62": {
+"consulta": "AVENIDA DE ESPAÑA, 1513 | Mogro, Miengo",
+"cp": null,
+"direccion": "AV. DE ESPAÑA, 1513",
+"fuente": "nominatim",
+"lat": 43.4265014,
+"localidad": "Mogro",
+"lon": -3.9646718,
+"precision": "calle"
+},
+"CB:63": {
+"consulta": "CALLE INDUSTRIA, 66 | El Astillero, El Astillero",
+"cp": null,
+"direccion": "CL. INDUSTRIA, 66 BAJO",
+"fuente": "cartociudad",
+"lat": 43.395993,
+"localidad": "El Astillero",
+"lon": -3.8178081,
+"precision": "portal"
+},
+"CB:64": {
+"consulta": "PLAZA MANUEL ANDUJAR | Santoña, Santoña",
+"cp": null,
+"direccion": "PZ. MANUEL ANDUJAR, S/N",
+"fuente": "cartociudad",
+"lat": 43.4415126,
+"localidad": "Santoña",
+"lon": -3.4556556,
+"precision": "calle"
+},
+"CB:65": {
+"consulta": "AVENIDA MIGUEL DE CERVANTES, 6 | Ramales de la Victoria, Ramales de la Victoria",
+"cp": null,
+"direccion": "AV. MIGUEL DE CERVANTES, 6 - BAJO",
+"fuente": "cartociudad",
+"lat": 43.2584696,
+"localidad": "Ramales de la Victoria",
+"lon": -3.464746,
+"precision": "portal"
+},
+"CB:66": {
+"consulta": "PLAZA LA PLAZUELA, 20 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "PZ. LA PLAZUELA, 20",
+"fuente": "cartociudad",
+"lat": 43.3825789,
+"localidad": "Castro Urdiales",
+"lon": -3.2184982,
+"precision": "portal"
+},
+"CB:67": {
+"consulta": "CALLE CONDESA FORJAS DE BUELNA, 14 | Los Corrales de Buelna, Los Corrales de Buelna",
+"cp": null,
+"direccion": "CL. CONDESA FORJAS DE BUELNA, 14",
+"fuente": "cartociudad",
+"lat": 43.2604306,
+"localidad": "Los Corrales de Buelna",
+"lon": -4.0643067,
+"precision": "portal"
+},
+"CB:68": {
+"consulta": "CALLE SAN SIMON, 10 | Santander, Santander",
+"cp": null,
+"direccion": "CL. SAN SIMON, 10",
+"fuente": "cartociudad",
+"lat": 43.4647444,
+"localidad": "Santander",
+"lon": -3.8025411,
+"precision": "calle"
+},
+"CB:69": {
+"consulta": "PASEO DE ALTAMIRA, 54 | Santander, Santander",
+"cp": null,
+"direccion": "PASEO DE ALTAMIRA, 54 (FRENTE A SANTA CLOTILDE)",
+"fuente": "cartociudad",
+"lat": 43.4686748,
+"localidad": "Santander",
+"lon": -3.7970443,
+"precision": "calle"
+},
+"CB:7": {
+"consulta": "CALLE MARCELINO SAN DE SAUTUOLA, 4 | Santander, Santander",
+"cp": null,
+"direccion": "CL. MARCELINO S. DE SAUTUOLA, 4 (MARTILLO)",
+"fuente": "nucleus_centroid",
+"lat": 43.4595599,
+"localidad": "Santander",
+"lon": -3.8198455,
+"precision": "localidad"
+},
+"CB:70": {
+"consulta": "CALLE LOS ARZOBISPOS, 8 | Comillas, Comillas",
+"cp": null,
+"direccion": "CL. LOS ARZOBISPOS, 8",
+"fuente": "cartociudad",
+"lat": 43.3856278,
+"localidad": "Comillas",
+"lon": -4.2917072,
+"precision": "calle"
+},
+"CB:72": {
+"consulta": "CALLE DOCTOR SANCHEZ PEÑA, 52 | Puente San Miguel, Reocín",
+"cp": null,
+"direccion": "CL. DR. SANCHEZ PEÑA, 52",
+"fuente": "nucleus_centroid",
+"lat": 43.3603564,
+"localidad": "Puente San Miguel",
+"lon": -4.0872494,
+"precision": "localidad"
+},
+"CB:75": {
+"consulta": "AVENIDA JOSE HIERRO, 19 | Santander, Santander",
+"cp": null,
+"direccion": "AVDA. JOSE HIERRO, 19 (AV. CAMILO ALONSO VEGA)",
+"fuente": "cartociudad",
+"lat": 43.459543,
+"localidad": "Santander",
+"lon": -3.8267595,
+"precision": "calle"
+},
+"CB:76": {
+"consulta": "CARRETERA DE ALISAS, 39 | La Cavada, Riotuerto",
+"cp": null,
+"direccion": "CR. DE ALISAS, 39",
+"fuente": "nucleus_centroid",
+"lat": 43.3500743,
+"localidad": "La Cavada",
+"lon": -3.7050387,
+"precision": "localidad"
+},
+"CB:77": {
+"consulta": "AVENIDA DE LOS SOPORTALES, 27 | San Vicente de la Barquera, San Vicente de la Barquera",
+"cp": null,
+"direccion": "AV. DE LOS SOPORTALES, 27",
+"fuente": "cartociudad",
+"lat": 43.3853953,
+"localidad": "San Vicente de la Barquera",
+"lon": -4.3984064,
+"precision": "portal"
+},
+"CB:78": {
+"consulta": "CALLE CAMPO DEL REVOLGO, 5 | Santillana del Mar, Santillana del Mar",
+"cp": null,
+"direccion": "CL. CAMPO DEL REVOLGO, 5",
+"fuente": "nucleus_centroid",
+"lat": 43.3884837,
+"localidad": "Santillana del Mar",
+"lon": -4.1065348,
+"precision": "localidad"
+},
+"CB:79": {
+"consulta": "CALLE RIO DE LA PILA, 14 | Santander, Santander",
+"cp": null,
+"direccion": "CL. RIO DE LA PILA, 14",
+"fuente": "cartociudad",
+"lat": 43.4647304,
+"localidad": "Santander",
+"lon": -3.8045339,
+"precision": "calle"
+},
+"CB:80": {
+"consulta": "Bº LA GERRA, 21 | Rasines, Rasines",
+"cp": null,
+"direccion": "Bº LA GERRA, 21 - BAJO",
+"fuente": "nucleus_centroid",
+"lat": 43.305728,
+"localidad": "Rasines",
+"lon": -3.4274223,
+"precision": "localidad"
+},
+"CB:83": {
+"consulta": "CALLE MAYOR, 30 | Reinosa, Reinosa",
+"cp": null,
+"direccion": "CL. MAYOR, 30",
+"fuente": "cartociudad",
+"lat": 43.0010416,
+"localidad": "Reinosa",
+"lon": -4.1370025,
+"precision": "portal"
+},
+"CB:84": {
+"consulta": "CALLE FERNANDO DE LOS RIOS, 2 | Santander, Santander",
+"cp": null,
+"direccion": "CL. FERNANDO DE LOS RIOS, 2-C (COLONIA LOS PINARES)",
+"fuente": "cartociudad",
+"lat": 43.4694111,
+"localidad": "Santander",
+"lon": -3.7918472,
+"precision": "calle"
+},
+"CB:85": {
+"consulta": "CALLE CISNEROS, 46 | Santander, Santander",
+"cp": null,
+"direccion": "CL. CISNEROS, 46",
+"fuente": "cartociudad",
+"lat": 43.4629311,
+"localidad": "Santander",
+"lon": -3.8161753,
+"precision": "calle"
+},
+"CB:86": {
+"consulta": "CALLE FERNANDO DE LOS RIOS, 52 | Santander, Santander",
+"cp": null,
+"direccion": "CL. FERNANDO DE LOS RIOS, 52",
+"fuente": "cartociudad",
+"lat": 43.4693784,
+"localidad": "Santander",
+"lon": -3.7997831,
+"precision": "calle"
+},
+"CB:87": {
+"consulta": "CALLE INDUSTRIA, 50 | El Astillero, El Astillero",
+"cp": null,
+"direccion": "CL. INDUSTRIA, 50 - BAJO",
+"fuente": "cartociudad",
+"lat": 43.3975222,
+"localidad": "El Astillero",
+"lon": -3.8457223,
+"precision": "portal"
+},
+"CB:88": {
+"consulta": "PASEO DE IGAREDA, 8 | Cabezón de la Sal, Cabezón de la Sal",
+"cp": null,
+"direccion": "PS. DE IGAREDA, 8",
+"fuente": "cartociudad",
+"lat": 43.3085571,
+"localidad": "Cabezon de la Sal",
+"lon": -4.2375704,
+"precision": "portal"
+},
+"CB:89": {
+"consulta": "CALLE LOS ALCORNOQUES, 5 | Santander, Santander",
+"cp": null,
+"direccion": "CL. LOS ALCORNOQUES, 5 (EL ALISAL)",
+"fuente": "cartociudad",
+"lat": 43.4571277,
+"localidad": "Santander",
+"lon": -3.854633,
+"precision": "calle"
+},
+"CB:9": {
+"consulta": "CALLE MAYOR, 2 | Reinosa, Reinosa",
+"cp": null,
+"direccion": "CL. MAYOR, 2",
+"fuente": "cartociudad",
+"lat": 43.0003069,
+"localidad": "Reinosa",
+"lon": -4.1385391,
+"precision": "portal"
+},
+"CB:91": {
+"consulta": "AVENIDA DE LOS DERECHOS DE LA INFANCIA, 2 | Suances, Suances",
+"cp": null,
+"direccion": "AV. DE LOS DERECHOS DE LA INFANCIA, 2",
+"fuente": "cartociudad",
+"lat": 43.4254501,
+"localidad": "Suances",
+"lon": -4.0406402,
+"precision": "portal"
+},
+"CB:92": {
+"consulta": "BO. EL MERCADILLO, 34 | Liérganes, Liérganes",
+"cp": null,
+"direccion": "BO. EL MERCADILLO, 34 (ANTIGUO Nº 12)",
+"fuente": "nucleus_centroid",
+"lat": 43.3459726,
+"localidad": "Lierganes",
+"lon": -3.7440125,
+"precision": "localidad"
+},
+"CB:94": {
+"consulta": "PLAZA DE LA CONCORDIA, 184 | Puente San Miguel, Reocín",
+"cp": null,
+"direccion": "PZ. DE LA CONCORDIA, 184-C",
+"fuente": "nominatim",
+"lat": 43.3582007,
+"localidad": "Puente San Miguel",
+"lon": -4.0867824,
+"precision": "calle"
+},
+"CB:95": {
+"consulta": "CALLE LA MAR, 21 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. LA MAR, 21",
+"fuente": "cartociudad",
+"lat": 43.3814296,
+"localidad": "Castro Urdiales",
+"lon": -3.2180705,
+"precision": "portal"
+},
+"CB:96": {
+"consulta": "CALLE EL CHORRILLO, 10 | Castro-Urdiales, Castro-Urdiales",
+"cp": null,
+"direccion": "CL. EL CHORRILLO, 10",
+"fuente": "cartociudad",
+"lat": 43.3827111,
+"localidad": "Castro Urdiales",
+"lon": -3.2233685,
+"precision": "portal"
+},
+"CB:97": {
+"consulta": "AVENIDA GENERALISIMO-ED. LOS ARCOS, 48 | Ontaneda, Corvera de Toranzo",
+"cp": null,
+"direccion": "AV. GENERALISIMO-ED. LOS ARCOS, 48",
+"fuente": "nucleus_centroid",
+"lat": 43.2002006,
+"localidad": "Ontaneda",
+"lon": -3.9262522,
+"precision": "localidad"
+},
+"CB:98": {
+"consulta": "AVENIDA DE CANTABRIA, 2 | Escalante, Escalante",
+"cp": null,
+"direccion": "AV. DE CANTABRIA, 2",
+"fuente": "cartociudad",
+"lat": 43.436822,
+"localidad": "Escalante",
+"lon": -3.511147,
+"precision": "calle"
+},
 "IB:01187610fe27": {
 "consulta": "CAMI DES SALINAR | Camp de Mar, Andratx",
 "cp": null,

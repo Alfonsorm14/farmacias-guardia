@@ -3,7 +3,7 @@
 Catálogo: `app/assets/provincias.json` y `app/assets/enlaces_poblacion.json`. Las 46 provincias con `modo: "enlace"` se comprobaron en navegador real el 01/01/2027 (una petición cada vez, >2 s entre peticiones, revisando avisos legales, teléfonos y tres poblaciones en las candidatas directas). Los teléfonos proceden de la web del colegio o del [directorio del Consejo General](https://www.farmaceuticos.com/el-consejo-general/consejo-general/colegios-farmaceuticos/).
 
 Clases de enlace (`clase_enlace`):
-- **A · Directo:** la dirección admite la población (o la fecha para toda la provincia, en Soria) y abre sus guardias. En la vista «Ahora», las plataformas que admiten fecha (Consejo General, Lleida, Soria, Teruel y Valencia) ofrecen dos botones (la que empieza hoy y la que empezó ayer, destacando primero la de ayer entre las 00:00 y las 10:00 hora local) y un aviso de cambio de turno; Tarragona no admite fecha en la URL y muestra un solo botón con el aviso. Al elegir día («Hoy», «Mañana», «Pasado» o calendario), las webs con fecha abren ese día concreto y las demás avisan de que enseñan la guardia de hoy.
+- **A · Directo:** la dirección admite la población (o la fecha para toda la provincia, en Soria) y abre sus guardias. En la vista «Ahora», las plataformas que admiten fecha (Consejo General, Lleida, Soria, Teruel y Valencia) ofrecen dos botones (la que empieza hoy y la que empezó ayer, destacando primero la de ayer entre las 00:00 y las 10:00 hora local) y un aviso de cambio de turno; Tarragona no admite fecha en la URL y muestra un solo botón con el aviso. Al elegir día («Hoy», «Mañana», «Pasado» o calendario), las webs con fecha abren ese día concreto, Tarragona avisa de que enseña la guardia de hoy y el resto indica «Elige el día `<fecha>` en la web del colegio».
 - **B · Buscador:** hay que escribir o elegir la población en la página.
 - **C · PDF:** publica PDFs por población o zona; solo se enlaza el PDF si su URL es estable y vigente (en Palencia y Segovia no lo son, así que se abre la página del colegio).
 - **D · Portada:** el aviso legal del colegio exige enlazar únicamente a la página principal.
@@ -49,7 +49,7 @@ Clases de enlace (`clase_enlace`):
 | 36 | Pontevedra | enlace | E | https://cofpo.org/ | 200 | portada por aviso legal; el buscador usa reCAPTCHA |
 | 37 | Salamanca | enlace | A | https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=37 | 200 | directo CGCOF (`Guardias.asp` + `vpoblacion` + fecha) |
 | 38 | Santa Cruz de Tenerife | enlace | D | https://www.coftenerife.es/ | 200 | portada, por su aviso legal |
-| 39 | Cantabria | enlace | B | https://cofcantabria.org/cofguardiasclient/ | 200 | buscador SPA |
+| 39 | Cantabria | datos | — | https://cofcantabria.org/cofguardiasclient/ | 200 | turnos en la app |
 | 40 | Segovia | enlace | C | https://cofsegovia.com/farmacias-de-guardia/ | 200 | PDFs con año 2026; abre la página del colegio |
 | 41 | Sevilla | enlace | E | https://www.farmaceuticosdesevilla.es/ciudadanos/utilidades/localizador-de-farmacias/ | 200 | iframes sin datos / redirigen al Área Colegiado |
 | 42 | Soria | enlace | A | https://www.cofsoria.es/ciudadanos/farmacias-de-guardia/ | 200 | directo por fecha (`?dia=&mes=&anio=`), toda la provincia en una página |

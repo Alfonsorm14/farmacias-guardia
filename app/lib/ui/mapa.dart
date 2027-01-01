@@ -128,7 +128,7 @@ class _MapaGuardiasState extends State<MapaGuardias> {
                 child: Semantics(
                   container: true,
                   label:
-                      'Farmacia ${g.farmacia.titular}'
+                      '${g.farmacia.titular.trim().isEmpty ? 'Farmacia en ${g.farmacia.direccion}' : 'Farmacia ${g.farmacia.titular}'}'
                       '${provincia == null ? '' : ', $provincia (otra provincia)'}',
                   button: true,
                   onTap: () => _showPharmacy(context, g, provincia),

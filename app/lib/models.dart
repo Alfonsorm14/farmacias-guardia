@@ -138,6 +138,10 @@ class Farmacia {
 
   /// Teléfono al que llamar durante la guardia (el específico si existe).
   String? get telefonoParaLlamar => telefonoGuardia ?? telefono;
+
+  /// Título visible de la farmacia: titular si consta, o dirección si la fuente no publica titulares.
+  String get nombreVisible =>
+      titular.trim().isEmpty ? direccion : 'Farmacia $titular';
 }
 
 class Turno {

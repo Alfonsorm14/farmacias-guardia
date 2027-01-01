@@ -33,6 +33,8 @@ const List<Ubicacion> lugaresConDatos = [
   Ubicacion(40.4168, -3.7038, 'Madrid (Puerta del Sol)'),
   Ubicacion(40.4637, -3.6909, 'Madrid (Chamartín)'),
   Ubicacion(38.3452, -0.4810, 'Alicante / Alacant'),
+  Ubicacion(43.4623, -3.8099, 'Santander'),
+  Ubicacion(43.3500, -4.0480, 'Torrelavega'),
 ];
 
 class ErrorUbicacion implements Exception {
