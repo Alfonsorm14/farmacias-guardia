@@ -1,24 +1,29 @@
-"""Parser de la fuente de Murcia (BORM nº 301, 31/12/2025) para 2026.
+"""Parser de la fuente de Murcia (BORM) para los planes anuales de urgencias.
 
-Fuente: `data/raw/murcia/2026/BORM_2025_6468.pdf` (155 páginas con texto).
+Fuentes soportadas:
+- 2026: `data/raw/murcia/2026/BORM_2025_6468.pdf` (BORM nº 301, 31/12/2025; 155 págs.).
+- 2027: `data/raw/murcia/2027/BORM_2026_6612.pdf` (supl. 12 del BORM nº 299, 29/12/2026; 458 págs.).
+
 El Anexo III se extrae con `pdftotext -layout` y el Anexo II con
 `pdftotext -bbox-layout` (posiciones estables por columna en todas las
 páginas, a diferencia del texto con espacios que descuadra columnas).
 
 Estructura del boletín:
-- ANEXO I: descripción por agrupación (contexto). De aquí solo se extrae si
-  una agrupación es "sistema localizado fuera del horario mínimo".
+- ANEXO I: descripción por agrupación (contexto). De aquí se extrae si
+  una agrupación es "sistema localizado fuera del horario mínimo" y, en 2027,
+  si su turno nocturno publicado tiene horario expreso (22 a 9 horas).
 - ANEXO II: directorio de farmacias (tabla multilínea por columnas).
 - ANEXO III: cuadrantes de guardia por agrupación.
 
 Uso:
     from ingesta.parsers.murcia import parse
     result = parse("data/raw/murcia/2026/BORM_2025_6468.pdf")
+    result_2027 = parse("data/raw/murcia/2027/BORM_2026_6612.pdf", year=2027)
 """
 from __future__ import annotations
 
 import os
-from dataclasses import replace
+from dataclasses import dataclass, replace
 import re
 from datetime import date, datetime, time, timedelta
 
@@ -36,7 +41,12 @@ SOURCE_ID = "MU-BORM-2026"
 PUBLISHER = (
     "Consejería de Salud de la Región de Murcia (BORM nº 301, 31/12/2025)"
 )
+PUBLISHER_2027 = (
+    "Consejería de Salud de la Región de Murcia "
+    "(BORM nº 301, 31/12/2025 y supl. 12 del BORM nº 299, 29/12/2026)"
+)
 URL = "https://www.borm.es/services/anuncio/ano/2025/numero/6468/pdf?id=840645"
+URL_2027 = "https://www.borm.es/services/anuncio/ano/2026/numero/6612/pdf?id=847296"
 LICENSE = "Acto administrativo publicado en diario oficial (art. 13 TRLPI)"
 
 YEAR = 2026
@@ -46,20 +56,89 @@ _YEAR_DAYS = [
 
 _PAGE_HEADER_RE = re.compile(r"N[uú]mero\s+301\b.*?P[aá]gina\s+(\d+)")
 _FOOTER_RE = re.compile(r"^\s*(NPE:|D\.L\.)")
+_BARE_PAGE_FOOTER_RE = re.compile(r"^\s{15,}\d+(?:\s+www\.borm\.es)?\s*$")
 _AGRUPACION_I_RE = re.compile(
     r"^AGRUPACION(?:\s+FARMACEUTICA)?\s+(\d+)$"
 )
 _AGRUPACION_III_RE = re.compile(r"^AGRUPACION\s+(\d+)$")
+_AGRUPACION_III_FLEX_RE = re.compile(
+    r"^AGRUPACION(?:\s+FARMACEUTICA)?\s+(\d+)$"
+)
 _AGR_NAME_RE = re.compile(r"^\((.+)\)$")
 _DATE_ROW_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{4})\s+(\d+)\s+(\S.*)$")
+_DATE_ROW_OPT_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{4})\s+(\d+)(?:\s+(\S.*))?$")
+_DATE_ONLY_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
+_DOUBLE_FIRST_RE = re.compile(r"^(\d+)\s*-\s+\S")
+_DOUBLE_SECOND_RE = re.compile(r"^(\d+)\s+\S")
 _ITEM_RE = re.compile(r"^(?:[-•]\s*)?MU\s*-?\s*(\d+)\b")
+_ITEM_2027_RE = re.compile(r"^(?:[-•\uf0b7]\s*)?MU\s*-?\s*(\d+)(?:\s*-?\s*F)?\b")
 _LOCALIZADA_RE = re.compile(
     r"localizad\w*\s+fuera\s+del\s+horario\s+m", re.IGNORECASE
+)
+_NIGHT_22_9_RE = re.compile(
+    r"de\s+22\s*(?:h|horas)?\s*a\s*9(?::00)?\s*(?:h|horas)?\s*del\s+d[ií]a\s+siguiente",
+    re.IGNORECASE,
 )
 # Límites (xMin, en pt) de las columnas del Anexo II, derivados de la posición
 # de la cabecera (ZONA/NOMBRE/Nº F/Nº TLFNO/DIRECCION/POBLACIÓN/C.P.) y
 # verificados sobre todo el boletín: son estables en todas las páginas.
 _II_BOUNDS = [0.0, 115.0, 222.0, 250.0, 310.0, 414.0, 476.0, 10 ** 9]
+_II_BOUNDS_2027 = (0.0, 115.0, 212.0, 242.0, 298.0, 392.0, 480.0, 10 ** 9)
+
+
+@dataclass(frozen=True)
+class _Edition:
+    year: int
+    bulletin_number: int
+    npe: str
+    publisher: str
+    url: str
+    anexo2_bounds: tuple[float, ...]
+    apply_explicitos: bool
+    legacy_2026: bool
+
+
+_EDITIONS: dict[int, _Edition] = {
+    2026: _Edition(
+        year=2026,
+        bulletin_number=301,
+        npe="A-311225-6468",
+        publisher=PUBLISHER,
+        url=URL,
+        anexo2_bounds=tuple(_II_BOUNDS),
+        apply_explicitos=True,
+        legacy_2026=True,
+    ),
+    2027: _Edition(
+        year=2027,
+        bulletin_number=299,
+        npe="A-291226-6612",
+        publisher=PUBLISHER_2027,
+        url=URL_2027,
+        anexo2_bounds=_II_BOUNDS_2027,
+        apply_explicitos=False,
+        legacy_2026=False,
+    ),
+}
+
+
+def _year_days(year: int) -> list[date]:
+    start = date(year, 1, 1)
+    total = (date(year + 1, 1, 1) - start).days
+    return [start + timedelta(days=i) for i in range(total)]
+
+
+def _detect_year(pdf_path: str, text: str | None) -> int:
+    """Detecta el año del plan a partir de la cabecera del boletín o la ruta."""
+    if text:
+        head = text[:4000]
+        if "A-291226-6612" in head or "29/12/2026" in head or "para 2027" in head:
+            return 2027
+        if "A-311225-6468" in head or "31 de diciembre de 2025" in head:
+            return 2026
+    if "2027" in pdf_path or "6612" in os.path.basename(pdf_path):
+        return 2027
+    return 2026
 _II_COLUMNS = (
     "zone",
     "nombre",
@@ -103,9 +182,12 @@ def _collapse(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _is_all_days(norm: str) -> bool:
+def _is_all_days(norm: str, *, legacy_2026: bool = True) -> bool:
     """True si la regla de días cubre todos los días del año."""
-    if "TODOS LOS DIAS" not in norm:
+    has_all = "TODOS LOS DIAS" in norm or (
+        not legacy_2026 and "INCLUIDOS DOMINGOS Y FESTIVOS" in norm
+    )
+    if not has_all:
         return False
     excluded = (
         "LUNES A SABADO",
@@ -136,11 +218,11 @@ def _is_refuerzo_section(norm: str) -> bool:
     return norm.startswith("OTROS REFUERZO") or norm.startswith("REFUERZOS HASTA")
 
 
-def _classify_header(norm: str) -> str | None:
+def _classify_header(norm: str, *, legacy_2026: bool = True) -> str | None:
     """Clasifica una posible cabecera de sección del Anexo III."""
     has_24 = "24 HORAS" in norm or "24 H" in norm or "24H" in norm
     has_922 = "9-22" in norm or "9 A 22" in norm
-    all_days = "TODOS LOS DIAS" in norm and _is_all_days(norm)
+    all_days = _is_all_days(norm, legacy_2026=legacy_2026)
     if has_24 and all_days:
         return "fixed24"
     if has_922 and all_days:
@@ -152,17 +234,32 @@ def _classify_header(norm: str) -> str | None:
     return None
 
 
-def _clean_lines(text: str) -> list[tuple[int, str]]:
+def _clean_lines(
+    text: str,
+    *,
+    bulletin_number: int = 301,
+    strip_bare_page: bool = False,
+) -> list[tuple[int, str]]:
     """Elimina cabecera/pie de página y devuelve (página, línea) por línea."""
+    header_re = (
+        _PAGE_HEADER_RE
+        if bulletin_number == 301 and not strip_bare_page
+        else re.compile(
+            rf"N[uú]mero\s+{bulletin_number}\b.*?P[aá]gina\s+(\d+)",
+            re.IGNORECASE,
+        )
+    )
     out: list[tuple[int, str]] = []
     page = 1
     for raw_page in text.replace("\r", "").split("\f"):
         for raw in raw_page.split("\n"):
-            match = _PAGE_HEADER_RE.search(raw)
+            match = header_re.search(raw)
             if match:
                 page = int(match.group(1))
                 continue
             if _FOOTER_RE.match(raw):
+                continue
+            if strip_bare_page and _BARE_PAGE_FOOTER_RE.match(raw):
                 continue
             out.append((page, raw))
     return out
@@ -194,6 +291,23 @@ def _full_day_shift(
     )
 
 
+def _night_22_9_shift(
+    pharmacy_id: str, zone: str, day: date, kind: str, raw_label: str
+) -> DutyShift:
+    """Turno nocturno con horario expreso 22:00 a 09:00 del día siguiente."""
+    start = datetime.combine(day, time(22, 0), tzinfo=TZ)
+    end = datetime.combine(day + timedelta(days=1), time(9, 0), tzinfo=TZ)
+    return DutyShift(
+        pharmacy_id=pharmacy_id,
+        zone=zone,
+        start=start,
+        end=end,
+        kind=kind,
+        raw_label=raw_label,
+        times_exact=True,
+    )
+
+
 def _refuerzo_shift(
     pharmacy_id: str, zone: str, day: date, raw_label: str
 ) -> DutyShift:
@@ -208,19 +322,28 @@ def _refuerzo_shift(
     )
 
 
-def _parse_anexo1(lines: list[tuple[int, str]]) -> set[int]:
-    """Agrupaciones marcadas como 'sistema localizado fuera del horario'."""
+def _parse_anexo1(
+    lines: list[tuple[int, str]], *, legacy_2026: bool = True
+) -> tuple[set[int], set[int]]:
+    """Agrupaciones localizadas fuera del horario mínimo y con turno nocturno 22-9."""
     localizada: set[int] = set()
+    night_22_9: set[int] = set()
     current: int | None = None
     buffer: list[str] = []
 
     def flush() -> None:
-        if current is not None and _LOCALIZADA_RE.search(" ".join(buffer)):
+        if current is None:
+            return
+        joined = " ".join(buffer)
+        if _LOCALIZADA_RE.search(joined):
             localizada.add(current)
+        if not legacy_2026 and _NIGHT_22_9_RE.search(joined):
+            night_22_9.add(current)
 
     for _page, raw in lines:
         stripped = raw.strip()
-        match = _AGRUPACION_I_RE.match(stripped)
+        target = stripped if legacy_2026 else normalize(stripped)
+        match = _AGRUPACION_I_RE.match(target)
         if match:
             flush()
             current = int(match.group(1))
@@ -228,15 +351,17 @@ def _parse_anexo1(lines: list[tuple[int, str]]) -> set[int]:
         elif current is not None:
             buffer.append(stripped)
     flush()
-    return localizada
+    return localizada, night_22_9
 
 
-def _column_of(x: float) -> int:
+def _column_of(
+    x: float, bounds: tuple[float, ...] | list[float] = _II_BOUNDS
+) -> int:
     """Índice de la columna del Anexo II a la que pertenece una xMin (pt)."""
-    for index in range(len(_II_BOUNDS) - 1):
-        if _II_BOUNDS[index] <= x < _II_BOUNDS[index + 1]:
+    for index in range(len(bounds) - 1):
+        if bounds[index] <= x < bounds[index + 1]:
             return index
-    return len(_II_BOUNDS) - 2
+    return len(bounds) - 2
 
 
 def _join_fragment(
@@ -310,16 +435,18 @@ def _complete_locality(
 
 def _anexo2_page_range(
     pages: list[list[list[tuple[float, float, str]]]],
+    *,
+    include_end_page: bool = False,
 ) -> tuple[int, int] | None:
     """Rango de páginas del Anexo II (cabecera ZONA/NOMBRE hasta ANEXO III)."""
     start = end = None
     for position, rows in enumerate(pages):
         for words in rows:
             texts = [word[2] for word in words]
-            if "ZONA" in texts and "NOMBRE" in texts:
+            if "ZONA" in texts and "NOMBRE" in texts and start is None:
                 start = position
             if texts == ["ANEXO", "III"] and start is not None:
-                end = position
+                end = position + 1 if include_end_page else position
                 break
         if end is not None:
             break
@@ -333,9 +460,11 @@ def _parse_anexo2(
     filename: str,
     pharmacies: dict[str, Pharmacy],
     warnings: list[str],
+    *,
+    edition: _Edition = _EDITIONS[2026],
 ) -> None:
     """Parsea la tabla multilínea del Anexo II usando coordenadas (bbox)."""
-    span = _anexo2_page_range(pages)
+    span = _anexo2_page_range(pages, include_end_page=not edition.legacy_2026)
     if span is None:
         return
     start, end = span
@@ -344,6 +473,8 @@ def _parse_anexo2(
     locality_pages: dict[str, int] = {}
     buffers: dict[str, list[str]] | None = None
     page_number = start + 1
+    in_table = edition.legacy_2026
+    bounds = edition.anexo2_bounds
 
     def cell(name: str) -> str:
         fragments = buffers[name] if buffers else []
@@ -418,10 +549,19 @@ def _parse_anexo2(
                 break
         for words in pages[position]:
             texts = [word[2] for word in words]
+            if not edition.legacy_2026:
+                if "ZONA" in texts and "NOMBRE" in texts:
+                    in_table = True
+                    continue
+                if in_table and texts == ["ANEXO", "III"]:
+                    in_table = False
+                    break
+                if not in_table:
+                    continue
             if (
                 "Página" in texts
                 or "Número" in texts
-                or "A-311225-6468" in texts
+                or edition.npe in texts
                 or (texts and texts[0].startswith("NPE"))
                 or ("ZONA" in texts and "NOMBRE" in texts)
                 or texts == ["ANEXO", "II"]
@@ -429,7 +569,7 @@ def _parse_anexo2(
                 continue
             cells: list[list[str]] = [[] for _ in _II_COLUMNS]
             for xmin, _xmax, text in words:
-                cells[_column_of(xmin)].append(text)
+                cells[_column_of(xmin, bounds)].append(text)
             if re.fullmatch(r"\d+", " ".join(cells[0]).strip()):
                 flush()
                 buffers = {name: [] for name in _II_COLUMNS}
@@ -499,6 +639,35 @@ def _parse_date_row(
         return None
 
 
+def _next_nonempty(
+    block: list[tuple[int, str]], start: int
+) -> tuple[int, int, str] | None:
+    """Devuelve (índice, página, línea) de la siguiente línea no vacía."""
+    for j in range(start, len(block)):
+        if block[j][1].strip():
+            return j, block[j][0], block[j][1]
+    return None
+
+
+def _has_dated_table_ahead(
+    block: list[tuple[int, str]], start: int, lookahead: int = 6
+) -> bool:
+    """True si en las próximas líneas no vacías aparece una tabla de fechas."""
+    seen = 0
+    for j in range(start, len(block)):
+        candidate = block[j][1].strip()
+        if not candidate:
+            continue
+        if _DATE_ROW_OPT_RE.match(candidate) or _DATE_ONLY_RE.match(candidate):
+            return True
+        if _AGRUPACION_III_FLEX_RE.match(normalize(candidate)):
+            return False
+        seen += 1
+        if seen >= lookahead:
+            break
+    return False
+
+
 def _parse_block(
     agr_num: int,
     name: str | None,
@@ -507,6 +676,9 @@ def _parse_block(
     pharmacies: dict[str, Pharmacy],
     localizada: set[int],
     warnings: list[str],
+    *,
+    edition: _Edition = _EDITIONS[2026],
+    night_22_9: set[int] = frozenset(),
 ) -> list[DutyShift]:
     """Procesa el bloque del Anexo III de una agrupación."""
     base_zone = (
@@ -514,7 +686,12 @@ def _parse_block(
     )
     zone = base_zone
     zone_kind = "localizada" if agr_num in localizada else "24h"
+    is_night_22_9 = agr_num in night_22_9
+    year_days = _year_days(edition.year)
+    date_row_re = _DATE_ROW_RE if edition.legacy_2026 else _DATE_ROW_OPT_RE
+    item_re = _ITEM_RE if edition.legacy_2026 else _ITEM_2027_RE
     mode: str | None = None
+    table_mode: str | None = None
     pending: tuple[str, str] | None = None
     header_label = base_zone
     shifts: list[DutyShift] = []
@@ -536,17 +713,43 @@ def _parse_block(
             )
             return
         if mode == "fixed24":
-            for day in _YEAR_DAYS:
+            for day in year_days:
                 shifts.append(
                     _full_day_shift(
                         pharmacy_id, zone, day, zone_kind, header_label
                     )
                 )
         elif mode == "refuerzo":
-            for day in _YEAR_DAYS:
+            for day in year_days:
                 shifts.append(
                     _refuerzo_shift(pharmacy_id, zone, day, header_label)
                 )
+
+    def add_table_shift(day: date, number: int, page: int, raw_text: str) -> None:
+        pharmacy_id = "MU:" + str(number)
+        if pharmacy_id not in pharmacies:
+            warnings.append(
+                f"{filename} p{page}: ANEXO_III_FARMACIA_DESCONOCIDA "
+                f"{pharmacy_id} ({zone})"
+            )
+            return
+        if day.year != edition.year:
+            warnings.append(
+                f"{filename} p{page}: FECHA_FUERA_DE_ANIO "
+                f"AGRUPACION {agr_num}: {raw_text}"
+            )
+        if table_mode == "refuerzo":
+            shifts.append(_refuerzo_shift(pharmacy_id, zone, day, header_label))
+            return
+        zone_dates.setdefault(zone, set()).add(day)
+        if is_night_22_9:
+            shifts.append(
+                _night_22_9_shift(pharmacy_id, zone, day, zone_kind, zone)
+            )
+        else:
+            shifts.append(
+                _full_day_shift(pharmacy_id, zone, day, zone_kind, zone)
+            )
 
     index = 0
     previous_is_date = False
@@ -569,40 +772,74 @@ def _parse_block(
             continue
 
         norm = normalize(stripped)
+        indent = len(raw) - len(raw.lstrip())
 
-        date_match = _DATE_ROW_RE.match(stripped)
+        # Turno doble en tres líneas (La Manga en verano 2027):
+        #   439-  Titular 1 / ...
+        #   29/06/2027
+        #   550   Titular 2
+        if not edition.legacy_2026:
+            m_first = _DOUBLE_FIRST_RE.match(stripped)
+            if m_first:
+                nxt1 = _next_nonempty(block, index + 1)
+                if nxt1 is not None:
+                    j1, p1, raw1 = nxt1
+                    m_date = _DATE_ONLY_RE.match(raw1.strip())
+                    if m_date:
+                        nxt2 = _next_nonempty(block, j1 + 1)
+                        if nxt2 is not None:
+                            j2, p2, raw2 = nxt2
+                            m_second = _DOUBLE_SECOND_RE.match(raw2.strip())
+                            if m_second:
+                                flush_unknown()
+                                day = _parse_date_row(m_date)
+                                if day is None:
+                                    warnings.append(
+                                        f"{filename} p{p1}: FECHA_INVALIDA: {raw1.strip()}"
+                                    )
+                                else:
+                                    add_table_shift(day, int(m_first.group(1)), p1, raw1.strip())
+                                    add_table_shift(day, int(m_second.group(1)), p2, raw1.strip())
+                                previous_is_date = True
+                                index = j2 + 1
+                                continue
+
+            # Línea superior del nombre partido de la fila de fecha siguiente
+            # (sangrada en la columna de titulares, ej. Archena/Bullas/Molina).
+            if indent >= 30:
+                nxt = _next_nonempty(block, index + 1)
+                if nxt is not None and date_row_re.match(nxt[2].strip()):
+                    flush_unknown()
+                    previous_is_date = False
+                    index += 1
+                    continue
+
+            # Fecha sin farmacia en cuadrantes de días puntuales (ej. domingos/festivos de Lorca).
+            if _DATE_ONLY_RE.match(stripped):
+                flush_unknown()
+                previous_is_date = False
+                index += 1
+                continue
+
+        date_match = date_row_re.match(stripped)
         if date_match:
             flush_unknown()
             day = _parse_date_row(date_match)
             number = int(date_match.group(4))
-            pharmacy_id = "MU:" + str(number)
             if day is None:
                 warnings.append(
                     f"{filename} p{page}: FECHA_INVALIDA: {stripped}"
                 )
-            elif pharmacy_id not in pharmacies:
-                warnings.append(
-                    f"{filename} p{page}: ANEXO_III_FARMACIA_DESCONOCIDA "
-                    f"{pharmacy_id} ({zone})"
-                )
             else:
-                if day.year != YEAR:
-                    warnings.append(
-                        f"{filename} p{page}: FECHA_FUERA_DE_ANIO "
-                        f"AGRUPACION {agr_num}: {stripped}"
-                    )
-                zone_dates.setdefault(zone, set()).add(day)
-                shifts.append(
-                    _full_day_shift(
-                        pharmacy_id, zone, day, zone_kind, zone
-                    )
-                )
+                add_table_shift(day, number, page, stripped)
             previous_is_date = True
             index += 1
             continue
 
         if previous_is_date and not (
-            _classify_header(norm) or _is_rule_line(norm)
+            _classify_header(norm, legacy_2026=edition.legacy_2026)
+            or _is_rule_line(norm)
+            or (not edition.legacy_2026 and _is_rotation(norm))
         ):
             # Continuación del nombre de la fila de fecha anterior.
             previous_is_date = False
@@ -611,30 +848,65 @@ def _parse_block(
         previous_is_date = False
 
         # Título de subzona: seguido de filas diarias en las próximas líneas.
-        if _looks_like_subzone(block, index):
+        if _looks_like_subzone(block, index, legacy_2026=edition.legacy_2026):
             flush_unknown()
             subzone = _subzone_title(stripped)
             if subzone and subzone.upper() != (name or "").upper():
                 zone = f"{base_zone} - {subzone}"
                 zone_dates.setdefault(zone, set())
+            table_mode = None
             index += 1
             # Consume las líneas de descripción de la subzona.
             while index < len(block):
                 _p, _r = block[index]
                 _s = _r.strip()
-                if not _s or _DATE_ROW_RE.match(_s):
+                if not _s or date_row_re.match(_s):
                     break
-                if _classify_header(normalize(_s)) or _is_rule_line(
-                    normalize(_s)
-                ):
+                if _classify_header(
+                    normalize(_s), legacy_2026=edition.legacy_2026
+                ) or _is_rule_line(normalize(_s)):
                     break
                 index += 1
             continue
 
-        header_kind = _classify_header(norm)
+        if _is_refuerzo_section(norm) or norm.startswith("OTROS REFUERZO"):
+            flush_unknown()
+            if not edition.legacy_2026 and _has_dated_table_ahead(block, index + 1):
+                # Tabla explícita de refuerzos por fecha (ej. Lorca 2027 domingos y festivos).
+                table_mode = "refuerzo"
+                header_label = stripped
+                mode = None
+                pending = None
+                index += 1
+                continue
+            add_unknown(page, [stripped])
+            mode = "unsupported"
+            table_mode = None
+            pending = None
+            index += 1
+            continue
+
+        # Nota descriptiva entre paréntesis tras cuadrante anual completo (ej. Alguazas 2027).
+        if (
+            not edition.legacy_2026
+            and stripped.startswith("(")
+            and len(zone_dates.get(zone, set())) >= len(year_days)
+            and not _is_rotation(norm)
+        ):
+            flush_unknown()
+            index += 1
+            while index < len(block):
+                _p, _r = block[index]
+                if not _r.strip():
+                    break
+                index += 1
+            continue
+
+        header_kind = _classify_header(norm, legacy_2026=edition.legacy_2026)
         if header_kind in ("fixed24", "refuerzo"):
             flush_unknown()
             mode = header_kind
+            table_mode = None
             header_label = stripped
             pending = None
             index += 1
@@ -643,21 +915,14 @@ def _parse_block(
             flush_unknown()
             pending = (header_kind, stripped)
             mode = None
-            index += 1
-            continue
-
-        if _is_refuerzo_section(norm) or norm.startswith("OTROS REFUERZO"):
-            flush_unknown()
-            add_unknown(page, [stripped])
-            mode = "unsupported"
-            pending = None
+            table_mode = None
             index += 1
             continue
 
         if pending is not None:
             flush_unknown()
             pending_kind, pending_label = pending
-            if _is_all_days(norm):
+            if _is_all_days(norm, legacy_2026=edition.legacy_2026):
                 mode = "fixed24" if pending_kind == "pending24" else "refuerzo"
                 header_label = pending_label
             else:
@@ -679,7 +944,7 @@ def _parse_block(
             norm
         ):
             flush_unknown()
-            if _is_all_days(norm):
+            if _is_all_days(norm, legacy_2026=edition.legacy_2026):
                 index += 1
                 continue
             warnings.append(
@@ -690,7 +955,7 @@ def _parse_block(
             index += 1
             continue
 
-        item_match = _ITEM_RE.match(stripped)
+        item_match = item_re.match(stripped)
         if item_match:
             if mode in ("fixed24", "refuerzo"):
                 flush_unknown()
@@ -703,7 +968,7 @@ def _parse_block(
 
         if _is_rotation(norm):
             flush_unknown()
-            if len(zone_dates.get(zone, set())) < 365:
+            if len(zone_dates.get(zone, set())) < len(year_days):
                 warnings.append(
                     f"{filename} p{page}: ROTACION_NO_SOPORTADA AGRUPACION "
                     f"{agr_num} [{zone}]: {stripped}"
@@ -730,15 +995,30 @@ def _parse_block(
     return shifts
 
 
-def _looks_like_subzone(block: list[tuple[int, str]], index: int) -> bool:
+def _looks_like_subzone(
+    block: list[tuple[int, str]], index: int, *, legacy_2026: bool = True
+) -> bool:
     """True si la línea inicia una subzona (título seguido de filas diarias)."""
-    text = block[index][1].strip()
-    if not text or _DATE_ROW_RE.match(text):
+    raw = block[index][1]
+    text = raw.strip()
+    date_re = _DATE_ROW_RE if legacy_2026 else _DATE_ROW_OPT_RE
+    if not text or date_re.match(text):
         return False
     # "(Rotación ..." partido por un salto de página es una regla, no una subzona
     # (Agrupación 14, Los Alcázares: el boletín repite la fila del 31/12 tras el salto).
     if text.startswith("("):
         return False
+    if not legacy_2026:
+        # Los nombres de titular partidos en varias líneas están sangrados a la derecha.
+        if len(raw) - len(raw.lstrip()) >= 30:
+            return False
+        if _ITEM_2027_RE.match(text) or text.startswith(("-", "•", "\uf0b7")):
+            return False
+        norm_text = normalize(text)
+        if _is_refuerzo_section(norm_text) or norm_text.startswith("OTROS REFUERZO"):
+            return False
+        if norm_text.startswith(("REFUERZO", "GUARDIA", "TURNO")):
+            return False
     first = next((c for c in text if c.isalpha()), "")
     if not first.isupper():
         return False
@@ -749,11 +1029,18 @@ def _looks_like_subzone(block: list[tuple[int, str]], index: int) -> bool:
         if not candidate:
             j += 1
             continue
-        if _DATE_ROW_RE.match(candidate):
+        if date_re.match(candidate):
             return True
-        if _AGRUPACION_III_RE.match(candidate):
+        agr_re = _AGRUPACION_III_RE if legacy_2026 else _AGRUPACION_III_FLEX_RE
+        agr_target = candidate if legacy_2026 else normalize(candidate)
+        if agr_re.match(agr_target):
             return False
-        if _is_rotation(normalize(candidate)):
+        norm_cand = normalize(candidate)
+        if _is_rotation(norm_cand):
+            return False
+        if not legacy_2026 and (
+            _is_refuerzo_section(norm_cand) or norm_cand.startswith("OTROS REFUERZO")
+        ):
             return False
         seen += 1
         j += 1
@@ -766,15 +1053,23 @@ def _parse_anexo3(
     pharmacies: dict[str, Pharmacy],
     localizada: set[int],
     warnings: list[str],
+    *,
+    edition: _Edition = _EDITIONS[2026],
+    night_22_9: set[int] = frozenset(),
 ) -> list[DutyShift]:
     """Recorre el Anexo III, agrupación a agrupación, y genera turnos."""
     shifts: list[DutyShift] = []
     index = 0
     total = len(lines)
+    agr_re = _AGRUPACION_III_RE if edition.legacy_2026 else _AGRUPACION_III_FLEX_RE
+
+    def match_agr(text: str) -> re.Match[str] | None:
+        return agr_re.match(text if edition.legacy_2026 else normalize(text))
+
     while index < total:
         _page, raw = lines[index]
         stripped = raw.strip()
-        match = _AGRUPACION_III_RE.match(stripped)
+        match = match_agr(stripped)
         if not match:
             index += 1
             continue
@@ -789,7 +1084,7 @@ def _parse_anexo3(
         cursor = index + 1
         while cursor < total:
             candidate = lines[cursor][1].strip()
-            if _AGRUPACION_III_RE.match(candidate):
+            if match_agr(candidate):
                 break
             block.append(lines[cursor])
             cursor += 1
@@ -802,29 +1097,45 @@ def _parse_anexo3(
                 pharmacies,
                 localizada,
                 warnings,
+                edition=edition,
+                night_22_9=night_22_9,
             )
         )
         index = cursor
     return shifts
 
 
-def parse(pdf_path: str, retrieved_at: datetime | None = None) -> ParseResult:
+def parse(
+    pdf_path: str,
+    retrieved_at: datetime | None = None,
+    *,
+    year: int | None = None,
+) -> ParseResult:
     """Procesa el boletín de Murcia y devuelve el ParseResult combinado."""
+    filename = os.path.basename(pdf_path)
+    text = pdf_to_text(pdf_path)
+    resolved_year = year if year is not None else _detect_year(pdf_path, text)
+    if resolved_year not in _EDITIONS:
+        raise ValueError(f"Año no soportado para el parser de Murcia: {resolved_year}")
+    edition = _EDITIONS[resolved_year]
+
     source = SourceInfo(
         source_id=SOURCE_ID,
-        publisher=PUBLISHER,
-        url=URL,
+        publisher=edition.publisher,
+        url=edition.url,
         license=LICENSE,
         # Fecha de descarga = última modificación del PDF (determinista entre ejecuciones).
         retrieved_at=retrieved_at or datetime.fromtimestamp(os.path.getmtime(pdf_path), TZ),
     )
-    filename = os.path.basename(pdf_path)
-    text = pdf_to_text(pdf_path)
     if text is None:
         return ParseResult(source, {}, [], [f"{filename}: SIN_TEXTO"])
 
     warnings: list[str] = []
-    lines = _clean_lines(text)
+    lines = _clean_lines(
+        text,
+        bulletin_number=edition.bulletin_number,
+        strip_bare_page=not edition.legacy_2026,
+    )
 
     def find_heading(heading: str) -> int:
         for position, (_page, raw) in enumerate(lines):
@@ -838,14 +1149,15 @@ def parse(pdf_path: str, retrieved_at: datetime | None = None) -> ParseResult:
     anexo1_end = find_heading("ANEXO II")
     if anexo1_end == -1:
         anexo1_end = len(lines)
-    localizada = _parse_anexo1(
-        lines[idx1 + 1:anexo1_end] if idx1 != -1 else []
+    localizada, night_22_9 = _parse_anexo1(
+        lines[idx1 + 1:anexo1_end] if idx1 != -1 else [],
+        legacy_2026=edition.legacy_2026,
     )
 
     pharmacies: dict[str, Pharmacy] = {}
     bbox_pages = pdf_bbox_pages(pdf_path)
     if bbox_pages is not None:
-        _parse_anexo2(bbox_pages, filename, pharmacies, warnings)
+        _parse_anexo2(bbox_pages, filename, pharmacies, warnings, edition=edition)
     else:
         warnings.append(f"{filename}: ANEXO_II_SIN_COORDENADAS")
 
@@ -857,17 +1169,22 @@ def parse(pdf_path: str, retrieved_at: datetime | None = None) -> ParseResult:
             pharmacies,
             localizada,
             warnings,
+            edition=edition,
+            night_22_9=night_22_9,
         )
 
-    # Asignaciones que el Anexo III hace en texto, no en cuadrante (urgencias permanentes, domingos
-    # y festivos, listas de fechas): ingesta/parsers/murcia_explicitos.py.
-    from ingesta.parsers.murcia_explicitos import asignaciones
+    # Asignaciones en texto del Anexo III de 2026 (ingesta/parsers/murcia_explicitos.py).
+    # En 2027 no se aplican porque usan textos y festivos de 2026.
+    if edition.apply_explicitos:
+        from ingesta.parsers.murcia_explicitos import asignaciones
 
-    for asignacion in asignaciones():
-        if asignacion.pharmacy_id not in pharmacies:
-            warnings.append(f"{filename}: ASIGNACION_TEXTO_SIN_FARMACIA: {asignacion.pharmacy_id}")
-            continue
-        shifts.extend(asignacion.duty_shifts())
+        for asignacion in asignaciones():
+            if asignacion.pharmacy_id not in pharmacies:
+                warnings.append(
+                    f"{filename}: ASIGNACION_TEXTO_SIN_FARMACIA: {asignacion.pharmacy_id}"
+                )
+                continue
+            shifts.extend(asignacion.duty_shifts())
 
     # El boletín repite alguna fila tras un salto de página (31/12 de Los Alcázares): una vez.
     unique: dict[tuple, DutyShift] = {}

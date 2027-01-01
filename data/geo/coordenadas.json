@@ -10202,7 +10202,7 @@
 "MU:101": {
 "consulta": "CALLE SAN JOSE, 28 | Fortuna",
 "cp": "30620",
-"direccion": "CALLE SAN JOSE, Nº28",
+"direccion": "CALLE SAN JOSE, Nº 28",
 "fuente": "cartociudad",
 "lat": 38.180897,
 "localidad": "FORTUNA",
@@ -10282,7 +10282,7 @@
 "MU:109": {
 "consulta": "AVENIDA EUROPA, 30 | Lorca",
 "cp": "30800",
-"direccion": "AVENIDA EUROPA, Nº30",
+"direccion": "AVENIDA EUROPA, Nº 30",
 "fuente": "cartociudad",
 "lat": 37.6808493,
 "localidad": "LORCA",
@@ -10292,7 +10292,7 @@
 "MU:11": {
 "consulta": "CALLE VARA DE REY, 2 | Murcia",
 "cp": "30001",
-"direccion": "CALLE VARA DE REY, Nº 2",
+"direccion": "CALLE VARA DE REY, Nº2",
 "fuente": "cartociudad",
 "lat": 37.9854034,
 "localidad": "MURCIA",
@@ -10372,7 +10372,7 @@
 "MU:117": {
 "consulta": "CALLE PINTOR AGUSTIN NAVARRO, 2 | Mazarron",
 "cp": "30870",
-"direccion": "CALLE PINTOR AGUSTIN NAVARRO,Nº2",
+"direccion": "CALLE PINTOR AGUSTIN NAVARRO,Nº 2",
 "fuente": "nominatim",
 "lat": 37.5990575,
 "localidad": "MAZARRON",
@@ -10412,7 +10412,7 @@
 "MU:120": {
 "consulta": "CALLE BOTICAS, 23 | Mula",
 "cp": "30170",
-"direccion": "CALLE BOTICAS, Nº23, BAJO",
+"direccion": "CALLE BOTICAS, Nº 23,BAJO",
 "fuente": "cartociudad",
 "lat": 38.0408952,
 "localidad": "MULA",
@@ -10522,7 +10522,7 @@
 "MU:130": {
 "consulta": "URBANIZACION MARCHENA UA-1 | Marchena, Lorca",
 "cp": "30815",
-"direccion": "URBANIZACION MARCHENA UA-1, MANZANA 10,PARCELA UNO, DIPUTACION DE MARCHENA",
+"direccion": "URBANIZACION MARCHENA UA-1, MANZANA 10, PARCELA UNO, DIPUTACION DE MARCHENA",
 "fuente": "nucleus_centroid",
 "lat": 37.6651182,
 "localidad": "MARCHENA-LORCA",
@@ -10642,7 +10642,7 @@
 "MU:141": {
 "consulta": "CONDE DE ARANDA, 24 | Aguilas",
 "cp": "30880",
-"direccion": "CONDE DE ARANDA, Nº 24",
+"direccion": "CONDE DE ARANDA, Nº24",
 "fuente": "cartociudad",
 "lat": 37.4045933,
 "localidad": "AGUILAS",
@@ -10682,7 +10682,7 @@
 "MU:145": {
 "consulta": "CALLE BARON DEL SOLAR, 20 | Jumilla",
 "cp": "30520",
-"direccion": "CALLE BARON DEL SOLAR, Nº 20,ESQUINA DE LOS MILANOS",
+"direccion": "CALLE BARON DEL SOLAR, Nº 20, ESQUINA DE LOS MILANOS",
 "fuente": "cartociudad",
 "lat": 38.4739449,
 "localidad": "JUMILLA",
@@ -10722,7 +10722,7 @@
 "MU:149": {
 "consulta": "CALLE NOGALTE, 32 | Lorca",
 "cp": "30800",
-"direccion": "CALLE NOGALTE, Nº32",
+"direccion": "CALLE NOGALTE, Nº 32",
 "fuente": "cartociudad",
 "lat": 37.672033,
 "localidad": "LORCA",
@@ -10772,7 +10772,7 @@
 "MU:153": {
 "consulta": "CALLE DE LA GLORIA, 29 | Santomera",
 "cp": "30140",
-"direccion": "CALLE DE LA GLORIA, Nº 29",
+"direccion": "CALLE DE LA GLORIA, Nº29",
 "fuente": "cartociudad",
 "lat": 38.0619461,
 "localidad": "SANTOMERA",
@@ -10852,7 +10852,7 @@
 "MU:160": {
 "consulta": "PLAZA SANTO DOMINGO, 14 | Murcia",
 "cp": "30008",
-"direccion": "PLAZA SANTO DOMINGO, Nº 14,BAJO",
+"direccion": "PLAZA SANTO DOMINGO, Nº 14, BAJO",
 "fuente": "cartociudad",
 "lat": 37.9870746,
 "localidad": "MURCIA",
@@ -10880,19 +10880,19 @@
 "precision": null
 },
 "MU:163": {
-"consulta": "MAYOR, 104 | Puente Tocinos, Murcia",
+"consulta": "CALLE MAYOR, 104 | Puente Tocinos, Murcia",
 "cp": "30006",
-"direccion": "MAYOR,104 - PUENTE TOCINOS",
+"direccion": "CALLE MAYOR,104 -PUENTE TOCINOS",
 "fuente": "cartociudad",
 "lat": 37.9963494,
-"localidad": "MURCIA",
+"localidad": "PUENTE TOCINOS",
 "lon": -1.0952081,
 "precision": "calle"
 },
 "MU:164": {
 "consulta": "CARRETERA DE MURCIA, 56 | Cehegin",
 "cp": "30430",
-"direccion": "CTRA. DE MURCIA, Nº56",
+"direccion": "CTRA. DE MURCIA, Nº 56",
 "fuente": "cartociudad",
 "lat": 38.0915315,
 "localidad": "CEHEGIN",
@@ -10952,7 +10952,7 @@
 "MU:17": {
 "consulta": "MARIANO VERGARA, 8 | Murcia",
 "cp": "30003",
-"direccion": "MARIANO VERGARA, Nº 8",
+"direccion": "MARIANO VERGARA, Nº8",
 "fuente": "cartociudad",
 "lat": 37.9855237,
 "localidad": "MURCIA",
@@ -11050,19 +11050,19 @@
 "precision": "portal"
 },
 "MU:179": {
-"consulta": "CALLE EMBUDO, 2 | La Unión",
+"consulta": "AVENIDA DEL MEDITERRANEO, 2 | La Unión",
 "cp": "30360",
-"direccion": "CALLE EMBUDO, Nº 2,ESQUINA CALLE REAL",
+"direccion": "AVENIDA DEL MEDITERRANEO, Nº 2",
 "fuente": "cartociudad",
-"lat": 37.620198,
+"lat": 37.6204916,
 "localidad": "UNION,LA",
-"lon": -0.8753425,
+"lon": -0.8753145,
 "precision": "portal"
 },
 "MU:18": {
 "consulta": "CALLE SAN NICOLAS, 1 | Murcia",
 "cp": "30005",
-"direccion": "CALLE SAN NICOLAS, Nº 1",
+"direccion": "CALLE SAN NICOLAS, Nº1",
 "fuente": "cartociudad",
 "lat": 37.9847146,
 "localidad": "MURCIA",
@@ -11102,7 +11102,7 @@
 "MU:183": {
 "consulta": "CALLE SUBMARINO, 71 | Barrio de Peral, Cartagena",
 "cp": "30300",
-"direccion": "CALLE SUBMARINO, Nº 71, BARRIO PERAL",
+"direccion": "CALLE SUBMARINO, Nº71, BARRIO PERAL",
 "fuente": "cartociudad",
 "lat": 37.6264263,
 "localidad": "CARTAGENA",
@@ -11162,7 +11162,7 @@
 "MU:189": {
 "consulta": "CALLE LUIS PERALTA, 5 | Lorca",
 "cp": "30800",
-"direccion": "CALLE LUIS PERALTA, Nº 5",
+"direccion": "CALLE LUIS PERALTA, Nº5",
 "fuente": "cartociudad",
 "lat": 37.6810275,
 "localidad": "LORCA",
@@ -11172,7 +11172,7 @@
 "MU:19": {
 "consulta": "AVENIDA CANALEJAS, 2 | Murcia",
 "cp": "30002",
-"direccion": "AVENIDA CANALEJAS, Nº 2",
+"direccion": "AVENIDA CANALEJAS, Nº2",
 "fuente": "cartociudad",
 "lat": 37.9824555,
 "localidad": "MURCIA",
@@ -11232,7 +11232,7 @@
 "MU:195": {
 "consulta": "CALLE JOSE MOULIA, 50 | Lorca",
 "cp": "30800",
-"direccion": "CALLE JOSE MOULIA, Nº 50",
+"direccion": "CALLE JOSE MOULIA, Nº50",
 "fuente": "cartociudad",
 "lat": 37.6688118,
 "localidad": "LORCA",
@@ -11240,13 +11240,13 @@
 "precision": "calle"
 },
 "MU:196": {
-"consulta": "RONDA DE GARAY, 23 | Murcia",
+"consulta": "RONDA DE GARAY, 15 | Murcia",
 "cp": "30003",
-"direccion": "RONDA DE GARAY,23 BI.I",
+"direccion": "RONDA DE GARAY, Nº15",
 "fuente": "cartociudad",
-"lat": 37.9829667,
+"lat": 37.9821803,
 "localidad": "MURCIA",
-"lon": -1.1221982,
+"lon": -1.1219386,
 "precision": "portal"
 },
 "MU:197": {
@@ -11342,7 +11342,7 @@
 "MU:204": {
 "consulta": "CALLE CALVARIO, 62 | Espinardo, Murcia",
 "cp": "30100",
-"direccion": "CALLE CALVARIO, Nº62",
+"direccion": "CALLE CALVARIO, Nº 62",
 "fuente": "cartociudad",
 "lat": 38.0092302,
 "localidad": "ESPINARDO",
@@ -11350,9 +11350,9 @@
 "precision": "portal"
 },
 "MU:205": {
-"consulta": "VICTOR CASTILLO, 1 | La Raya, Murcia",
+"consulta": "CALLE TENIENTE VICTOR CASTILLO, 1 | La Raya, Murcia",
 "cp": "30167",
-"direccion": "T. VICTOR CASTILLO, No 1",
+"direccion": "CALLE TENIENTE VICTOR CASTILLO, Nº 1",
 "fuente": "cartociudad",
 "lat": 37.9772881,
 "localidad": "LA RAYA (MURCIA)",
@@ -11442,7 +11442,7 @@
 "MU:213": {
 "consulta": "CARRETERA DE MEDIA SALA, 90 | Los Barreros, Cartagena",
 "cp": "30310",
-"direccion": "CARRETERA DE MEDIA SALA, Nº 90,FARMACIA",
+"direccion": "CARRETERA DE MEDIA SALA, Nº 90, FARMACIA",
 "fuente": "cartociudad",
 "lat": 37.6288403,
 "localidad": "LOS BARREROS (CARTAGENA)",
@@ -11552,7 +11552,7 @@
 "MU:223": {
 "consulta": "PLAZA DE ESPAÑA, 4 | Cartagena",
 "cp": "30201",
-"direccion": "PLAZA DE ESPAÑA, Nº4",
+"direccion": "PLAZA DE ESPAÑA, Nº 4",
 "fuente": "cartociudad",
 "lat": 37.6056299,
 "localidad": "CARTAGENA",
@@ -11592,7 +11592,7 @@
 "MU:227": {
 "consulta": "CRUZ DE PIEDRA, 37 | Yecla",
 "cp": "30510",
-"direccion": "CRUZ DE PIEDRA, Nº37",
+"direccion": "CRUZ DE PIEDRA, Nº 37",
 "fuente": "cartociudad",
 "lat": 38.6108741,
 "localidad": "YECLA",
@@ -11602,7 +11602,7 @@
 "MU:228": {
 "consulta": "CALLE SAN JOSE, 49 | Yecla",
 "cp": "30510",
-"direccion": "CALLE SAN JOSE, Nº49",
+"direccion": "CALLE SAN JOSE, Nº 49",
 "fuente": "cartociudad",
 "lat": 38.6131663,
 "localidad": "YECLA",
@@ -11622,7 +11622,7 @@
 "MU:23": {
 "consulta": "CALLE VICENTE ALEIXANDRE, 9 | Murcia",
 "cp": "30011",
-"direccion": "CALLE VICENTE ALEIXANDRE, EDIFICIO SANTA ROSA II, Nº 9, BAJO",
+"direccion": "CALLE VICENTE ALEIXANDRE, EDIFICIO SANTA ROSA II, Nº 9,BAJO",
 "fuente": "cartociudad",
 "lat": 37.9777329,
 "localidad": "MURCIA",
@@ -11860,19 +11860,19 @@
 "precision": "calle"
 },
 "MU:251": {
-"consulta": "CALLE SANCHEZ PICAZO, 73 | Balsapintada, Fuente Álamo",
+"consulta": "CALLE SANCHEZ PICAZO, 73 | Balsapintada",
 "cp": "30332",
-"direccion": "CL.SANCHEZ PICAZO, Nº 73",
-"fuente": "cartociudad",
-"lat": 37.755125,
-"localidad": "BALSAPINTA DA",
-"lon": -1.1035813,
-"precision": "calle"
+"direccion": "CL.SANCHEZ PICAZO, Nº73",
+"fuente": null,
+"lat": null,
+"localidad": "BALSAPINTADA",
+"lon": null,
+"precision": null
 },
 "MU:252": {
 "consulta": "CALLE SAN ANDRES, 23 | Murcia",
 "cp": "30005",
-"direccion": "CL.SAN ANDRES, Nº23",
+"direccion": "CL.SAN ANDRES, Nº 23",
 "fuente": "cartociudad",
 "lat": 37.9880512,
 "localidad": "MURCIA",
@@ -11880,14 +11880,14 @@
 "precision": "calle"
 },
 "MU:253": {
-"consulta": "CARRETERA DE S JAVIER | Torreagüera, Murcia",
+"consulta": "CARRETERA DE S JAVIER | Torreaguera",
 "cp": "30579",
-"direccion": "CTRA.DE S.JAVIER,ESQ.C/CUAR TEL",
-"fuente": "cartociudad",
-"lat": 37.9848353,
-"localidad": "TORREAGUE RA",
-"lon": -1.0474786,
-"precision": "calle"
+"direccion": "CTRA.DE S.JAVIER,ESQ.C/CUARTEL",
+"fuente": null,
+"lat": null,
+"localidad": "TORREAGUERA",
+"lon": null,
+"precision": null
 },
 "MU:254": {
 "consulta": "CALLE LEVANTE, 24 | Los Mateos, Cartagena",
@@ -11942,7 +11942,7 @@
 "MU:259": {
 "consulta": "CALLE CADENAS, 19 | Cieza",
 "cp": "30530",
-"direccion": "C/ CADENAS,19",
+"direccion": "CALLE CADENAS,Nº 19",
 "fuente": "cartociudad",
 "lat": 38.2382918,
 "localidad": "CIEZA",
@@ -11992,7 +11992,7 @@
 "MU:263": {
 "consulta": "CALLE INDUSTRIA, 8 | Murcia",
 "cp": "30002",
-"direccion": "CALLE INDUSTRIA, Nº8 Y PLAZA PINTOR JOSE MARIA PARRAGA",
+"direccion": "CALLE INDUSTRIA, Nº 8 Y PLAZA PINTOR JOSE MARIA PARRAGA",
 "fuente": "cartociudad",
 "lat": 37.9751386,
 "localidad": "MURCIA",
@@ -12042,7 +12042,7 @@
 "MU:268": {
 "consulta": "CALLE PEREZ URRUTI, 9 | Churra, Murcia",
 "cp": "30110",
-"direccion": "CALLE PEREZ URRUTI, Nº 9",
+"direccion": "CALLE PEREZ URRUTI, Nº9",
 "fuente": "cartociudad",
 "lat": 38.0221549,
 "localidad": "CHURRA",
@@ -12062,7 +12062,7 @@
 "MU:27": {
 "consulta": "CALLE CRONISTA CARLOS VALCARCEL, 2 | Murcia",
 "cp": "30008",
-"direccion": "CALLE CRONISTA CARLOS VALCARCEL, Nº 2 (FARMACIA)",
+"direccion": "CALLE CRONISTA CARLOS VALCARCEL, Nº2 (FARMACIA)",
 "fuente": "cartociudad",
 "lat": 37.9919992,
 "localidad": "MURCIA",
@@ -12192,7 +12192,7 @@
 "MU:281": {
 "consulta": "CALLE JUNTERONES, 13 | Murcia",
 "cp": "30008",
-"direccion": "CALLE JUNTERONES, Nº 13",
+"direccion": "CALLE JUNTERONES, Nº13",
 "fuente": "cartociudad",
 "lat": 37.9909424,
 "localidad": "MURCIA",
@@ -12222,7 +12222,7 @@
 "MU:285": {
 "consulta": "CALLE SANTOMERA, 12 | Murcia",
 "cp": "30003",
-"direccion": "CALLE SANTOMERA, Nº 12, FARMACIA",
+"direccion": "CALLE SANTOMERA, Nº12, FARMACIA",
 "fuente": "nominatim",
 "lat": 37.985321,
 "localidad": "MURCIA",
@@ -12252,7 +12252,7 @@
 "MU:288": {
 "consulta": "CALLE LAS NORIAS, 16 | Murcia",
 "cp": "30009",
-"direccion": "CALLE LAS NORIAS, Nº 16",
+"direccion": "CALLE LAS NORIAS, Nº16",
 "fuente": "cartociudad",
 "lat": 37.9880211,
 "localidad": "MURCIA",
@@ -12300,19 +12300,19 @@
 "precision": "calle"
 },
 "MU:292": {
-"consulta": "MAYOR, 125 | Puente Tocinos, Murcia",
+"consulta": "CALLE MAYOR, 125 | Puente Tocinos, Murcia",
 "cp": "30006",
-"direccion": "MAYOR,125-PUENTE TOCINOS",
+"direccion": "CALLE MAYOR,Nº 125",
 "fuente": "cartociudad",
 "lat": 38.0119289,
-"localidad": "MURCIA",
+"localidad": "PUENTE TOCINOS",
 "lon": -1.0862379,
 "precision": "calle"
 },
 "MU:293": {
 "consulta": "CALLE JUAN DE TOLEDO, 9 | Lorca",
 "cp": "30800",
-"direccion": "CALLE JUAN DE TOLEDO, Nº 9,ESQUINA SANTO DOMINGO",
+"direccion": "CALLE JUAN DE TOLEDO, Nº 9, ESQUINA SANTO DOMINGO",
 "fuente": "cartociudad",
 "lat": 37.6772966,
 "localidad": "LORCA",
@@ -12362,7 +12362,7 @@
 "MU:298": {
 "consulta": "AVENIDA SAN GINES, 96 | San Gines, Murcia",
 "cp": "30169",
-"direccion": "AVENIDA SAN GINES, Nº 96",
+"direccion": "AVENIDA SAN GINES, Nº96",
 "fuente": "cartociudad",
 "lat": 37.9531936,
 "localidad": "SAN GINES",
@@ -12432,7 +12432,7 @@
 "MU:303": {
 "consulta": "CALLE SANTA FLORENTINA, 21 | La Palma, Cartagena",
 "cp": "30593",
-"direccion": "CL. STA FLORENTINA,21",
+"direccion": "CL. STA FLORENTINA, 21",
 "fuente": "cartociudad",
 "lat": 37.6897178,
 "localidad": "LA PALMA-CARTAGENA",
@@ -12460,13 +12460,13 @@
 "precision": "portal"
 },
 "MU:306": {
-"consulta": "AVENIDA JUAN CARLOS I, 49 | Aguilas",
+"consulta": "AVENIDA JUAN CARLOS I, 53 | Aguilas",
 "cp": "30880",
-"direccion": "AVENIDA JUAN CARLOS I, Nº 49",
+"direccion": "AVENIDA JUAN CARLOS I, Nº 53",
 "fuente": "cartociudad",
-"lat": 37.4073296,
+"lat": 37.4075535,
 "localidad": "AGUILAS",
-"lon": -1.5838452,
+"lon": -1.5837816,
 "precision": "portal"
 },
 "MU:307": {
@@ -12480,19 +12480,19 @@
 "precision": "calle"
 },
 "MU:308": {
-"consulta": "AVENIDA JUAN CARLOS I, 70 | Lorca",
+"consulta": "AVENIDA JUAN CARLOS I, 7 | Lorca",
 "cp": "30800",
-"direccion": "AV.JUAN CARLOS I,70",
+"direccion": "AV.JUAN CARLOS I,7, APARTADO DE CORREOS206, BUZON",
 "fuente": "cartociudad",
-"lat": 37.6766279,
+"lat": 37.6716848,
 "localidad": "LORCA",
-"lon": -1.6945023,
-"precision": "portal"
+"lon": -1.698332,
+"precision": "calle"
 },
 "MU:309": {
 "consulta": "CARRETERA, 39 | Cartagena",
 "cp": "30300",
-"direccion": "CTRA. BARRIO PERAL, Nº 39, ESQUINA C/ULLOA",
+"direccion": "CARRETERA BARRIO PERAL, Nº 39, ESQUINA C/ULLOA",
 "fuente": "cartociudad",
 "lat": 37.6216749,
 "localidad": "CARTAGENA",
@@ -12520,14 +12520,14 @@
 "precision": "portal"
 },
 "MU:312": {
-"consulta": "AVENIDA LIBERTAD | Murcia",
+"consulta": "CALLE CONDESTABLE, 2 | Murcia",
 "cp": "30009",
-"direccion": "AVENIDA LIBERTAD, EDIFICIO CONSUL",
+"direccion": "CALLE CONDESTABLE, Nº2, EDIFICIO CONSUL",
 "fuente": "cartociudad",
-"lat": 37.990349,
+"lat": 37.9903959,
 "localidad": "MURCIA",
-"lon": -1.1340563,
-"precision": "calle"
+"lon": -1.1349728,
+"precision": "portal"
 },
 "MU:313": {
 "consulta": "CALLE MAYOR, 202 | Alcantarilla",
@@ -12562,7 +12562,7 @@
 "MU:316": {
 "consulta": "CALLE COVADONGA, 8 | Barrio de Peral, Cartagena",
 "cp": "30300",
-"direccion": "CALLE COVADONGA, Nº 8, BARRIO PERAL",
+"direccion": "CALLE COVADONGA, Nº8, BARRIO PERAL",
 "fuente": "cartociudad",
 "lat": 37.6247126,
 "localidad": "CARTAGENA",
@@ -12652,7 +12652,7 @@
 "MU:324": {
 "consulta": "CALLE RAMON Y CAJAL, 120 | Cartagena",
 "cp": "30204",
-"direccion": "CL. RAMON Y CAJAL,120",
+"direccion": "CL. RAMON Y CAJAL, 120",
 "fuente": "cartociudad",
 "lat": 37.6107535,
 "localidad": "CARTAGENA",
@@ -12702,7 +12702,7 @@
 "MU:329": {
 "consulta": "PASEO ALFONSO XIII, 62 | Cartagena",
 "cp": "30203",
-"direccion": "PASEO ALFONSO XIII, Nº 62",
+"direccion": "PASEO ALFONSO XIII, Nº62",
 "fuente": "cartociudad",
 "lat": 37.6068765,
 "localidad": "CARTAGENA",
@@ -12710,9 +12710,9 @@
 "precision": "portal"
 },
 "MU:33": {
-"consulta": "BANDO DE LA HUERTA | Alquerias, Murcia",
+"consulta": "BANDO DE LA HUERTAS/N | Alquerias, Murcia",
 "cp": "30580",
-"direccion": "BANDO DE LA HUERTA S/N.",
+"direccion": "BANDO DE LA HUERTAS/N.",
 "fuente": "cartociudad",
 "lat": 38.0139113,
 "localidad": "ALQUERIAS",
@@ -12730,13 +12730,13 @@
 "precision": "portal"
 },
 "MU:331": {
-"consulta": "CALLE PINTOR JOAQUIN, 5 | Murcia",
+"consulta": "CALLE PINTOR JOAQUIN, 7 | Murcia",
 "cp": "30009",
-"direccion": "CL. PINTOR JOAQUIN,5",
+"direccion": "CL. PINTOR JOAQUIN, Nº7",
 "fuente": "cartociudad",
-"lat": 37.9913254,
+"lat": 37.9912554,
 "localidad": "MURCIA",
-"lon": -1.1416068,
+"lon": -1.1418637,
 "precision": "portal"
 },
 "MU:332": {
@@ -12772,7 +12772,7 @@
 "MU:335": {
 "consulta": "CALLE JARDINES, 42 | Dolores Los, Cartagena",
 "cp": "30310",
-"direccion": "CALLE JARDINES, Nº42",
+"direccion": "CALLE JARDINES, Nº 42",
 "fuente": "cartociudad",
 "lat": 37.6411662,
 "localidad": "DOLORES LOS (CARTAGENA)",
@@ -12820,9 +12820,9 @@
 "precision": "calle"
 },
 "MU:34": {
-"consulta": "MAYOR, 17 | Beniajan, Murcia",
+"consulta": "CALLE MAYOR, 17 | Beniajan, Murcia",
 "cp": "30570",
-"direccion": "MAYOR,17",
+"direccion": "CALLE MAYOR, Nº 17",
 "fuente": "cartociudad",
 "lat": 37.9751697,
 "localidad": "BENIAJAN",
@@ -12842,7 +12842,7 @@
 "MU:342": {
 "consulta": "ALFONSO X EL SABIO, 1 | Murcia",
 "cp": "30008",
-"direccion": "ALFONSO X EL SABIO, Nº 1",
+"direccion": "ALFONSO X EL SABIO, Nº1",
 "fuente": "cartociudad",
 "lat": 37.9885279,
 "localidad": "MURCIA",
@@ -12860,13 +12860,13 @@
 "precision": "portal"
 },
 "MU:344": {
-"consulta": "DOCTOR QUESADA SANZ | Murcia",
+"consulta": "CALLE DOCTOR QUESADA SANZ, 12 | Murcia",
 "cp": "30005",
-"direccion": "DR. QUESADA SANZ, BLOQUE 6",
-"fuente": "cartociudad",
-"lat": 37.9867507,
+"direccion": "CALLE DR. QUESADA SANZ, Nº 12",
+"fuente": "nominatim",
+"lat": 37.9867735,
 "localidad": "MURCIA",
-"lon": -1.1394001,
+"lon": -1.1391398,
 "precision": "calle"
 },
 "MU:345": {
@@ -12882,7 +12882,7 @@
 "MU:346": {
 "consulta": "AVENIDA JUAN CARLOS I, 48 | Torre-Pacheco",
 "cp": "30700",
-"direccion": "AVENIDA JUAN CARLOS I, Nº 48,ESPALDA A CL.TRASVASE, S/N",
+"direccion": "AVENIDA JUAN CARLOS I, Nº 48, ESPALDA A CL.TRASVASE, S/N",
 "fuente": "cartociudad",
 "lat": 37.7420853,
 "localidad": "TORRE PACHECO",
@@ -12890,13 +12890,13 @@
 "precision": "portal"
 },
 "MU:347": {
-"consulta": "CALLE MAYOR, 133 | Los Molinos Marfagones, Cartagena",
+"consulta": "CARRETERA A MAZARRON, 101 | Marfagones, Cartagena",
 "cp": "30393",
-"direccion": "CL.MAYOR, Nº 133-135",
+"direccion": "CARRETERA A MAZARRON, Nº 101",
 "fuente": "cartociudad",
-"lat": 37.611565,
-"localidad": "MARFAGONE S-CARTAGENA",
-"lon": -1.0463277,
+"lat": 37.6270053,
+"localidad": "MARFAGONES-CARTAGENA",
+"lon": -1.0344528,
 "precision": "calle"
 },
 "MU:348": {
@@ -12910,14 +12910,14 @@
 "precision": "portal"
 },
 "MU:349": {
-"consulta": "CALLE SENDA ALTA DE RESIDENCIAL ALJUCER | Aljucer, Murcia",
+"consulta": "CALLE SENDA ALTA, 21 | Aljucer, Murcia",
 "cp": "30152",
-"direccion": "CALLE SENDA ALTA DE RESIDENCIAL ALJUCER, S/N",
-"fuente": "nucleus_centroid",
-"lat": 37.9589045,
+"direccion": "CALLE SENDA ALTA Nº21, RESIDENCIAL ALJUCER",
+"fuente": "cartociudad",
+"lat": 37.9558297,
 "localidad": "ALJUCER",
-"lon": -1.1527807,
-"precision": "localidad"
+"lon": -1.1524122,
+"precision": "portal"
 },
 "MU:35": {
 "consulta": "CALLE FRANCISCO NOGUERA, 3 | Beniajan, Murcia",
@@ -12932,7 +12932,7 @@
 "MU:350": {
 "consulta": "CALLE CONSTITUCION, 117 | Monteagudo, Murcia",
 "cp": "30160",
-"direccion": "CALLE CONSTITUCION, Nº117",
+"direccion": "CALLE CONSTITUCION, Nº 117",
 "fuente": "cartociudad",
 "lat": 38.023436,
 "localidad": "MONTEAGUDO",
@@ -12992,7 +12992,7 @@
 "MU:356": {
 "consulta": "CALLE PERONIÑO, 61 | Cartagena",
 "cp": "30205",
-"direccion": "CALLE PERONIÑO, Nº61",
+"direccion": "CALLE PERONIÑO, Nº 61",
 "fuente": "nominatim",
 "lat": 37.6095561,
 "localidad": "CARTAGENA",
@@ -13010,14 +13010,14 @@
 "precision": "portal"
 },
 "MU:358": {
-"consulta": "CALLE REAL, 70 | Cartagena",
+"consulta": "CALLE REAL, 84 | Cartagena",
 "cp": "30201",
-"direccion": "CALLE REAL, Nº 70,(FARMACIA)",
+"direccion": "CALLE REAL, Nº 84,(FARMACIA)",
 "fuente": "cartociudad",
-"lat": 37.6040754,
+"lat": 37.6033506,
 "localidad": "CARTAGENA",
-"lon": -0.9914147,
-"precision": "portal"
+"lon": -0.9902531,
+"precision": "calle"
 },
 "MU:359": {
 "consulta": "CALLE GEMA, 40 | Cartagena",
@@ -13042,7 +13042,7 @@
 "MU:360": {
 "consulta": "AVENIDA DE BALSICAS, 19 | Roldán, Torre-Pacheco",
 "cp": "30709",
-"direccion": "AVENIDA DE BALSICAS, Nº 19,BAJO, FARMACIA",
+"direccion": "AVENIDA DE BALSICAS, Nº 19, BAJO, FARMACIA",
 "fuente": "cartociudad",
 "lat": 37.7992738,
 "localidad": "ROLDAN",
@@ -13052,7 +13052,7 @@
 "MU:361": {
 "consulta": "AVENIDA I DE MAYO, 141 | El Palmar, Murcia",
 "cp": "30120",
-"direccion": "AVENIDA I DE MAYO, Nº 141",
+"direccion": "AVENIDA I DE MAYO, Nº141",
 "fuente": "cartociudad",
 "lat": 37.9325723,
 "localidad": "PALMAR,EL",
@@ -13152,7 +13152,7 @@
 "MU:370": {
 "consulta": "BANDO DE LA HUERTA, 8 | Murcia",
 "cp": "30008",
-"direccion": "BANDO DE LA HUERTA, Nº 8,EDIFICIO LUYMA II",
+"direccion": "BANDO DE LA HUERTA, Nº 8, EDIFICIO LUYMA II",
 "fuente": "cartociudad",
 "lat": 38.0065039,
 "localidad": "MURCIA",
@@ -13162,7 +13162,7 @@
 "MU:371": {
 "consulta": "AVENIDA DE LA PAZ, 113 | Yecla",
 "cp": "30510",
-"direccion": "AVENIDA DE LA PAZ, Nº 113",
+"direccion": "AVENIDA DE LA PAZ, Nº113",
 "fuente": "cartociudad",
 "lat": 38.6156247,
 "localidad": "YECLA",
@@ -13192,7 +13192,7 @@
 "MU:374": {
 "consulta": "CALLE SAN AGUSTIN, 69 | Cehegin",
 "cp": "30430",
-"direccion": "CALLE SAN AGUSTIN, Nº 69",
+"direccion": "CALLE SAN AGUSTIN, Nº69",
 "fuente": "cartociudad",
 "lat": 38.0913398,
 "localidad": "CEHEGIN",
@@ -13212,7 +13212,7 @@
 "MU:376": {
 "consulta": "CARRETERA DE SANTA CATALINA, 26 | Murcia",
 "cp": "30012",
-"direccion": "CARRETERA DE SANTA CATALINA, Nº26",
+"direccion": "CARRETERA DE SANTA CATALINA, Nº 26",
 "fuente": "cartociudad",
 "lat": 37.9618101,
 "localidad": "MURCIA",
@@ -13222,7 +13222,7 @@
 "MU:377": {
 "consulta": "PASEO VIRGEN DE LA FUENSANTA, 11 | Murcia",
 "cp": "30008",
-"direccion": "PASEO VIRGEN DE LA FUENSANTA, 11,BARRIO LA FLOTA",
+"direccion": "PASEO VIRGEN DE LA FUENSANTA, 11, BARRIO LA FLOTA",
 "fuente": "cartociudad",
 "lat": 37.9927588,
 "localidad": "MURCIA",
@@ -13240,14 +13240,14 @@
 "precision": null
 },
 "MU:379": {
-"consulta": "JUAN FERNANDEZ, 42 | Cartagena",
+"consulta": "CALLE JUAN FERNANDEZ, 40 | Cartagena",
 "cp": "30204",
-"direccion": "JUAN FERNANDEZ,42",
+"direccion": "CALLE JUAN FERNANDEZ, Nº 40",
 "fuente": "cartociudad",
-"lat": 37.6122198,
+"lat": 37.6121736,
 "localidad": "CARTAGENA",
-"lon": -0.9886622,
-"precision": "calle"
+"lon": -0.9884967,
+"precision": "portal"
 },
 "MU:38": {
 "consulta": "CALLE MAYOR, 42 | Espinardo, Murcia",
@@ -13272,7 +13272,7 @@
 "MU:381": {
 "consulta": "PLAZA DEL TRABAJO, 1 | La Viña, Lorca",
 "cp": "30800",
-"direccion": "PLAZA DEL TRABAJO, Nº 1, URBANIZACION LA VIÑA",
+"direccion": "PLAZA DEL TRABAJO, Nº1, URBANIZACION LA VIÑA",
 "fuente": "cartociudad",
 "lat": 37.6611203,
 "localidad": "LORCA",
@@ -13282,11 +13282,11 @@
 "MU:382": {
 "consulta": "CALLE PORTICHUELO, 14 | Lorqui",
 "cp": "30564",
-"direccion": "CL.PORTICHUELO, Nº14 Y 16",
+"direccion": "CL.PORTICHUELO, Nº 14Y 16",
 "fuente": "cartociudad",
-"lat": 38.0839503,
+"lat": 38.0839557,
 "localidad": "LORQUI",
-"lon": -1.2533927,
+"lon": -1.2534095,
 "precision": "portal"
 },
 "MU:383": {
@@ -13302,7 +13302,7 @@
 "MU:384": {
 "consulta": "AVENIDA DE COLON, 30 | Sangonera La Seca, Murcia",
 "cp": "30835",
-"direccion": "AVENIDA DE COLON, Nº 30",
+"direccion": "AVENIDA DE COLON, Nº30",
 "fuente": "cartociudad",
 "lat": 37.9618496,
 "localidad": "SANGONERA LA SECA",
@@ -13342,7 +13342,7 @@
 "MU:388": {
 "consulta": "AVENIDA ESPAÑA, 2 | Los Nietos, Cartagena",
 "cp": "30383",
-"direccion": "AVENIDA ESPAÑA, Nº2",
+"direccion": "AVENIDA ESPAÑA, Nº 2",
 "fuente": "cartociudad",
 "lat": 37.6497653,
 "localidad": "LOS NIETOS-CARTAGENA",
@@ -13370,18 +13370,18 @@
 "precision": "portal"
 },
 "MU:390": {
-"consulta": "CARRETERA AGOST-ARCHENA, 50 | Abanilla",
+"consulta": "CARRETERA AGOST-ARCHENA, 50 | Barinas, Abanilla",
 "cp": "30640",
-"direccion": "CR.AGOST-ARCHENA,50.(BARINA S)",
-"fuente": "casco_centroid",
-"lat": 38.2051388,
+"direccion": "CR.AGOST-ARCHENA,50.(BARINAS)",
+"fuente": "nucleus_centroid",
+"lat": 38.2717376,
 "localidad": "ABANILLA",
-"lon": -1.0432771,
+"lon": -1.0543284,
 "precision": "localidad"
 },
 "MU:391": {
 "consulta": "CALLE ALGAIDA, -LA ALGAIDA | Archena",
-"cp": "30600",
+"cp": "30609",
 "direccion": "CL. ALGAIDA, S/N-LA ALGAIDA",
 "fuente": "cartociudad",
 "lat": 38.1086299,
@@ -13422,7 +13422,7 @@
 "MU:395": {
 "consulta": "CALLE SAN ANTONIO, 16 | La Aljorra, Cartagena",
 "cp": "30390",
-"direccion": "CALLE SAN ANTONIO, Nº 16",
+"direccion": "CALLE SAN ANTONIO, Nº16",
 "fuente": "cartociudad",
 "lat": 37.6917799,
 "localidad": "ALJORRA,LA",
@@ -13462,7 +13462,7 @@
 "MU:399": {
 "consulta": "CALLE RUIZ HIDALGO, 9 | Murcia",
 "cp": "30002",
-"direccion": "CALLE RUIZ HIDALGO, Nº 9",
+"direccion": "CALLE RUIZ HIDALGO, Nº9",
 "fuente": "cartociudad",
 "lat": 37.9763793,
 "localidad": "MURCIA",
@@ -13480,14 +13480,14 @@
 "precision": "portal"
 },
 "MU:40": {
-"consulta": "CARRETERA DE ALCANTARILLA, 200 | Nonduermas, Murcia",
+"consulta": "CARRETERA DE ALCANTARILLA, 200 | Nonduermas",
 "cp": "30166",
 "direccion": "CARRETERA DE ALCANTARILLA, Nº 200",
-"fuente": "cartociudad",
-"lat": 37.9725474,
-"localidad": "NONDUERMA S",
-"lon": -1.1720093,
-"precision": "portal"
+"fuente": null,
+"lat": null,
+"localidad": "NONDUERMAS",
+"lon": null,
+"precision": null
 },
 "MU:400": {
 "consulta": "APARTAMENTOS ILOPANGO, 1 | La Manga del Mar Menor, Cartagena",
@@ -13502,7 +13502,7 @@
 "MU:401": {
 "consulta": "VEREDA SAN FELIX, 59 | Barrio de Peral, Cartagena",
 "cp": "30300",
-"direccion": "VEREDA SAN FELIX, Nº 59, BARRIO PERAL",
+"direccion": "VEREDA SAN FELIX, Nº59, BARRIO PERAL",
 "fuente": "cartociudad",
 "lat": 37.6296815,
 "localidad": "CARTAGENA",
@@ -13530,19 +13530,19 @@
 "precision": "calle"
 },
 "MU:404": {
-"consulta": "AVENIDA DE LA LIBERTAD, 44 | Los Alcázares",
+"consulta": "AVENIDA DE LA LIBERTAD, 44 | Alcazares,Los",
 "cp": "30710",
 "direccion": "AVENIDA DE LA LIBERTAD, Nº 44",
 "fuente": "cartociudad",
 "lat": 37.7362017,
-"localidad": "ALCAZARES, LOS",
+"localidad": "ALCAZARES,LOS",
 "lon": -0.8541141,
 "precision": "calle"
 },
 "MU:405": {
 "consulta": "CALLE JUAN PABLO II, 1 | Aguilas",
 "cp": "30880",
-"direccion": "CALLE JUAN PABLO II, Nº 1",
+"direccion": "CALLE JUAN PABLO II, Nº1",
 "fuente": "cartociudad",
 "lat": 37.4088513,
 "localidad": "AGUILAS",
@@ -13650,19 +13650,19 @@
 "precision": "localidad"
 },
 "MU:415": {
-"consulta": "ALAMEDA VIRGEN HUERTAS, 16 | Cazalla, Lorca",
-"cp": "30800",
-"direccion": "ALAMEDA VIRGEN HUERTAS, PUENTE DE LA PIA, Nº 16-CAZALLA",
+"consulta": "CALLE PADRE ISIDRO RUIZ, 3 | Cazalla, Lorca",
+"cp": "30818",
+"direccion": "CALLE PADRE ISIDRO RUIZ, Nº 3, PLANTA BAJA, DEL BARRIO VIRGEN DE LAS HUERTAS, ENTIDAD SINGULAR LORCA.",
 "fuente": "nucleus_centroid",
 "lat": 37.6359198,
-"localidad": "LORCA",
+"localidad": "CAZALLA (LORCA)",
 "lon": -1.650433,
 "precision": "localidad"
 },
 "MU:416": {
 "consulta": "CARRETERA DE AGUILAS, 54 | Campillo, Lorca",
 "cp": "30800",
-"direccion": "CARRETERA DE AGUILAS, Nº 54 -CAMPILLO",
+"direccion": "CARRETERA DE AGUILAS, Nº 54 - CAMPILLO",
 "fuente": "nominatim",
 "lat": 37.6442269,
 "localidad": "LORCA",
@@ -13702,7 +13702,7 @@
 "MU:42": {
 "consulta": "CALLE SAN LEON, 38 | Santomera",
 "cp": "30140",
-"direccion": "CALLE SAN LEON, Nº38",
+"direccion": "CALLE SAN LEON, Nº 38",
 "fuente": "cartociudad",
 "lat": 38.0626624,
 "localidad": "SANTOMERA",
@@ -13712,7 +13712,7 @@
 "MU:420": {
 "consulta": "CALLE GUAYAQUIL, 14 | Cartagena",
 "cp": "30393",
-"direccion": "CALLE GUAYAQUIL, Nº14, ESQUINA CALLE VIÑA DEL MAR, URBANIZACIÓN LA VAGUADA",
+"direccion": "CALLE GUAYAQUIL, Nº14, ESQUINA CALLE VIÑADEL MAR, URBANIZACIÓN LA VAGUADA",
 "fuente": "cartociudad",
 "lat": 37.615686,
 "localidad": "CARTAGENA",
@@ -13722,7 +13722,7 @@
 "MU:422": {
 "consulta": "CALLE QUINTANA, 9 | Aledo",
 "cp": "30859",
-"direccion": "CL. QUINTANA, 9",
+"direccion": "CALLE QUINTANA, Nº 9",
 "fuente": "cartociudad",
 "lat": 37.7944488,
 "localidad": "ALEDO",
@@ -13742,7 +13742,7 @@
 "MU:424": {
 "consulta": "AVENIDA TELECLUB, 1 | Benizar, Moratalla",
 "cp": "30440",
-"direccion": "AVENIDA TELECLUB, Nº 1",
+"direccion": "AVENIDA TELECLUB, Nº1",
 "fuente": "cartociudad",
 "lat": 38.2728206,
 "localidad": "BENIZAR-MORATALLA",
@@ -13755,7 +13755,7 @@
 "direccion": "JUAN ANTONIO LOPEZ SANCHEZ, S/N",
 "fuente": "cartociudad",
 "lat": 38.004952,
-"localidad": "ALMUDEMA,LA",
+"localidad": "LA ALMUDEMA-CARAVACA DE LA CRUZ",
 "lon": -1.9239714,
 "precision": "calle"
 },
@@ -13770,12 +13770,12 @@
 "precision": "portal"
 },
 "MU:427": {
-"consulta": "AVENIDA LIBERTAD, 88 | Los Alcázares",
+"consulta": "AVENIDA LIBERTAD, 88 | Alcazares,Los",
 "cp": "30710",
-"direccion": "AVDA. LIBERTAD, Nº88, ESQUINA CALLE FABRICA",
+"direccion": "AVDA. LIBERTAD, Nº 88,ESQUINA CALLE FABRICA",
 "fuente": "cartociudad",
 "lat": 37.7452258,
-"localidad": "ALCAZARES, LOS",
+"localidad": "ALCAZARES,LOS",
 "lon": -0.8486054,
 "precision": "portal"
 },
@@ -13800,14 +13800,14 @@
 "precision": "portal"
 },
 "MU:43": {
-"consulta": "CALLE MANUEL ESCUDERO, 2 | Torreagüera, Murcia",
+"consulta": "CALLE MANUEL ESCUDERO, 2 | Torreaguera",
 "cp": "30579",
 "direccion": "CALLE MANUEL ESCUDERO, Nº 2",
-"fuente": "cartociudad",
-"lat": 37.9824427,
-"localidad": "TORREAGUE RA",
-"lon": -1.0537445,
-"precision": "calle"
+"fuente": null,
+"lat": null,
+"localidad": "TORREAGUERA",
+"lon": null,
+"precision": null
 },
 "MU:430": {
 "consulta": "CARRETERA DE PUNTAS DE CALNEGRE, RAMONETE | Ramonete, Lorca",
@@ -13862,7 +13862,7 @@
 "MU:435": {
 "consulta": "AVENIDA POETA JULIAN ANDUGAR, 4 | Santomera",
 "cp": "30140",
-"direccion": "AVENIDA POETA JULIAN ANDUGAR, Nº4",
+"direccion": "AVENIDA POETA JULIAN ANDUGAR, Nº 4",
 "fuente": "cartociudad",
 "lat": 38.0609621,
 "localidad": "SANTOMERA",
@@ -13890,9 +13890,9 @@
 "precision": null
 },
 "MU:439": {
-"consulta": "GRAN VIA, RES COSTA MANGA | La Manga del Mar Menor, Cartagena",
+"consulta": "CALLE GRAN VIA, RESIDENCIAL COPACABANA | La Manga del Mar Menor, Cartagena",
 "cp": "30380",
-"direccion": "GRAN VIA,S/N RES.COSTA MANGA",
+"direccion": "CALLE GRAN VIA, S/N, RESIDENCIAL COPACABANA",
 "fuente": null,
 "lat": null,
 "localidad": "LA MANGA DEL MAR MENOR",
@@ -13922,7 +13922,7 @@
 "MU:442": {
 "consulta": "PLAZA DEL EGIDO, 16 | Caravaca de la Cruz",
 "cp": "30400",
-"direccion": "PLAZA DEL EGIDO, Nº16",
+"direccion": "PLAZA DEL EGIDO, Nº 16",
 "fuente": "cartociudad",
 "lat": 38.1113053,
 "localidad": "CARAVACA DE LA CRUZ",
@@ -13962,7 +13962,7 @@
 "MU:448": {
 "consulta": "CALLE SAAVEDRA FAJARDO, 39 | Algezares, Murcia",
 "cp": "30157",
-"direccion": "CL.SAAVEDRA FAJARDO, Nº 39, BAJO1",
+"direccion": "CL.SAAVEDRA FAJARDO, Nº 39, BAJO 1",
 "fuente": "cartociudad",
 "lat": 37.9419348,
 "localidad": "ALGEZARES",
@@ -13992,7 +13992,7 @@
 "MU:450": {
 "consulta": "AVENIDA ANTONETE GALVEZ, 38 | Archena",
 "cp": "30600",
-"direccion": "AVENIDA ANTONETE GALVEZ, Nº 38,ESQUINA CALLE ALHELI",
+"direccion": "AVENIDA ANTONETE GALVEZ, Nº 38, ESQUINA CALLE ALHELI",
 "fuente": "cartociudad",
 "lat": 38.1151015,
 "localidad": "ARCHENA",
@@ -14000,24 +14000,24 @@
 "precision": "portal"
 },
 "MU:451": {
-"consulta": "CALLE LOS ANTEROS | El Pareton, Totana",
+"consulta": "CALLE CAMINICO DE TALLANTE, LAS LOMAS | El Pareton, Totana",
 "cp": "30858",
-"direccion": "CL.LOS ANTEROS, S/N",
+"direccion": "CALLE CAMINICO DE TALLANTE, LAS LOMAS",
 "fuente": null,
 "lat": null,
-"localidad": "EL PARETON- TOTANA",
+"localidad": "EL PARETON - TOTANA",
 "lon": null,
 "precision": null
 },
 "MU:452": {
-"consulta": "CARRETERA DE AGUILAS RM-D15 KM, 2 | Calabardina, Aguilas",
+"consulta": "CARRETERA DE AGUILAS RM-D15 KM2 | Calabardina, Aguilas",
 "cp": "30889",
-"direccion": "CALLE CARRETERA DE AGUILAS RM-D15 KM 2,70",
+"direccion": "CALLE CARRETERA DE AGUILAS RM-D15 KM2,70",
 "fuente": "cartociudad",
-"lat": 37.4328743,
+"lat": 37.4309956,
 "localidad": "CALABARDINA (AGUILAS)",
-"lon": -1.5112843,
-"precision": "portal"
+"lon": -1.5220457,
+"precision": "calle"
 },
 "MU:453": {
 "consulta": "CAMINO DE ATAMARIA, 24 | Los Belones, Cartagena",
@@ -14030,13 +14030,13 @@
 "precision": "localidad"
 },
 "MU:454": {
-"consulta": "AVENIDA PRINCIPE DE ASTURIAS | Cuevas de Reyllo, Fuente Álamo",
+"consulta": "AVENIDA PRINCIPE DE ASTURIAS, 101 | Cuevas de Reyllo, Fuente Álamo",
 "cp": "30333",
-"direccion": "AVDA.PRINCIPE DE ASTURIAS, S/N",
+"direccion": "AVDA.PRINCIPE DE ASTURIAS, Nº 101",
 "fuente": "cartociudad",
-"lat": 37.734898,
+"lat": 37.7369336,
 "localidad": "CUEVAS DEL REYLLO",
-"lon": -1.2422582,
+"lon": -1.2464552,
 "precision": "calle"
 },
 "MU:455": {
@@ -14142,7 +14142,7 @@
 "MU:464": {
 "consulta": "AVENIDA ESTACION, 29 | Puerto Lumbreras",
 "cp": "30891",
-"direccion": "AVENIDA ESTACION, Nº 29 EL ESPARRAGAL",
+"direccion": "AVENIDA ESTACION, Nº29 EL ESPARRAGAL",
 "fuente": "cartociudad",
 "lat": 37.5794007,
 "localidad": "PUERTO LUMBRERAS",
@@ -14152,7 +14152,7 @@
 "MU:465": {
 "consulta": "AVENIDA AZORIN, 18 | Cieza",
 "cp": "30530",
-"direccion": "AVENIDA AZORIN, Nº18",
+"direccion": "AVENIDA AZORIN, Nº 18",
 "fuente": "cartociudad",
 "lat": 38.235839,
 "localidad": "CIEZA",
@@ -14192,7 +14192,7 @@
 "MU:469": {
 "consulta": "CALLE ALBERTO GARRE | Balsicas, Torre-Pacheco",
 "cp": "30591",
-"direccion": "CALLE ALBERTO GARRE, S/N",
+"direccion": "CALLE ALBERTO GARRE,S/N",
 "fuente": "cartociudad",
 "lat": 37.8173126,
 "localidad": "BALSICAS (TORRE PACHECO)",
@@ -14272,7 +14272,7 @@
 "MU:476": {
 "consulta": "CALLE ALFREDO NOVEL, 1 | Torrealta, Molina de Segura",
 "cp": "30509",
-"direccion": "CL.ALFREDO NOVEL, Nº 1",
+"direccion": "CL.ALFREDO NOVEL, Nº1",
 "fuente": "cartociudad",
 "lat": 38.0367092,
 "localidad": "TORREALTA (MOLINA DE SEGURA)",
@@ -14320,12 +14320,12 @@
 "precision": "calle"
 },
 "MU:481": {
-"consulta": "AVENIDA JUSTO QUESADA, 348 | Los Alcázares",
+"consulta": "AVENIDA JUSTO QUESADA, 348 | Alcazares,Los",
 "cp": "30710",
 "direccion": "AVENIDA JUSTO QUESADA, Nº 348,URBANIZACION OASIS, LOS NAREJOS",
 "fuente": "cartociudad",
 "lat": 37.7643453,
-"localidad": "ALCAZARES, LOS",
+"localidad": "ALCAZARES,LOS",
 "lon": -0.8382958,
 "precision": "calle"
 },
@@ -14340,19 +14340,19 @@
 "precision": "localidad"
 },
 "MU:483": {
-"consulta": "CALLE MAYOR, 38 | Rincón de Beniscornia, Murcia",
+"consulta": "CALLE MAYOR, 38 | Rincon De Beniscornia",
 "cp": "30108",
 "direccion": "C/MAYOR,38",
-"fuente": "nucleus_centroid",
-"lat": 37.986156,
-"localidad": "RINCON DE BENISCORNI A",
-"lon": -1.1784006,
-"precision": "localidad"
+"fuente": null,
+"lat": null,
+"localidad": "RINCON DE BENISCORNIA",
+"lon": null,
+"precision": null
 },
 "MU:484": {
 "consulta": "AVENIDA DE LORCA, 44 | Totana",
 "cp": "30850",
-"direccion": "AVENIDA DE LORCA, Nº 44",
+"direccion": "AVENIDA DE LORCA, Nº44",
 "fuente": "cartociudad",
 "lat": 37.7647347,
 "localidad": "TOTANA",
@@ -14360,14 +14360,14 @@
 "precision": "portal"
 },
 "MU:485": {
-"consulta": "CALLE MURCIA | San Javier",
+"consulta": "CALLE MURCIA, 15 | San Javier",
 "cp": "30730",
-"direccion": "CL.MURCIA, S/N, ESQUINA A CL.CALDERON DE LA BARCA",
+"direccion": "CL.MURCIA, S/N, ESQUINA A CL.CALDERON DE LA BARCA, Nº 15",
 "fuente": "cartociudad",
-"lat": 37.8053535,
+"lat": 37.8051747,
 "localidad": "SAN JAVIER",
-"lon": -0.8363219,
-"precision": "calle"
+"lon": -0.8364991,
+"precision": "portal"
 },
 "MU:486": {
 "consulta": "CALLE FORTUNA, 2 | Canteras, Cartagena",
@@ -14382,7 +14382,7 @@
 "MU:487": {
 "consulta": "CARRETERA DE CABO DE PALOS, 2 | Cabo de Palos, Cartagena",
 "cp": "30370",
-"direccion": "CARRETERA DE CABO DE PALOS, Nº 2, BAJO6, URBANIZACION CALA FLORES",
+"direccion": "CARRETERA DE CABO DE PALOS, Nº 2, BAJO 6,URBANIZACION CALA FLORES",
 "fuente": "cartociudad",
 "lat": 37.6334797,
 "localidad": "CABO DE PALOS",
@@ -14542,7 +14542,7 @@
 "MU:502": {
 "consulta": "PASEO DE FLORENCIA, 54 | Murcia",
 "cp": "30010",
-"direccion": "PASEO DE FLORENCIA, Nº 54,RONDA SUR",
+"direccion": "PASEO DE FLORENCIA, Nº 54, RONDA SUR",
 "fuente": "cartociudad",
 "lat": 37.969033,
 "localidad": "MURCIA",
@@ -14552,7 +14552,7 @@
 "MU:503": {
 "consulta": "CALLE CONDESTABLE LOPEZ DAVALOS, 11 | Murcia",
 "cp": "30007",
-"direccion": "CALLE CONDESTABLE LOPEZ DAVALOS, Nº11",
+"direccion": "CALLE CONDESTABLE LOPEZ DAVALOS, Nº 11",
 "fuente": "cartociudad",
 "lat": 37.9958973,
 "localidad": "MURCIA",
@@ -14562,7 +14562,7 @@
 "MU:504": {
 "consulta": "CALLE POLAVIEJA, 19 | Portmán, La Unión",
 "cp": "30364",
-"direccion": "CALLE POLAVIEJA, Nº19",
+"direccion": "CALLE POLAVIEJA, Nº 19",
 "fuente": "cartociudad",
 "lat": 37.5909382,
 "localidad": "PORTMAN (LA UNION)",
@@ -14572,7 +14572,7 @@
 "MU:505": {
 "consulta": "CALLE CARTAGENA, 92 | Puerto de Mazarrón, Mazarrón",
 "cp": "30860",
-"direccion": "CALLE CARTAGENA,92",
+"direccion": "CALLE CARTAGENA, 92",
 "fuente": "cartociudad",
 "lat": 37.5704993,
 "localidad": "PUERTO DE MAZARRON",
@@ -14582,7 +14582,7 @@
 "MU:506": {
 "consulta": "AVENIDA JULIETA ORBAICETA, 7 | Playa Honda, Cartagena",
 "cp": "30385",
-"direccion": "AVENIDA JULIETA ORBAICETA, Nº 7,APARTAMENTOS JULIETA TORRE 7,PLAYA HONDA (JUNTO RESTAURANTE JULIETA)",
+"direccion": "AVENIDA JULIETA ORBAICETA, Nº 7,APARTAMENTOS JULIETA TORRE 7, PLAYA HONDA (JUNTO RESTAURANTE JULIETA)",
 "fuente": "cartociudad",
 "lat": 37.6308136,
 "localidad": "PLAYA HONDA (CARTAGENA)",
@@ -14592,7 +14592,7 @@
 "MU:507": {
 "consulta": "ALAMEDA DE CERVANTES, 60 | Sutullena, Lorca",
 "cp": "30800",
-"direccion": "ALAMEDA DE CERVANTES, Nº 60,RESIDENCIAL LAS PALMERAS-SUTULLENA",
+"direccion": "ALAMEDA DE CERVANTES, Nº 60,RESIDENCIAL LAS PALMERAS- SUTULLENA",
 "fuente": "cartociudad",
 "lat": 37.67104,
 "localidad": "LORCA",
@@ -14622,7 +14622,7 @@
 "MU:51": {
 "consulta": "CALLE MIGUEL HERNANDEZ, 13 | Abanilla",
 "cp": "30640",
-"direccion": "CALLE MIGUEL HERNANDEZ, Nº 13,(EN CATASTRO SAN MIGUEL, Nº 28 B)",
+"direccion": "CALLE MIGUEL HERNANDEZ, Nº 13, (EN CATASTRO SAN MIGUEL, Nº 28 B)",
 "fuente": "cartociudad",
 "lat": 38.2058026,
 "localidad": "ABANILLA",
@@ -14642,7 +14642,7 @@
 "MU:511": {
 "consulta": "CALLE CORREDERA, 16 | Caravaca de la Cruz",
 "cp": "30400",
-"direccion": "CALLE CORREDERA, Nº 16",
+"direccion": "CALLE CORREDERA, Nº16",
 "fuente": "cartociudad",
 "lat": 38.1047974,
 "localidad": "CARAVACA DE LA CRUZ",
@@ -14662,7 +14662,7 @@
 "MU:513": {
 "consulta": "AVENIDA CABO TIÑOSO, 1 | Puerto de Mazarrón, Mazarrón",
 "cp": "30860",
-"direccion": "AVDA. CABO TIÑOSO, Nº 1, URBANIZACION EL ALAMILLO",
+"direccion": "AVDA. CABO TIÑOSO, Nº1, URBANIZACION EL ALAMILLO",
 "fuente": "nucleus_centroid",
 "lat": 37.5654645,
 "localidad": "PUERTO DE MAZARRON",
@@ -14670,14 +14670,14 @@
 "precision": "localidad"
 },
 "MU:514": {
-"consulta": "CALLE ALICANTE, 1 | San Javier",
+"consulta": "CARRETERA BALSICAS, 19 | San Javier",
 "cp": "30730",
-"direccion": "CALLE ALICANTE, Nº1, ESQUINA CARRETERA DE BALSICAS",
+"direccion": "AVENIDA CARRETERA BALSICAS, Nº 19,ESQUINA CALLE ALICANTE, Nº 1",
 "fuente": "cartociudad",
-"lat": 37.8055001,
+"lat": 37.8058904,
 "localidad": "SAN JAVIER",
-"lon": -0.8397342,
-"precision": "portal"
+"lon": -0.8397316,
+"precision": "calle"
 },
 "MU:515": {
 "consulta": "PASEO DUQUES DE LUGO | El Ranero, Murcia",
@@ -14722,7 +14722,7 @@
 "MU:519": {
 "consulta": "CALLE MURCIA, 1 | El Garbanzal, La Unión",
 "cp": "30360",
-"direccion": "CALLE MURCIA, ESQUINA CON CALLE MILLANS DEL BOSCH, Nº 1, EL GARBANZAL",
+"direccion": "CALLE MURCIA, ESQUINA CON CALLE MILLANS DEL BOSCH, Nº1, EL GARBANZAL",
 "fuente": "cartociudad",
 "lat": 37.6222013,
 "localidad": "UNION,LA",
@@ -14732,7 +14732,7 @@
 "MU:52": {
 "consulta": "CORAZON DE JESUS, 8 | Abanilla",
 "cp": "30640",
-"direccion": "CORAZON DE JESUS,8",
+"direccion": "CORAZON DE JESUS, 8",
 "fuente": "cartociudad",
 "lat": 38.2077775,
 "localidad": "ABANILLA",
@@ -14752,7 +14752,7 @@
 "MU:521": {
 "consulta": "CALLE PUERTA DEL SOL, 9 | Cartagena",
 "cp": "30393",
-"direccion": "CL.PUERTA DEL SOL, Nº 9 (BARRIO SAN JOSE OBRERO)",
+"direccion": "CL.PUERTA DEL SOL, Nº9 (BARRIO SAN JOSE OBRERO)",
 "fuente": "cartociudad",
 "lat": 37.6212772,
 "localidad": "CARTAGENA",
@@ -14820,19 +14820,19 @@
 "precision": "portal"
 },
 "MU:53": {
-"consulta": "PLAZA JOSE ANTONIO, 4 | Abaran",
+"consulta": "PLAZA VIEJA, 4 | Abaran",
 "cp": "30550",
-"direccion": "PLAZA JOSE ANTONIO, Nº 4",
-"fuente": "casco_centroid",
-"lat": 38.2053195,
+"direccion": "PLAZA VIEJA, Nº 4",
+"fuente": "cartociudad",
+"lat": 38.2029279,
 "localidad": "ABARAN",
-"lon": -1.3967722,
-"precision": "localidad"
+"lon": -1.4007129,
+"precision": "portal"
 },
 "MU:530": {
 "consulta": "CALLE FUENSANTA, 49 | Aguilas",
 "cp": "30880",
-"direccion": "CALLE FUENSANTA, Nº 49, ESQUINA CALLE ANTONIO SALAS, Nº 2",
+"direccion": "CALLE FUENSANTA, Nº49, ESQUINA CALLE ANTONIO SALAS, Nº 2",
 "fuente": "cartociudad",
 "lat": 37.405842,
 "localidad": "AGUILAS",
@@ -14860,29 +14860,29 @@
 "precision": "calle"
 },
 "MU:534": {
-"consulta": "CALLE MEDICO PEDRO NOGUEROLES | Alcantarilla",
+"consulta": "CALLE MAYOR, 237 | Alcantarilla",
 "cp": "30820",
-"direccion": "CALLE MEDICO PEDRO NOGUEROLES, ESQUINA CALLE ANDORRA",
-"fuente": "casco_centroid",
-"lat": 37.9665741,
+"direccion": "CALLE MAYOR, Nº 237",
+"fuente": "cartociudad",
+"lat": 37.9646814,
 "localidad": "ALCANTARILLA",
-"lon": -1.2118032,
-"precision": "localidad"
+"lon": -1.2216432,
+"precision": "portal"
 },
 "MU:535": {
-"consulta": "CALLE | San Pedro Del Pinatar",
+"consulta": "CALLE DOCTOR BERNABEU GADEA, 2 | San Pedro Del Pinatar",
 "cp": "30740",
-"direccion": "CL.BLANCA, ESQUINA AVENIDA DE LAS SALINAS",
+"direccion": "CALLE DOCTOR BERNABEU GADEA, Nº 2",
 "fuente": "cartociudad",
-"lat": 37.8281111,
+"lat": 37.8330674,
 "localidad": "SAN PEDRO DEL PINATAR",
-"lon": -0.8042704,
-"precision": "calle"
+"lon": -0.7856531,
+"precision": "portal"
 },
 "MU:536": {
 "consulta": "CALLE DOS DE MAYO, 67 | Barrio San José, Molina de Segura",
 "cp": "30500",
-"direccion": "CALLE DOS DE MAYO, Nº 67. BARRIO SAN JOSE- LOS ANGELES. FARMACIA",
+"direccion": "CALLE DOS DE MAYO, Nº67. BARRIO SAN JOSE-LOS ANGELES. FARMACIA",
 "fuente": "nucleus_centroid",
 "lat": 38.130648,
 "localidad": "MOLINA DE SEGURA",
@@ -14940,19 +14940,19 @@
 "precision": "calle"
 },
 "MU:541": {
-"consulta": "CALLE SAN VALENTIN, 19 | Los Alcázares",
+"consulta": "CALLE SAN VALENTIN, 19 | Alcazares,Los",
 "cp": "30710",
 "direccion": "CL.SAN VALENTIN, Nº19, ESQUINA CL.CAPITAN CORTES",
 "fuente": "cartociudad",
 "lat": 37.7373698,
-"localidad": "ALCAZARES, LOS",
+"localidad": "ALCAZARES,LOS",
 "lon": -0.8581822,
 "precision": "portal"
 },
 "MU:543": {
 "consulta": "AVENIDA LA BASCA, 29 | La Basca, Beniel",
 "cp": "30130",
-"direccion": "AVDA. LA BASCA, 29,LA BASCA",
+"direccion": "AVDA. LA BASCA, 29, LA BASCA",
 "fuente": "cartociudad",
 "lat": 38.0378212,
 "localidad": "BENIEL",
@@ -15062,7 +15062,7 @@
 "MU:554": {
 "consulta": "AVENIDA ACADEMIA GENERAL DEL AIRE, 287 | Santiago de la Ribera, San Javier",
 "cp": "30720",
-"direccion": "AVENIDA ACADEMIA GENERAL DEL AIRE, Nº 287",
+"direccion": "AVENIDA ACADEMIA GENERAL DEL AIRE, Nº287",
 "fuente": "cartociudad",
 "lat": 37.8109927,
 "localidad": "SANTIAGO DE LA RIBERA",
@@ -15090,12 +15090,12 @@
 "precision": "calle"
 },
 "MU:557": {
-"consulta": "CALLE SAN JOSE, 45 | Los Alcázares",
+"consulta": "CALLE SAN JOSE, 45 | Alcazares,Los",
 "cp": "30710",
 "direccion": "CL.SAN JOSE, Nº 45,ESQUINA C/ JUAN RAMON JIMENEZ",
 "fuente": "cartociudad",
 "lat": 37.7428261,
-"localidad": "ALCAZARES, LOS",
+"localidad": "ALCAZARES,LOS",
 "lon": -0.8544219,
 "precision": "calle"
 },
@@ -15172,7 +15172,7 @@
 "MU:564": {
 "consulta": "CALLE ALFONSO PACHECO, 1 | Alcantarilla",
 "cp": "30820",
-"direccion": "CL.ALFONSO PACHECO, Nº 1,EDIFICIO SALZILLO",
+"direccion": "CL.ALFONSO PACHECO, Nº 1, EDIFICIO SALZILLO",
 "fuente": "cartociudad",
 "lat": 37.9703,
 "localidad": "ALCANTARILLA",
@@ -15260,9 +15260,9 @@
 "precision": null
 },
 "MU:574": {
-"consulta": "AVENIDA GRAN VIA, RESIDENCIAL VIÑADEL MAR | La Manga del Mar Menor, Cartagena",
+"consulta": "AVENIDA GRAN VIA, RESIDENCIAL VIÑA DEL MAR | La Manga del Mar Menor, Cartagena",
 "cp": "30380",
-"direccion": "AVENIDA GRAN VIA, RESIDENCIAL VIÑADEL MAR (EL ESTACIO)",
+"direccion": "AVENIDA GRAN VIA, RESIDENCIAL VIÑA DEL MAR (EL ESTACIO)",
 "fuente": null,
 "lat": null,
 "localidad": "LA MANGA DEL MAR MENOR",
@@ -15272,7 +15272,7 @@
 "MU:575": {
 "consulta": "AVENIDA GRAN VIA DE LA MANGA | La Manga del Mar Menor, Cartagena",
 "cp": "30380",
-"direccion": "AVENIDA GRAN VIA DE LA MANGA, KM.4.7, EDF. COMERCIAL 'EL FLAMENCO', COMPLEJO URBANISTICO 'ZOCO' (JUNTO A LA GASOLINERA)",
+"direccion": "AVENIDA GRAN VIA DE LA MANGA, KM. 4.7,EDF. COMERCIAL 'EL FLAMENCO', COMPLEJO URBANISTICO 'ZOCO' (JUNTO A LA GASOLINERA)",
 "fuente": "cartociudad",
 "lat": 37.714885,
 "localidad": "LA MANGA DEL MAR MENOR",
@@ -15322,7 +15322,7 @@
 "MU:580": {
 "consulta": "AVENIDA JUAN XXIII, 122 | Cieza",
 "cp": "30530",
-"direccion": "AVENIDA JUAN XXIII, Nº 122",
+"direccion": "AVENIDA JUAN XXIII, Nº122",
 "fuente": "cartociudad",
 "lat": 38.2378571,
 "localidad": "CIEZA",
@@ -15340,14 +15340,14 @@
 "precision": "calle"
 },
 "MU:582": {
-"consulta": "ACCESO POR CALLE ANDRES SEGOVIA, 10 | Aguilas",
+"consulta": "CALLE ANDRES SEGOVIA, 9 | Aguilas",
 "cp": "30880",
-"direccion": "ACCESO POR CALLE ANDRES SEGOVIA, Nº10, Y POR EL LOCAL Nº 42B DEL CENTRO COMERCIAL AGUILAS PLAZA",
-"fuente": "casco_centroid",
-"lat": 37.4118976,
+"direccion": "CALLE ANDRES SEGOVIA, Nº 9, LOCAL 42",
+"fuente": "cartociudad",
+"lat": 37.4094259,
 "localidad": "AGUILAS",
-"lon": -1.5806899,
-"precision": "localidad"
+"lon": -1.5644971,
+"precision": "portal"
 },
 "MU:583": {
 "consulta": "CALLE RAMON Y CAJAL | Alcantarilla",
@@ -15402,7 +15402,7 @@
 "MU:589": {
 "consulta": "CALLE CABO RAS, 8 | San Javier",
 "cp": "30730",
-"direccion": "CALLE CABO RAS, Nº8-10",
+"direccion": "CALLE CABO RAS, Nº 8-10",
 "fuente": "cartociudad",
 "lat": 37.8013457,
 "localidad": "SAN JAVIER",
@@ -15422,7 +15422,7 @@
 "MU:590": {
 "consulta": "CALLE SAN JUAN, 38 | Molina de Segura",
 "cp": "30500",
-"direccion": "CALLE SAN JUAN, Nº38, ESQUINA CALLE TRIUNFO",
+"direccion": "CALLE SAN JUAN, Nº 38,ESQUINA CALLE TRIUNFO",
 "fuente": "cartociudad",
 "lat": 38.0559865,
 "localidad": "MOLINA DE SEGURA",
@@ -15452,7 +15452,7 @@
 "MU:593": {
 "consulta": "CALLE LOS RUBIOS, 1 | Roldán, Torre-Pacheco",
 "cp": "30709",
-"direccion": "CALLE LOS RUBIOS, Nº 1, ESQUINA CALLE SAN JOSE",
+"direccion": "CALLE LOS RUBIOS, Nº 1,ESQUINA CALLE SAN JOSE",
 "fuente": "cartociudad",
 "lat": 37.7975999,
 "localidad": "ROLDAN",
@@ -15482,7 +15482,7 @@
 "MU:596": {
 "consulta": "AVENIDA DEL CARRIL, 3 | Archena",
 "cp": "30600",
-"direccion": "AVENIDA DEL CARRIL, Nº 3",
+"direccion": "AVENIDA DEL CARRIL, Nº3",
 "fuente": "cartociudad",
 "lat": 38.1150743,
 "localidad": "ARCHENA",
@@ -15560,14 +15560,14 @@
 "precision": "portal"
 },
 "MU:61": {
-"consulta": "CAMINO REAL, 53 | Bullas",
+"consulta": "CALLE GRAN VIA MANUEL LOPEZ CARREÑO, 2 | Bullas",
 "cp": "30180",
-"direccion": "CAMINO REAL,53",
+"direccion": "CALLE GRAN VIA MANUEL LOPEZ CARREÑO, Nº 2",
 "fuente": "cartociudad",
-"lat": 38.0463798,
+"lat": 38.0487657,
 "localidad": "BULLAS",
-"lon": -1.6705503,
-"precision": "portal"
+"lon": -1.667355,
+"precision": "calle"
 },
 "MU:62": {
 "consulta": "CALLE FRANCISCO PUERTA | Bullas",
@@ -15702,7 +15702,7 @@
 "MU:74": {
 "consulta": "PASEO DEL MUELLE, 13 | Cartagena",
 "cp": "30202",
-"direccion": "PASEO DEL MUELLE, Nº 13, BARRIO SANTA LUCIA",
+"direccion": "PASEO DEL MUELLE, Nº13, BARRIO SANTA LUCIA",
 "fuente": "cartociudad",
 "lat": 37.5985981,
 "localidad": "CARTAGENA",
@@ -15732,7 +15732,7 @@
 "MU:77": {
 "consulta": "CALLE ALFONSO XIII, 13 | Dolores Los, Cartagena",
 "cp": "30310",
-"direccion": "CALLE ALFONSO XIII, Nº 13",
+"direccion": "CALLE ALFONSO XIII, Nº13",
 "fuente": "cartociudad",
 "lat": 37.6386608,
 "localidad": "DOLORES LOS (CARTAGENA)",
@@ -15820,13 +15820,13 @@
 "precision": "portal"
 },
 "MU:85": {
-"consulta": "CAMINO DE MURCIA, 2 | Cieza",
+"consulta": "CALLE CARRETERICA DEL POSETE, 49 | Cieza",
 "cp": "30530",
-"direccion": "CAMINO DE MURCIA, Nº 2",
+"direccion": "CALLE CARRETERICA DEL POSETE, Nº 49",
 "fuente": "cartociudad",
-"lat": 38.2368486,
+"lat": 38.2372328,
 "localidad": "CIEZA",
-"lon": -1.4225246,
+"lon": -1.4197924,
 "precision": "portal"
 },
 "MU:86": {
@@ -15922,7 +15922,7 @@
 "MU:94": {
 "consulta": "CALLE ALFONSO PALAZON CLEMARES, 2 | Murcia",
 "cp": "30009",
-"direccion": "CALLE ALFONSO PALAZON CLEMARES, Nº 2",
+"direccion": "CALLE ALFONSO PALAZON CLEMARES, Nº2",
 "fuente": "cartociudad",
 "lat": 37.9994311,
 "localidad": "MURCIA",
@@ -15942,7 +15942,7 @@
 "MU:96": {
 "consulta": "CAMINO VERDE, 1 | Cehegin",
 "cp": "30430",
-"direccion": "CL.CAMINO VERDE, Nº1",
+"direccion": "CL.CAMINO VERDE, Nº 1",
 "fuente": "cartociudad",
 "lat": 38.0920092,
 "localidad": "CEHEGIN",
