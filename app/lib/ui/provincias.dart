@@ -85,25 +85,48 @@ Future<void> _abrirWebColegio(
   AccionEnlace? accionFija,
   Future<bool> Function(Uri)? verificarConexion,
 }) async {
-  final AccionEnlace accion;
   if (accionFija != null) {
-    accion = accionFija;
-  } else {
-    final catalogo = enlaces ?? await EnlacesPoblacion.cargar();
-    accion = catalogo
-        .resolverPlan(
-          provincia,
-          poblacion: poblacion,
-          ahora: (reloj ?? DateTime.now)(),
-          diaElegido: diaElegido,
-        )
-        .principal;
+    await _ejecutarAccionColegio(
+      context,
+      provincia: provincia,
+      accion: accionFija,
+      verificarConexion: verificarConexion,
+    );
+    return;
   }
+  final catalogo = enlaces ?? await EnlacesPoblacion.cargar();
+  final plan = catalogo.resolverPlan(
+    provincia,
+    poblacion: poblacion,
+    ahora: (reloj ?? DateTime.now)(),
+    diaElegido: diaElegido,
+  );
   if (!context.mounted) return;
+  // C4: si hay dos guardias (p. ej. botón corto «Ver colegio» en el mapa en vista «Ahora»),
+  // abrir el panel completo con ambos botones y el aviso en lugar de elegir una sola fecha a ciegas.
+  if (plan.acciones.length > 1) {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => SafeArea(
+        child: SingleChildScrollView(
+          child: PanelColegio(
+            provincia: provincia,
+            poblacion: poblacion,
+            reloj: reloj,
+            diaElegido: diaElegido,
+            enlaces: catalogo,
+            verificarConexion: verificarConexion,
+          ),
+        ),
+      ),
+    );
+    return;
+  }
   await _ejecutarAccionColegio(
     context,
     provincia: provincia,
-    accion: accion,
+    accion: plan.principal,
     verificarConexion: verificarConexion,
   );
 }

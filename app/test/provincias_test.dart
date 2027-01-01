@@ -82,9 +82,17 @@ void main() {
 
     test('modos del encargo', () {
       Set<String> con(ModoProvincia m) => {for (final p in provincias.todas) if (p.modo == m) p.ine};
-      expect(con(ModoProvincia.datos), {'03', '07', '31'});
+      expect(con(ModoProvincia.datos), {'03', '07', '31', '39'});
       expect(con(ModoProvincia.parcial), {'28', '30', '50'});
-      expect(con(ModoProvincia.enlace), hasLength(46));
+      expect(con(ModoProvincia.enlace), hasLength(45));
+      const sinCoords = Farmacia(
+        id: 'CB:57',
+        titular: '',
+        direccion: 'Bº EL CRUCERO, S/N',
+        localidad: 'Revilla de Camargo',
+        fuente: Fuente(id: 'COF-CANTABRIA', editor: 'COF Cantabria', url: '', licencia: ''),
+      );
+      expect(provincias.deFarmacia(sinCoords)?.ine, '39');
     });
 
     test('Gipuzkoa usa la portada y su teléfono público; Ceuta, su buscador', () {

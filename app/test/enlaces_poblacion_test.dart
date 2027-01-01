@@ -7,6 +7,7 @@ import 'package:farmacias_guardia/data/guardias_engine.dart';
 import 'package:farmacias_guardia/data/provincias.dart';
 import 'package:farmacias_guardia/data/repository.dart';
 import 'package:farmacias_guardia/location.dart';
+import 'package:farmacias_guardia/models.dart';
 import 'package:farmacias_guardia/tiempo.dart';
 import 'package:farmacias_guardia/ui/home_page.dart';
 import 'package:farmacias_guardia/ui/provincias.dart';
@@ -83,9 +84,9 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('catálogo de enlaces por población', () {
-    test('las 46 provincias con enlace tienen clase A-E y Murcia tiene alcance fiel', () {
+    test('las 45 provincias con enlace tienen clase A-E y Murcia tiene alcance fiel', () {
       final conEnlace = provincias.todas.where((p) => p.modo == ModoProvincia.enlace).toList();
-      expect(conEnlace, hasLength(46));
+      expect(conEnlace, hasLength(45));
       for (final p in conEnlace) {
         expect(p.claseEnlace, isNotNull, reason: p.nombre);
         if (p.claseEnlace == ClaseEnlace.d) {
@@ -463,6 +464,43 @@ void main() {
       expect(calendario.acciones.single.etiqueta, 'Ver la guardia de Béjar del 20/3/2027 en la web del colegio');
       expect(calendario.acciones.single.uri.toString(), contains('date=20/3/2027'));
     });
+
+    test('C3: solo Tarragona avisa de que enseña la de hoy; el resto pide elegir el día en la web', () {
+      final ahora = _horaMadrid(2027, 1, 1, 16, 5);
+      final manana = DateTime(2027, 1, 2);
+
+      // Tarragona (clase A sin fecha, comprobado que enseña hoy).
+      final tgn = enlaces.resolverPlan(
+        ine('43'),
+        poblacion: mun('43', 'Tarragona'),
+        ahora: ahora,
+        diaElegido: manana,
+      );
+      expect(tgn.aviso, avisoSinFechaEnlace);
+
+      // Resto: buscador (B), PDF (C), portada (D), avería/CAPTCHA (E), A sin código, datos y parcial.
+      for (final (cod, nombre) in [
+        ('49', 'Zamora'), // B
+        ('34', 'Palencia'), // C
+        ('04', 'Almería'), // D
+        ('17', 'Girona'), // E
+        ('37', 'Villamayor'), // A sin código (respaldo B)
+        ('39', 'Santander'), // datos
+        ('28', 'Alcalá de Henares'), // parcial
+      ]) {
+        final plan = enlaces.resolverPlan(
+          ine(cod),
+          poblacion: mun(cod, nombre),
+          ahora: ahora,
+          diaElegido: manana,
+        );
+        expect(
+          plan.aviso,
+          'Elige el día 2/1/2027 en la web del colegio',
+          reason: '$cod $nombre',
+        );
+      }
+    });
   });
 
   group('interfaz y accesibilidad', () {
@@ -608,6 +646,108 @@ void main() {
       await tester.tap(find.text(boton));
       await tester.pumpAndSettle();
       expect(abiertos, ['https://www.coft.cat/font/gpobles.php?CODI=130']);
+    });
+
+    testWidgets('C3 en HomePage: Zamora en Mañana muestra «Elige el día 2/1/2027 en la web del colegio»', (tester) async {
+      await tester.pumpWidget(
+        _appHome(
+          HomePage(
+            repositorio: _repoVacio(),
+            ubicacionInicial: mun('49', 'Zamora').ubicacion(provincias),
+            reloj: () => _horaMadrid(2027, 1, 1, 16, 5),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Mañana'));
+      await tester.pumpAndSettle();
+      expect(find.text('Elige el día 2/1/2027 en la web del colegio'), findsOneWidget);
+      expect(find.text(avisoSinFechaEnlace), findsNothing);
+    });
+
+    testWidgets('C4 en mapa: el botón «Ver colegio» en Ahora abre el panel con las dos guardias', (tester) async {
+      final abiertos = <String>[];
+      _canal(tester, _canalEnlaces, (c) async {
+        if (c.method == 'launch') abiertos.add((c.arguments as Map)['url'] as String);
+        return true;
+      });
+      await tester.pumpWidget(
+        _appHome(
+          HomePage(
+            repositorio: _repoVacio(),
+            ubicacionInicial: const Ubicacion(40.3865, -5.7634, 'Tu ubicación', esGps: true),
+            reloj: () => _horaMadrid(2027, 1, 1, 3, 0),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Ver mapa'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Ver colegio'), findsOneWidget);
+
+      await tester.tap(find.text('Ver colegio'));
+      await tester.pumpAndSettle();
+
+      // No abre una fecha a ciegas: muestra el panel con ambas guardias (ayer primero a las 03:00).
+      expect(abiertos, isEmpty);
+      const botonAyer = 'Ver la que empezó ayer, 31/12/2026, en Béjar';
+      const botonHoy = 'Ver la que empieza hoy, 1/1/2027, en Béjar';
+      expect(find.widgetWithText(FilledButton, botonAyer), findsOneWidget);
+      expect(find.widgetWithText(OutlinedButton, botonHoy), findsOneWidget);
+      expect(find.text(avisoCambioTurno), findsOneWidget);
+
+      await tester.tap(find.text(botonAyer));
+      await tester.pumpAndSettle();
+      expect(abiertos, [
+        'https://farmaciasguardia.farmaceuticos.com/web_guardias/Guardias.asp?date=31/12/2026&provincia=37&vmenu=1&vpoblacion=37000460',
+      ]);
+    });
+
+    testWidgets('farmacia sin titular (Cantabria) muestra su dirección como título sin repetirla', (tester) async {
+      final ahora = _horaMadrid(2027, 1, 1, 12, 0);
+      final inicioMin = _horaMadrid(2027, 1, 1, 9, 0).millisecondsSinceEpoch ~/ 60000;
+      final finMin = _horaMadrid(2027, 1, 1, 22, 0).millisecondsSinceEpoch ~/ 60000;
+      final motor = GuardiasEngine(
+        farmacias: const [
+          Farmacia(
+            id: 'CB:121',
+            titular: '',
+            direccion: 'CL. CALVO SOTELO, 2',
+            localidad: 'Santander',
+            telefono: '942211111',
+            lat: 43.4623,
+            lon: -3.8099,
+            precision: 'portal',
+            fuente: Fuente(
+              id: 'COF-CANTABRIA',
+              editor: 'Colegio Oficial de Farmacéuticos de Cantabria',
+              url: 'https://cofcantabria.org/cofguardiasclient/',
+              licencia: 'Autorización de reutilización (PI-SAN-DGFH/2026/0004)',
+            ),
+          ),
+        ],
+        zonas: const ['Santander'],
+        turnos: [
+          TurnoIndexado(0, 0, inicioMin, finMin, TipoTurno.diurna, true),
+        ],
+        generado: ahora,
+      );
+      await tester.pumpWidget(
+        _appHome(
+          HomePage(
+            repositorio: SnapshotRepository(motor),
+            ubicacionInicial: const Ubicacion(43.4623, -3.8099, 'Santander'),
+            reloj: () => ahora,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('CL. CALVO SOTELO, 2'), findsOneWidget);
+      expect(find.text('Santander'), findsWidgets);
+      expect(find.textContaining('Farmacia '), findsNothing);
     });
 
     testWidgets('clase B copia la población al portapapeles y muestra el aviso exacto', (tester) async {

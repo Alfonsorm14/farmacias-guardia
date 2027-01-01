@@ -141,6 +141,7 @@ _GUARDIA_FILE_RE = re.compile(r"farmacias_guardia_(\d{8})\.json$")
 _FUENTES_DESCARGA = (
     ("scripts/descargar_navarra.py", "Navarra (NA-DATOSABIERTOS)", "navarra", "records"),
     ("scripts/descargar_zaragoza.py", "Zaragoza (ZGZ-AYTO)", "zaragoza", "result"),
+    ("scripts/descargar_cantabria.py", "Cantabria (COF-CANTABRIA)", "cantabria", "zones"),
 )
 
 
@@ -213,6 +214,7 @@ def main() -> int:
             _warn_madrid("catálogo", exc)
     _run("scripts/run_alicante.py")
     _run("scripts/run_baleares.py", "--year", "2027", "--if-present")
+    _run("scripts/run_cantabria.py")
     _run("scripts/run_navarra.py")
     _run("scripts/run_madrid.py")
     _run("scripts/run_zaragoza.py")

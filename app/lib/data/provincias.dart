@@ -164,6 +164,7 @@ class Provincias {
   /// También identifican la provincia de sus farmacias sin coordenadas.
   static const _provinciaPorFuente = {
     'COF-ALICANTE': '03',
+    'COF-CANTABRIA': '39',
     'IB-CAIB-2026': '07',
     'MAD-AYTO-DATOSABIERTOS': '28',
     'MU-BORM-2026': '30',

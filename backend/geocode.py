@@ -63,8 +63,17 @@ BBOXES: dict[str, dict[str, float]] = {
     "02": {"lat_min": 39.8, "lat_max": 42.95, "lon_min": -2.2, "lon_max": 0.8},
     # Comunitat Valenciana (de momento, provincias de Alicante y Castellón).
     "10": {"lat_min": 37.8, "lat_max": 40.8, "lon_min": -1.6, "lon_max": 0.7},
+    "06": {"lat_min": 42.72, "lat_max": 43.55, "lon_min": -4.92, "lon_max": -3.12},
 }
-REGION_PROVINCES: dict[str, set[str]] = {"04": {"07"}, "14": {"30"}, "15": {"31"}, "13": {"28"}, "02": {"22", "44", "50"}, "10": {"03", "12"}}
+REGION_PROVINCES: dict[str, set[str]] = {
+    "04": {"07"},
+    "14": {"30"},
+    "15": {"31"},
+    "13": {"28"},
+    "02": {"22", "44", "50"},
+    "10": {"03", "12"},
+    "06": {"39"},
+}
 REGION_NAMES: dict[str, str] = {
     "04": "Illes Balears",
     "14": "Región de Murcia",
@@ -72,6 +81,7 @@ REGION_NAMES: dict[str, str] = {
     "13": "Comunidad de Madrid",
     "02": "Aragón",
     "10": "Comunitat Valenciana",
+    "06": "Cantabria",
 }
 # Capa oficial de farmacias de Navarra (IDENA, CC BY 4.0) con coordenadas por código.
 IDENA_DBF = Path(__file__).resolve().parent.parent / "data" / "raw" / "navarra" / "idena" / "DOTACI_Sym_Farmacias.dbf"
@@ -938,6 +948,19 @@ def resolve_context(geo: GeoClient, pharmacy: Pharmacy) -> GeoContext:
         # Ciudad de Madrid: la fuente solo cubre el municipio (casco = término municipal).
         loc = (pharmacy.locality or "Madrid").strip()
         return GeoContext([loc], None, True, [], "municipio de la fuente")
+    if pharmacy.region == "06":
+        # Cantabria: la fuente da el núcleo o localidad, no siempre el municipio.
+        loc = (pharmacy.locality or "").strip()
+        nuc = find_nucleus(geo, loc, [], "06") if loc else None
+        if nuc is not None:
+            return GeoContext(
+                [nuc.muni],
+                nuc.name,
+                muni_key(nuc.name) == muni_key(nuc.muni),
+                [],
+                "núcleo de la fuente",
+            )
+        return GeoContext([], None, False, [], "localidad no localizada")
     if pharmacy.region == "15":
         # La fuente da el núcleo (concejo o localidad), no siempre el municipio.
         loc = (pharmacy.locality or "").strip()

@@ -76,7 +76,9 @@ class TestComprobarEnlaces(unittest.TestCase):
 
         self.assertEqual(len(provincias), 52)
         con_enlace = [p for p in provincias if p["modo"] == "enlace"]
-        self.assertEqual(len(con_enlace), 46)
+        self.assertEqual(len(con_enlace), 45)
+        cantabria = next(p for p in provincias if p["ine"] == "39")
+        self.assertEqual(cantabria["modo"], "datos")
 
         for p in con_enlace:
             clase = p.get("clase_enlace")

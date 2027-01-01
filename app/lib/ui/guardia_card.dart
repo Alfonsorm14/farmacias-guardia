@@ -44,9 +44,14 @@ Uri uriComoLlegar(Farmacia f) {
 String textoGuardia(Guardia g) {
   final f = g.farmacia;
   final t = g.turno;
+  final cabecera = f.titular.trim().isEmpty
+      ? 'Farmacia de guardia'
+      : t.respaldoAnio == null
+          ? 'Farmacia de guardia: ${f.titular}'
+          : 'Farmacia: ${f.titular}';
   return [
     if (t.respaldoAnio != null) avisoRespaldoBaleares,
-    t.respaldoAnio == null ? 'Farmacia de guardia: ${f.titular}' : 'Farmacia: ${f.titular}',
+    cabecera,
     [f.direccion, if (f.localidad != null) f.localidad!].join(', '),
     if (f.telefonoParaLlamar != null) 'Tel. ${f.telefonoParaLlamar}',
     '${etiquetaTipo(t.tipo)}: ${formatoHorario(t)}${t.horarioConfirmado ? '' : ' (horario orientativo)'}',
@@ -78,7 +83,7 @@ class GuardiaCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Farmacia ${f.titular}',
+                    f.nombreVisible,
                     style: tema.textTheme.titleMedium,
                   ),
                 ),
@@ -90,9 +95,12 @@ class GuardiaCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text(
-              [f.direccion, if (f.localidad != null) f.localidad!].join(' · '),
-            ),
+            if (f.titular.trim().isEmpty) ...[
+              if (f.localidad case final loc?) Text(loc),
+            ] else
+              Text(
+                [f.direccion, if (f.localidad != null) f.localidad!].join(' · '),
+              ),
             if (f.fuente case final fuente?)
               Text(
                 'Fuente: ${fuente.editor}'
