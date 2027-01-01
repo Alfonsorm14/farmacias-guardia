@@ -71,6 +71,7 @@ flutter:
   assets:
     - assets/snapshot.json
     - assets/provincias.json
+    - assets/enlaces_poblacion.json
     - assets/limites_provincias.json
     - assets/municipios_ign.json
 

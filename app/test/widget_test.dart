@@ -122,7 +122,7 @@ void main() {
     await tester.pumpWidget(_app(repo, const Ubicacion(42.3439, -3.6969, 'Burgos'), DateTime(2026, 10, 19, 22)));
     await tester.pumpAndSettle();
     expect(find.text('Colegio de Farmacéuticos de Burgos'), findsOneWidget);
-    expect(find.text('Ver farmacias de guardia'), findsOneWidget);
+    expect(find.text('Ver la guardia de Burgos en la web del colegio'), findsOneWidget);
   });
 
   testWidgets('las pestañas Hoy, Mañana y Pasado cambian la consulta', (tester) async {

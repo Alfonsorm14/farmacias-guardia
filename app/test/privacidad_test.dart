@@ -12,10 +12,18 @@ class PrivacyRepository extends SnapshotRepository {
 }
 
 void main() {
-  test('la política web explica el cálculo de provincia y la web del colegio', () {
+  test('docs/PRIVACIDAD.md explica el enlace al colegio con población o código sin coordenadas', () {
+    final doc = File('../docs/PRIVACIDAD.md').readAsStringSync();
+    expect(doc, contains('nombre o el código de la población'));
+    expect(doc, contains('nunca tus coordenadas GPS'));
+    expect(doc, contains('portapapeles'));
+  });
+
+  test('la política web explica el cálculo de provincia y la web del colegio con población', () {
     final politica = File('../web/privacidad.html').readAsStringSync();
     expect(politica, contains('identificar tu provincia con los límites del IGN incluidos en la app'));
-    expect(politica, contains('El botón «Ver farmacias de guardia» abre el navegador'));
+    expect(politica, contains('Ver la guardia de &lt;población&gt; en la web del colegio'));
+    expect(politica, contains('nombre o el código de la población'));
     expect(politica, contains('La app no incluye tus coordenadas en el enlace'));
     expect(politica, contains('Autorización de reutilización solicitada'));
   });
@@ -52,6 +60,10 @@ void main() {
       );
       expect(
         find.textContaining('envía el texto a CartoCiudad'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('con el nombre o el código de la población'),
         findsOneWidget,
       );
       expect(

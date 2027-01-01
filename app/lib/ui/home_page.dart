@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../data/catalogo_lugares.dart';
+import '../data/enlaces_poblacion.dart';
 import '../data/preferencias.dart';
 import '../data/provincias.dart';
 import '../data/repository.dart';
@@ -28,11 +29,15 @@ class HomePage extends StatefulWidget {
   /// Reloj inyectable para tests (por defecto, la hora actual).
   final DateTime Function()? reloj;
 
+  /// Verificador de conexión inyectable para tests (por defecto, DNS local).
+  final Future<bool> Function(Uri)? verificarConexion;
+
   const HomePage({
     super.key,
     required this.repositorio,
     this.ubicacionInicial,
     this.reloj,
+    this.verificarConexion,
   });
 
   @override
@@ -50,7 +55,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   DateTime?
   _fechaElegida; // día de Madrid elegido en el calendario (Vista.fecha)
   bool _verMapa = false;
-  Future<(ResultadoGuardias, Reparto, Provincias)>? _consulta;
+  Future<(ResultadoGuardias, Reparto, Provincias, EnlacesPoblacion, Localidad?)>?
+      _consulta;
   Timer? _refreshTimer;
   int _queryGeneration = 0;
   int _gpsGeneration = 0;
@@ -183,6 +189,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _consulta = () async {
       DateTime? proximoCambio;
       try {
+        final enlaces = await EnlacesPoblacion.cargar();
         if (elegida != null && repositorio is SnapshotRepository) {
           final (provincia, provincias) = elegida;
           final r = await repositorio.consultarProvincia(
@@ -193,10 +200,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             r,
             Reparto(provincia: provincia, vecinas: const [], propias: r.guardias, otras: const {}),
             provincias,
+            enlaces,
+            null,
           );
         }
         final ubicacion = u!;
         final provincias = await Provincias.cargar();
+        final municipios = await CatalogoLugares.cargarMunicipios();
+        final provinciaPunto =
+            provincias.porIne(ubicacion.provinciaIne) ?? provincias.en(ubicacion.lat, ubicacion.lon);
+        final poblacion = resolverPoblacion(ubicacion, provinciaPunto, municipios);
         final localidadElegida = ubicacion.nombresLocalidad.isNotEmpty;
         final r = localidadElegida && repositorio is SnapshotRepository
             ? await repositorio.consultarLocalidad(ubicacion, provincias, ahora: ahora, dia: dia)
@@ -204,7 +217,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 ? repositorio.ahora(ubicacion.lat, ubicacion.lon, ahora)
                 : repositorio.dia(ubicacion.lat, ubicacion.lon, dia));
         proximoCambio = r.proximoCambio;
-        return (r, provincias.repartir(ubicacion.lat, ubicacion.lon, r.guardias), provincias);
+        return (
+          r,
+          provincias.repartir(ubicacion.lat, ubicacion.lon, r.guardias),
+          provincias,
+          enlaces,
+          poblacion,
+        );
       } finally {
         if (mounted && generation == _queryGeneration && dia == null && _foreground) {
           _scheduleRefresh(proximoCambio);
@@ -415,6 +434,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 ? FichaProvincia(
                     provincia: elegida.$1,
                     provincias: elegida.$2,
+                    reloj: _ahora,
+                    verificarConexion: widget.verificarConexion,
                     alElegirLugar: _fijarUbicacion,
                   )
                 : u == null && elegida == null
@@ -487,7 +508,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Widget _resultados(Ubicacion? u, Provincia? elegida) {
-    return FutureBuilder<(ResultadoGuardias, Reparto, Provincias)>(
+    return FutureBuilder<(ResultadoGuardias, Reparto, Provincias, EnlacesPoblacion, Localidad?)>(
       future: _consulta,
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) {
@@ -501,15 +522,21 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 'No se han podido cargar los datos',
                 elegida == null ? '${snap.error}' : 'Consulta la web del colegio.',
               ),
-              if (elegida != null) PanelColegio(provincia: elegida),
+              if (elegida != null)
+                PanelColegio(
+                  provincia: elegida,
+                  reloj: _ahora,
+                  verificarConexion: widget.verificarConexion,
+                ),
             ],
           );
         }
-        final (r, reparto, provincias) = snap.data!;
+        final (r, reparto, provincias, enlaces, poblacion) = snap.data!;
         if (u != null && u.nombresLocalidad.isNotEmpty) {
-          return _resultadosLocalidad(u, r, provincias);
+          return _resultadosLocalidad(u, r, provincias, enlaces, poblacion);
         }
         final provincia = reparto.provincia;
+        final poblacionColegio = provincia == null ? null : poblacion;
         final soloOtras = reparto.propias.isEmpty && reparto.otras.isNotEmpty;
         // El aviso habla de «tu zona»: no vale si solo hay farmacias de otra provincia.
         final textoAviso = reparto.soloEnlace || soloOtras ? null : r.aviso;
@@ -549,7 +576,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     if (colegio != null)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                        child: BotonWebColegio(provincia: colegio, etiqueta: 'Ver colegio'),
+                        child: BotonWebColegio(
+                          provincia: colegio,
+                          poblacion: poblacionColegio,
+                          etiqueta: 'Ver colegio',
+                          reloj: _ahora,
+                          enlaces: enlaces,
+                          verificarConexion: widget.verificarConexion,
+                        ),
                       ),
                     ?fuera,
                     ?detalleParcial,
@@ -564,7 +598,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         return ListView(
           children: [
             ?fuera,
-            if (reparto.soloEnlace || frontera != null) PanelColegio(provincia: colegio!),
+            if (reparto.soloEnlace || frontera != null)
+              PanelColegio(
+                provincia: colegio!,
+                poblacion: poblacionColegio,
+                reloj: _ahora,
+                enlaces: enlaces,
+                verificarConexion: widget.verificarConexion,
+              ),
             for (final v in reparto.vecinas) _avisoVecina(v, provincias),
             if (textoAviso != null && r.guardias.isNotEmpty)
               Card(
@@ -584,7 +625,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               _sinTurnosPropios(r, provincia, provincial: elegida != null),
             ?detalleParcial,
             if (colegio != null && !reparto.soloEnlace && frontera == null)
-              PanelColegio(provincia: colegio),
+              PanelColegio(
+                provincia: colegio,
+                poblacion: poblacionColegio,
+                reloj: _ahora,
+                enlaces: enlaces,
+                verificarConexion: widget.verificarConexion,
+              ),
             if (reparto.soloEnlace && reparto.propias.isNotEmpty)
               _tituloProvincia('Farmacias de ${provincia!.nombre}'),
             if (elegida != null)
@@ -627,7 +674,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  Widget _resultadosLocalidad(Ubicacion lugar, ResultadoGuardias r, Provincias provincias) {
+  Widget _resultadosLocalidad(
+    Ubicacion lugar,
+    ResultadoGuardias r,
+    Provincias provincias,
+    EnlacesPoblacion enlaces,
+    Localidad? poblacion,
+  ) {
     final provincia = provincias.porIne(lugar.provinciaIne) ?? provincias.en(lugar.lat, lugar.lon);
     final ine = provincia?.ine;
     final nombres = lugar.nombresLocalidad.expand((n) => placeKeys(n, ine: ine)).toSet();
@@ -652,7 +705,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             : r.mensaje == null
                 ? 'No consta guardia en $nombre en los datos oficiales para este momento'
                 : '$nombre · ${r.mensaje}';
-    final colegio = provincia == null ? null : PanelColegio(provincia: provincia);
+    final colegio = provincia == null
+        ? null
+        : PanelColegio(
+            provincia: provincia,
+            poblacion: poblacion,
+            reloj: _ahora,
+            enlaces: enlaces,
+            verificarConexion: widget.verificarConexion,
+          );
     final avisos = <Widget>[
       if (mensaje != null) _tituloProvincia(mensaje),
       if (sinDatos && colegio != null) colegio,
@@ -666,7 +727,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       final panel = <Widget>[
         ...avisos,
         if (!sinDatos && provincia != null)
-          BotonWebColegio(provincia: provincia, etiqueta: 'Ver colegio'),
+          BotonWebColegio(
+            provincia: provincia,
+            poblacion: poblacion,
+            etiqueta: 'Ver colegio',
+            reloj: _ahora,
+            enlaces: enlaces,
+            verificarConexion: widget.verificarConexion,
+          ),
         if (propiasSinSituar.isNotEmpty)
           ExpansionTile(
             title: Text('Guardias en $nombre sin situar en el mapa'),

@@ -132,8 +132,9 @@ class _AcercaDePageState extends State<AcercaDePage> {
                   'El IGN recibe tu dirección IP y la zona mostrada.\n'
                   '• El buscador consulta primero el catálogo local. Si no encuentra resultados, envía el texto '
                   'a CartoCiudad (IGN). El último lugar o provincia elegidos a mano se guardan solo en el teléfono.\n'
-                  '• La app calcula tu provincia en el teléfono, sin conexión y sin enviarla. '
-                  'Al pulsar el enlace al colegio, el sitio recibe la conexión del navegador y aplica su propia política. '
+                  '• La app calcula tu provincia y tu población en el teléfono, sin conexión y sin enviar tus coordenadas. '
+                  'Al pulsar el enlace al colegio, se abre el navegador en su web (con el nombre o el código de la población '
+                  'y la fecha si la web lo admite; nunca con tus coordenadas) y el sitio aplica su propia política. '
                   '«Llamar al colegio» abre la aplicación de teléfono.\n'
                   '• La app abre Google Maps solo cuando pulsas «Cómo llegar»; le entrega el destino de la farmacia.\n'
                   '• Sin registro, sin publicidad, sin analítica y sin identificadores de seguimiento.',
